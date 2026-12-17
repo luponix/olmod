@@ -6,37 +6,48 @@ namespace GameMod
 {
     public static class AudioBuffer
     {
-        private const string SizeKey = "pyro_audio_buffer_size";
-        private const int DefaultSize = 1024;
-        private static readonly int[] Sizes = { 64, 128, 256, 512, 1024 };
+        private const string SizeKey = "pyro_audio_buffer_choice";
+        private const int EngineDefault = 0;
+        private static readonly int[] Choices = { EngineDefault, 1024, 512, 256, 128, 64 };
 
-        public static int Size = DefaultSize;
+        private static int choice = EngineDefault;
+        private static int engineSize;
+
+        public static int Size;
 
         public static void ApplyStoredSize()
         {
             if (GameplayManager.IsDedicatedServer())
                 return;
-            Size = PlayerPrefs.GetInt(SizeKey, DefaultSize);
-            if (AudioSettings.GetConfiguration().dspBufferSize != Size)
+            engineSize = AudioSettings.GetConfiguration().dspBufferSize;
+            int stored = PlayerPrefs.GetInt(SizeKey, EngineDefault);
+            Select(Array.IndexOf(Choices, stored) < 0 ? EngineDefault : stored);
+            if (choice != EngineDefault && Size != engineSize)
                 ResetAudioDevice();
         }
 
         public static void CycleSize(int direction)
         {
-            SetSize(Sizes[(Array.IndexOf(Sizes, Size) + direction + Sizes.Length) % Sizes.Length]);
+            SetSize(Choices[(Array.IndexOf(Choices, choice) + direction + Choices.Length) % Choices.Length]);
         }
 
         public static bool SetSize(int size)
         {
-            Size = size;
-            PlayerPrefs.SetInt(SizeKey, Size);
+            Select(size);
+            PlayerPrefs.SetInt(SizeKey, choice);
             PlayerPrefs.Save();
             return ResetAudioDevice();
         }
 
         public static string SizeName()
         {
-            return Size == DefaultSize ? Size + " (DEFAULT)" : Size.ToString();
+            return choice == EngineDefault ? "DEFAULT (" + engineSize + ")" : choice.ToString();
+        }
+
+        private static void Select(int size)
+        {
+            choice = size;
+            Size = size == EngineDefault ? engineSize : size;
         }
 
         public static bool ResetAudioDevice()
