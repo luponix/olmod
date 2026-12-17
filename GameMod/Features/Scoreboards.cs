@@ -37,10 +37,50 @@ namespace GameMod
                 uie.DrawDigitsVariable(pos + Vector2.right * SpawnHealthCol, health, 0.65f, StringOffset.CENTER, c, alpha);
         }
 
+        // the scoreboard draws every frame while visible, so the sort scratch and the
+        // comparison are allocated once
+        static readonly List<int> scoreOrder = new List<int>();
+        static readonly Comparison<int> byScoreThenDeaths = (a, b) =>
+        {
+            List<Player> players = NetworkManager.m_PlayersForScoreboard;
+            int byScore = (players[a].m_kills * 3 + players[a].m_assists).CompareTo(players[b].m_kills * 3 + players[b].m_assists);
+            return byScore != 0 ? byScore : players[b].m_deaths.CompareTo(players[a].m_deaths);
+        };
+        static readonly Comparison<int> byKillsAssistsDeaths = (a, b) =>
+        {
+            List<Player> players = NetworkManager.m_PlayersForScoreboard;
+            return players[a].m_kills != players[b].m_kills
+                ? players[b].m_kills.CompareTo(players[a].m_kills)
+                : (players[a].m_assists != players[b].m_assists ? players[b].m_assists.CompareTo(players[a].m_assists) : players[a].m_deaths.CompareTo(players[b].m_deaths));
+        };
+
+        // the engine's SortAnarchyPlayerList returns early on any mode but ANARCHY, so
+        // m_sorted_anarchy_idx is empty here and every instareap panel ranks for itself
+        static List<int> PlayersByScore()
+        {
+            List<Player> players = NetworkManager.m_PlayersForScoreboard;
+            scoreOrder.Clear();
+            for (int i = 0; i < players.Count; i++)
+                if (!players[i].m_spectator)
+                    scoreOrder.Add(i);
+            scoreOrder.Sort(byScoreThenDeaths);
+            scoreOrder.Reverse();
+            return scoreOrder;
+        }
+
+        static List<int> TeamPlayersByKills(MpTeam team)
+        {
+            List<Player> players = NetworkManager.m_PlayersForScoreboard;
+            scoreOrder.Clear();
+            for (int i = 0; i < players.Count; i++)
+                if (players[i].m_mp_team == team && !players[i].m_spectator)
+                    scoreOrder.Add(i);
+            scoreOrder.Sort(byKillsAssistsDeaths);
+            return scoreOrder;
+        }
+
         public class Anarchy
         {
-            static FieldInfo m_alpha_Field = AccessTools.Field(typeof(UIElement), "m_alpha");
-
             public static void DrawMpScoreboardRaw(UIElement uie, ref Vector2 pos)
             {
                 float col1 = -330f; // Player
@@ -57,7 +97,7 @@ namespace GameMod
 
             static void DrawScoreHeader(UIElement uie, Vector2 pos, float col1, float col2, float col3, float col4, float col5, bool score = false)
             {
-                float m_alpha = (float)m_alpha_Field.GetValue(uie);
+                float m_alpha = uie.m_alpha;
                 uie.DrawStringSmall(Loc.LS("PLAYER"), pos + Vector2.right * col1, 0.4f, StringOffset.LEFT, UIManager.m_col_ui0, 1f, -1f);
                 if (!NetworkMatch.m_head_to_head && score)
                     uie.DrawStringSmall(Loc.LS("SCORE"), pos + Vector2.right * (col2 - 100f), 0.4f, StringOffset.CENTER, UIManager.m_col_hi0, 1f, 90f);
@@ -71,18 +111,9 @@ namespace GameMod
 
             static void DrawScoresWithoutTeams(UIElement uie, Vector2 pos, float col1, float col2, float col3, float col4, float col5, bool score = false)
             {
-                float m_alpha = (float)m_alpha_Field.GetValue(uie);
+                float m_alpha = uie.m_alpha;
                 List<Player> players = NetworkManager.m_PlayersForScoreboard;
-                List<int> list = new List<int>();
-                for (int i = 0; i < players.Count; i++)
-                {
-                    if (!players[i].m_spectator)
-                    {
-                        list.Add(i);
-                    }
-                }
-                list.Sort((int a, int b) => ((players[a].m_kills * 3 + players[a].m_assists).CompareTo(players[b].m_kills * 3 + players[b].m_assists) != 0) ? (players[a].m_kills * 3 + players[a].m_assists).CompareTo(players[b].m_kills * 3 + players[b].m_assists) : players[b].m_deaths.CompareTo(players[a].m_deaths));
-                list.Reverse();
+                List<int> list = PlayersByScore();
                 for (int j = 0; j < list.Count; j++)
                 {
                     Player player = players[list[j]];
@@ -135,8 +166,6 @@ namespace GameMod
         public class TeamAnarchy
         {
 
-            static FieldInfo m_alpha_Field = AccessTools.Field(typeof(UIElement), "m_alpha");
-
             public static void DrawMpScoreboardRaw(UIElement uie, ref Vector2 pos)
             {
                 float col1 = -330f; // Player
@@ -161,7 +190,7 @@ namespace GameMod
 
             static void DrawTeamScore(UIElement uie, Vector2 pos, MpTeam team, int score, float w = 350f, bool my_team = false)
             {
-                float m_alpha = (float)m_alpha_Field.GetValue(uie);
+                float m_alpha = uie.m_alpha;
                 Color c = MPTeams.TeamColor(team, my_team ? 2 : 0);
                 Color color = MPTeams.TeamColor(team, my_team ? 4 : 2);
                 c.a = m_alpha;
@@ -174,21 +203,8 @@ namespace GameMod
 
             static int DrawScoresForTeam(UIElement uie, MpTeam team, Vector2 pos, float col1, float col2, float col3, float col4, float col5)
             {
-                float m_alpha = (float)m_alpha_Field.GetValue(uie);
-                List<Player> players = NetworkManager.m_PlayersForScoreboard;
-                List<int> list = new List<int>();
-                for (int i = 0; i < players.Count; i++)
-                {
-                    if (players[i].m_mp_team == team && !players[i].m_spectator)
-                    {
-                        list.Add(i);
-                    }
-                }
-                list.Sort((int a, int b) =>
-                players[a].m_kills != players[b].m_kills
-                    ? players[b].m_kills.CompareTo(players[a].m_kills)
-                    : (players[a].m_assists != players[b].m_assists ? players[b].m_assists.CompareTo(players[a].m_assists) : players[a].m_deaths.CompareTo(players[b].m_deaths))
-                );
+                float m_alpha = uie.m_alpha;
+                List<int> list = TeamPlayersByKills(team);
                 Color color = MPTeams.TeamColor(team, 4);
                 Color color2 = MPTeams.TeamColor(team, 1);
                 for (int j = 0; j < list.Count; j++)
@@ -231,7 +247,7 @@ namespace GameMod
 
             static void DrawScoreHeader(UIElement uie, Vector2 pos, float col1, float col2, float col3, float col4, float col5, bool score = false)
             {
-                float m_alpha = (float)m_alpha_Field.GetValue(uie);
+                float m_alpha = uie.m_alpha;
                 uie.DrawStringSmall(Loc.LS("PLAYER"), pos + Vector2.right * col1, 0.4f, StringOffset.LEFT, UIManager.m_col_ui0, 1f, -1f);
                 if (score)
                 {
@@ -355,21 +371,8 @@ namespace GameMod
 
             static int DrawScoresForTeam(UIElement uie, MpTeam team, ref Vector2 pos)
             {
-                float m_alpha = (float)AccessTools.Field(typeof(UIElement), "m_alpha").GetValue(uie);
-                List<Player> players = NetworkManager.m_PlayersForScoreboard;
-                List<int> list = new List<int>();
-                for (int i = 0; i < players.Count; i++)
-                {
-                    if (players[i].m_mp_team == team && !players[i].m_spectator)
-                    {
-                        list.Add(i);
-                    }
-                }
-                list.Sort((int a, int b) =>
-                    players[a].m_kills != players[b].m_kills
-                        ? players[b].m_kills.CompareTo(players[a].m_kills)
-                        : (players[a].m_assists != players[b].m_assists ? players[b].m_assists.CompareTo(players[a].m_assists) : players[a].m_deaths.CompareTo(players[b].m_deaths))
-                );
+                float m_alpha = uie.m_alpha;
+                List<int> list = TeamPlayersByKills(team);
                 Color color = MPTeams.TeamColor(team, team == GameManager.m_local_player.m_mp_team ? 2 : 0);
                 for (int j = 0; j < list.Count; j++)
                 {
@@ -653,21 +656,8 @@ namespace GameMod
 
             static int DrawScoresForTeam(UIElement uie, MpTeam team, ref Vector2 pos)
             {
-                float m_alpha = (float)AccessTools.Field(typeof(UIElement), "m_alpha").GetValue(uie);
-                List<Player> players = NetworkManager.m_PlayersForScoreboard;
-                List<int> list = new List<int>();
-                for (int i = 0; i < players.Count; i++)
-                {
-                    if (players[i].m_mp_team == team && !players[i].m_spectator)
-                    {
-                        list.Add(i);
-                    }
-                }
-                list.Sort((int a, int b) =>
-                    players[a].m_kills != players[b].m_kills
-                        ? players[b].m_kills.CompareTo(players[a].m_kills)
-                        : (players[a].m_assists != players[b].m_assists ? players[b].m_assists.CompareTo(players[a].m_assists) : players[a].m_deaths.CompareTo(players[b].m_deaths))
-                );
+                float m_alpha = uie.m_alpha;
+                List<int> list = TeamPlayersByKills(team);
                 Color color = MPTeams.TeamColor(team, team == GameManager.m_local_player.m_mp_team ? 2 : 0);
                 for (int j = 0; j < list.Count; j++)
                 {
@@ -710,30 +700,6 @@ namespace GameMod
 
         public class Instareap
         {
-            // the scoreboard draws every frame while visible, so the sort scratch and the
-            // comparison are allocated once
-            static readonly List<int> scoreOrder = new List<int>();
-            static readonly Comparison<int> byScoreThenDeaths = (a, b) =>
-            {
-                List<Player> players = NetworkManager.m_PlayersForScoreboard;
-                int byScore = (players[a].m_kills * 3 + players[a].m_assists).CompareTo(players[b].m_kills * 3 + players[b].m_assists);
-                return byScore != 0 ? byScore : players[b].m_deaths.CompareTo(players[a].m_deaths);
-            };
-
-            // the engine's SortAnarchyPlayerList returns early on any mode but ANARCHY, so
-            // m_sorted_anarchy_idx is empty here and every instareap panel ranks for itself
-            static List<int> PlayersByScore()
-            {
-                List<Player> players = NetworkManager.m_PlayersForScoreboard;
-                scoreOrder.Clear();
-                for (int i = 0; i < players.Count; i++)
-                    if (!players[i].m_spectator)
-                        scoreOrder.Add(i);
-                scoreOrder.Sort(byScoreThenDeaths);
-                scoreOrder.Reverse();
-                return scoreOrder;
-            }
-
             public static void DrawMpScoreboardRaw(UIElement uie, ref Vector2 pos)
             {
                 float col1 = -330f; // Player
@@ -919,19 +885,13 @@ namespace GameMod
         /// </summary>
         internal static bool DrawPlayerNameWithoutRank(UIElement __instance, Vector2 pos, string s, Color c, int true_rank, float scl = 0.5f, float alpha_scale = 1f, PlayerPlatform pp = PlayerPlatform.PC, float max_width = -1f)
         {
-            float m_alpha = (float)AccessTools.Field(typeof(UIElement), "m_alpha").GetValue(__instance);
+            float m_alpha = __instance.m_alpha;
             float x = pos.x + 14f;
             if (max_width > -1f)
             {
                 max_width -= pos.x - x;
             }
             __instance.DrawStringSmall(s, pos, scl, StringOffset.LEFT, c, m_alpha * alpha_scale, max_width);
-            float num = UIManager.GetStringWidth(s, scl * 20f, 0, -1);
-            if (max_width > -1f)
-            {
-                num = Mathf.Min(num, max_width);
-            }
-
             return false;
         }
 

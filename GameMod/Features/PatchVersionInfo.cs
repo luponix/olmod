@@ -6,9 +6,18 @@ namespace GameMod.VersionHandling
     // Display olmod related information on main menu
     static class PatchVersionInfo
     {
-        internal static string GetVersion(string stockVersion)
+        static string label;
+        static Loc.Lang labelLanguage;
+
+        internal static string VersionLabel()
         {
-            return $"{stockVersion}   {OlmodVersion.FullVersionString.ToUpperInvariant()}";
+            if (label == null || labelLanguage != MenuManager.opt_language)
+            {
+                labelLanguage = MenuManager.opt_language;
+                string stockVersion = string.Format(Loc.LS("VERSION {0}.{1} BUILD {2}"), GameManager.Version.Major, GameManager.Version.Minor, GameManager.Version.Build);
+                label = $"{stockVersion}   {OlmodVersion.FullVersionString.ToUpperInvariant()}";
+            }
+            return label;
         }
 
         // Draw the modified-version label. The update item next to it belongs to the self

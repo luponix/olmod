@@ -10,6 +10,7 @@ using GameMod.ModsHandler;
 using GameMod.Overrides;
 using GameMod.Replay;
 using GameMod.VersionHandling;
+using GameMod.Perf;
 using HarmonyLib;
 using Newtonsoft.Json;
 using Overload;
@@ -109,6 +110,15 @@ namespace GameMod.Hooks
         static void Postfix(Vector2 pos, UIElement __instance)
         {
             MPPacketStatus.AfterDrawPing(pos, __instance);
+        }
+    }
+
+    [HarmonyPatch(typeof(UIElement), "DrawPing")]
+    class UIElement_DrawPing
+    {
+        static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        {
+            return HudNumberTexts.CachePingText(instructions);
         }
     }
 

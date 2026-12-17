@@ -4,6 +4,7 @@ using System.Net.Sockets;
 using System.Reflection.Emit;
 using System.Reflection;
 using System;
+using GameMod.Perf;
 using HarmonyLib;
 using Overload;
 
@@ -34,6 +35,15 @@ namespace GameMod.Hooks
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> codes)
         {
             return ServerPingResponder.TranspileTick(codes);
+        }
+    }
+
+    [HarmonyPatch(typeof(BroadcastState), "Tick")]
+    class BroadcastState_Tick
+    {
+        static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        {
+            return BroadcastStateCollections.RemoveTickAllocations(instructions);
         }
     }
 

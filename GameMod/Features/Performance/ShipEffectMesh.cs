@@ -119,23 +119,25 @@ namespace GameMod.Perf
         public static IEnumerable<CodeInstruction> UseCachedMountFilters(IEnumerable<CodeInstruction> codes, string target)
         {
             MethodInfo replacement = AccessTools.Method(typeof(ShipEffectMesh), "MountFilters");
+            var original = new List<CodeInstruction>(codes);
+            var patched = new List<CodeInstruction>(original);
             int replaced = 0;
-            foreach (var code in codes)
+            for (int i = 0; i < patched.Count; i++)
             {
-                var method = code.operand as MethodInfo;
-                if ((code.opcode == OpCodes.Call || code.opcode == OpCodes.Callvirt) && method != null
+                var method = patched[i].operand as MethodInfo;
+                if ((patched[i].opcode == OpCodes.Call || patched[i].opcode == OpCodes.Callvirt) && method != null
                     && method.Name == "GetComponentsInChildren" && method.DeclaringType == typeof(GameObject)
                     && method.IsGenericMethod && method.GetGenericArguments()[0] == typeof(MeshFilter)
                     && method.GetParameters().Length == 0)
                 {
-                    code.opcode = OpCodes.Call;
-                    code.operand = replacement;
+                    patched[i] = new CodeInstruction(OpCodes.Call, replacement) { labels = patched[i].labels, blocks = patched[i].blocks };
                     replaced++;
                 }
-                yield return code;
             }
-            if (replaced != 2)
-                Debug.Log("ShipEffectMesh: " + target + ": replaced " + replaced + " of 2 mount filter lookups");
+            if (replaced == 2)
+                return patched;
+            Debug.Log("ShipEffectMesh: " + target + " left unchanged: found " + replaced + " of 2 mount filter lookups");
+            return original;
         }
     }
 }

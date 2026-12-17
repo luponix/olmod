@@ -6,7 +6,13 @@ using UnityEngine;
 namespace GameMod {
     static class MPContinue
     {
-        private static MethodInfo _UIElement_DrawMpScoreboardRaw_Method = typeof(UIElement).GetMethod("DrawMpScoreboardRaw", BindingFlags.NonPublic | BindingFlags.Instance);
+        private static readonly System.Action<UIElement, Vector2> drawMpScoreboardRaw =
+            (System.Action<UIElement, Vector2>)System.Delegate.CreateDelegate(typeof(System.Action<UIElement, Vector2>),
+                typeof(UIElement).GetMethod("DrawMpScoreboardRaw", BindingFlags.NonPublic | BindingFlags.Instance));
+
+        private static string subHeader;
+        private static string subHeaderMode;
+        private static string subHeaderLevel;
 
         internal static bool DrawPostMatchScoreboard(UIElement __instance)
         {
@@ -19,14 +25,21 @@ namespace GameMod {
             uie.DrawHeaderLarge(position, Loc.LS("SCOREBOARD"));
             position.y += 42f;
             MatchMode mode = NetworkMatch.GetMode();
-            string s = NetworkMatch.GetModeString(mode) + " - " + GameplayManager.Level.DisplayName;
-            uie.DrawSubHeader(s, position);
+            string modeName = NetworkMatch.GetModeString(mode);
+            string level = GameplayManager.Level.DisplayName;
+            if (subHeader == null || modeName != subHeaderMode || level != subHeaderLevel)
+            {
+                subHeader = modeName + " - " + level;
+                subHeaderMode = modeName;
+                subHeaderLevel = level;
+            }
+            uie.DrawSubHeader(subHeader, position);
             position.y += 20f;
             uie.DrawMenuSeparator(position);
             position.y += 20f;
             position.x = 0f;
             position.y += 10f;
-            _UIElement_DrawMpScoreboardRaw_Method.Invoke(uie, new object[] { position });
+            drawMpScoreboardRaw(uie, position);
             position.y = UIManager.UI_BOTTOM - 30f;
             uie.SelectAndDrawItem(Loc.LS("MULTIPLAYER MENU"), position, 100, false);
             position.y -= 62f;

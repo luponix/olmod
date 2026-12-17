@@ -8,6 +8,8 @@ namespace GameMod
 {
     static class MPFixGhostProjectiles
     {
+        static bool[] visibleChunks = new bool[0];
+
         internal static bool BeforeActivateChunks(GameObject[] ___m_master_chunk_array, int ___m_num_chunks_in_level)
         {
             int numSegments = GameManager.m_level_data.NumSegments;
@@ -35,7 +37,9 @@ namespace GameMod
                 return false;
             }
 
-            bool[] array = new bool[___m_num_chunks_in_level];
+            if (visibleChunks.Length != ___m_num_chunks_in_level)
+                visibleChunks = new bool[___m_num_chunks_in_level];
+            bool[] array = visibleChunks;
             for (int j = 0; j < ___m_num_chunks_in_level; j++)
             {
                 array[j] = false;

@@ -7,6 +7,7 @@ using System.Text;
 using System;
 using GameMod.Bots;
 using GameMod.Overrides;
+using GameMod.Perf;
 using GameMod.Replay;
 using HarmonyLib;
 using Overload;
@@ -16,6 +17,15 @@ using UnityEngine;
 
 namespace GameMod.Hooks
 {
+    [HarmonyPatch(typeof(NetworkMatch), "DoGatewayWebTaskTick")]
+    class NetworkMatch_DoGatewayWebTaskTick
+    {
+        static bool Prefix(List<IEnumerator<bool>> ___m_gatewayWebTasks)
+        {
+            return GatewayTasks.AnyPending(___m_gatewayWebTasks);
+        }
+    }
+
     [HarmonyPatch(typeof(NetworkMatch), "RandomAllowedSuperSpawn")]
     class MPAlwaysCloaked_RandomAllowedSuperSpawn
     {

@@ -915,6 +915,8 @@ namespace GameMod
             }
         }
 
+        static readonly string[] loadoutNumbers = { "1", "2", "3", "4" };
+
         static void DrawMpLoadoutSimple(UIElement uie, Vector2 pos, int idx, bool active)
         {
             // This check needed as there can be brief moments where this data isn't populated client-side yet
@@ -932,7 +934,7 @@ namespace GameMod
             pos.x -= num;
             pos.y += 11f;
 
-            uie.DrawStringSmall((idx + 1).ToString(), pos - Vector2.right * 90f, 0.6f, StringOffset.LEFT, c, uie.m_alpha);
+            uie.DrawStringSmall(loadoutNumbers[idx], pos - Vector2.right * 90f, 0.6f, StringOffset.LEFT, c, uie.m_alpha);
 
             pos.x += 30f;
             if (loadout.loadoutType == MPLoadouts.LoadoutType.GUNNER)
@@ -963,7 +965,7 @@ namespace GameMod
             if (wt < WeaponType.NUM) {
                 UIManager.DrawSpriteUI(pos - Vector2.right * (num * 0.5f + 2f), 0.16f, 0.16f, color, uie.m_alpha, (int)(26 + wt));
             }
-            uie.DrawStringSmall(Player.GetWeaponNameNoDefault(wt), pos - Vector2.right * (num * 0.5f - 10f), 0.4f, StringOffset.LEFT, color, 1f, num * 0.95f);
+            uie.DrawStringSmall(wt == WeaponType.NUM ? "-" : Player.WeaponNames[(int)wt], pos - Vector2.right * (num * 0.5f - 10f), 0.4f, StringOffset.LEFT, color, 1f, num * 0.95f);
         }
 
         private static void DrawMpMissileSimple(UIElement uie, Vector2 pos, MissileType mt, bool highlight)
@@ -976,7 +978,7 @@ namespace GameMod
             if (mt < MissileType.NUM) {
                 UIManager.DrawSpriteUI(pos - Vector2.right * (num * 0.5f + 2f), 0.16f, 0.16f, color, uie.m_alpha, (int)(104 + mt));
             }
-            uie.DrawStringSmall(Player.GetMissileNameNoDefault(mt), pos - Vector2.right * (num * 0.5f - 10f), 0.4f, StringOffset.LEFT, color, 1f, num * 0.95f);
+            uie.DrawStringSmall(mt == MissileType.NUM ? "-" : Player.MissileNames[(int)mt], pos - Vector2.right * (num * 0.5f - 10f), 0.4f, StringOffset.LEFT, color, 1f, num * 0.95f);
         }
 
         // This handles the in-match simple overlay selection
@@ -998,7 +1000,7 @@ namespace GameMod
                 pos.y += 60f;
                 pos.x = 0f;
                 float alpha_mod = (GameManager.m_local_player.c_player_ship.m_dying_timer >= 2.5f) ? 0.25f : 1f;
-                __instance.DrawStringSmall(ScriptTutorialMessage.ControlString(CCInput.FIRE_MISSILE) + " - " + Loc.LS("TOGGLE LOADOUT"), pos, 0.4f, StringOffset.CENTER, UIManager.m_col_ui2, alpha_mod, -1f);
+                __instance.DrawStringSmall(ControlPrompts.For(CCInput.FIRE_MISSILE, Loc.LS("TOGGLE LOADOUT")), pos, 0.4f, StringOffset.CENTER, UIManager.m_col_ui2, alpha_mod, -1f);
             }
             else
             {
@@ -1009,8 +1011,7 @@ namespace GameMod
                 pos.y += 20f;
                 if (UIElement.ReadyToRespawn)
                 {
-                    string text = Loc.LS("TOGGLE AUTO-RESPAWN (STATUS: READY!)");
-                    __instance.DrawStringSmall(ScriptTutorialMessage.ControlString(CCInput.FIRE_FLARE) + " - " + text, pos, 0.4f, StringOffset.CENTER, UIManager.m_col_hi5, 1f, -1f);
+                    __instance.DrawStringSmall(ControlPrompts.For(CCInput.FIRE_FLARE, Loc.LS("TOGGLE AUTO-RESPAWN (STATUS: READY!)")), pos, 0.4f, StringOffset.CENTER, UIManager.m_col_hi5, 1f, -1f);
                     if (showing_auto_timer && !GameplayManager.ShowMpScoreboard)
                     {
                         pos.y = -45f;
@@ -1020,7 +1021,7 @@ namespace GameMod
                 }
                 else if (show_respawn_timer)
                 {
-                    string text = ScriptTutorialMessage.ControlString(CCInput.FIRE_FLARE) + " - " + Loc.LS("RESPAWN NOW");
+                    string text = ControlPrompts.For(CCInput.FIRE_FLARE, Loc.LS("RESPAWN NOW"));
                     __instance.DrawStringSmall(text, pos, 0.4f, StringOffset.CENTER, UIManager.m_col_hi5, 1f, -1f);
                     float stringWidth = UIManager.GetStringWidth(text, 8f, 0, -1);
                     float a = __instance.m_alpha * __instance.m_anim_state2;
@@ -1034,8 +1035,7 @@ namespace GameMod
                 }
                 else
                 {
-                    string text = Loc.LS("TOGGLE AUTO-RESPAWN (STATUS: DISABLED)");
-                    __instance.DrawStringSmall(ScriptTutorialMessage.ControlString(CCInput.FIRE_FLARE) + " - " + text, pos, 0.4f, StringOffset.CENTER, UIManager.m_col_hi5, 1f, -1f);
+                    __instance.DrawStringSmall(ControlPrompts.For(CCInput.FIRE_FLARE, Loc.LS("TOGGLE AUTO-RESPAWN (STATUS: DISABLED)")), pos, 0.4f, StringOffset.CENTER, UIManager.m_col_hi5, 1f, -1f);
                     if (showing_auto_timer && !GameplayManager.ShowMpScoreboard)
                     {
                         pos.y = -45f;

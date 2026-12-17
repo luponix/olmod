@@ -38,7 +38,8 @@ namespace GameMod {
 
         public static void OnNewPlayerSnapshotToClient(NetworkMessage msg) {
             if (NetworkMatch.GetMatchState() == MatchState.PREGAME || NetworkMatch.InGameplay()) {
-                NewPlayerSnapshotToClientMessage item = msg.ReadMessage<NewPlayerSnapshotToClientMessage>();
+                NewPlayerSnapshotToClientMessage item = MPClientShipReckoning.MessageOutsideRing();
+                msg.ReadMessage(item);
                 MPClientShipReckoning.AddNewPlayerSnapshot(item, MPNoPositionCompression.NewSnapshotVersion);
             }
         }

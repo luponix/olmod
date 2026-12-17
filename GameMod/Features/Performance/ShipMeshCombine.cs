@@ -9,12 +9,6 @@ namespace GameMod.Perf
     public class ShipMeshCombine : MonoBehaviour
     {
         private const int RetryFrames = 60;
-        private static int s_override = -1;
-
-        public static bool Enabled
-        {
-            get { return s_override >= 0 ? s_override == 1 : GpuPerf.shipCombineVal == 1; }
-        }
 
         private PlayerShip m_ship;
         private int m_build_delay;
@@ -69,7 +63,7 @@ namespace GameMod.Perf
 
         private bool Wanted
         {
-            get { return Enabled && m_ship != null && m_ship.c_player != null && !m_ship.isLocalPlayer && !m_ship.c_player.m_spectator; }
+            get { return m_ship != null && m_ship.c_player != null && !m_ship.isLocalPlayer && !m_ship.c_player.m_spectator; }
         }
 
         void Update()
@@ -241,19 +235,6 @@ namespace GameMod.Perf
             for (int i = 0; i < mounts.Length; i++)
                 if (mounts[i] != null)
                     into.Add(mounts[i].transform);
-        }
-
-        public static void CmdShipMeshCombine()
-        {
-            if (uConsole.GetNumParameters() > 0)
-                s_override = uConsole.GetInt() == 0 ? 0 : 1;
-            uConsole.Log("perf_ship_mesh_combine = " + (Enabled ? "1" : "0") +
-                (s_override >= 0 ? " (console override)" : " (graphics option)"));
-        }
-
-        public static void ForceOn()
-        {
-            s_override = 1;
         }
     }
 }

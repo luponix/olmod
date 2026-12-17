@@ -103,6 +103,7 @@
   <ItemGroup>
     <Compile Include="Core\Config.cs" />
     <Compile Include="Core\Console.cs" />
+    <Compile Include="Core\ControlPrompts.cs" />
     <Compile Include="Core\ControlsExt.cs" />
     <Compile Include="Core\Debugging.cs" />
     <Compile Include="Core\EngineAccess.cs" />
@@ -158,6 +159,7 @@
     <Compile Include="Engine\NetworkMatch.StartMatchMakerRequest.cs" />
     <Compile Include="Engine\NetworkMatch.cs" />
     <Compile Include="Engine\NetworkMessageManager.cs" />
+    <Compile Include="Engine\NetworkScene.cs" />
     <Compile Include="Engine\NetworkSim.cs" />
     <Compile Include="Engine\NetworkSpawnItem.cs" />
     <Compile Include="Engine\NetworkSpawnPlayer.cs" />
@@ -193,6 +195,8 @@
     <Compile Include="Engine\RobotMatcen.cs" />
     <Compile Include="Engine\SaveLoad.cs" />
     <Compile Include="Engine\Server.cs" />
+    <Compile Include="Engine\SmoothSync.cs" />
+    <Compile Include="Engine\State.cs" />
     <Compile Include="Engine\StringParse.cs" />
     <Compile Include="Engine\TriggerBase.cs" />
     <Compile Include="Engine\TriggerEnergy.cs" />
@@ -215,6 +219,7 @@
     <Compile Include="Engine\UpdateDynamicManager.cs" />
     <Compile Include="Engine\UserLevelLoader.cs" />
     <Compile Include="Engine\Viewer.cs" />
+    <Compile Include="Engine\uConsoleGUI.cs" />
     <Compile Include="Engine\uConsoleInput.cs" />
     <Compile Include="Features\AlwaysCloaked.cs" />
     <Compile Include="Features\AmbientUnload.cs" />
@@ -283,9 +288,6 @@
     <Compile Include="Features\FrameTime.cs" />
     <Compile Include="Features\GhostProjectiles.cs" />
     <Compile Include="Features\HUDVelocity.cs" />
-    <Compile Include="Features\PostgameSuper.cs" />
-    <Compile Include="Features\ServerCpuLoad\ServerCpuLoad.cs" />
-    <Compile Include="Features\ServerCpuLoad\UI\ServerCpuLoadHud.cs" />
     <Compile Include="Features\Homing.cs" />
     <Compile Include="Features\Hotkeys.cs" />
     <Compile Include="Features\IPLogging.cs" />
@@ -328,12 +330,21 @@
     <Compile Include="Features\PacketStatus.cs" />
     <Compile Include="Features\PatchVersionInfo.cs" />
     <Compile Include="Features\Performance\AudioBudget.cs" />
+    <Compile Include="Features\Performance\BroadcastStateCollections.cs" />
     <Compile Include="Features\Performance\Commands.cs" />
+    <Compile Include="Features\Performance\ConsoleLogText.cs" />
     <Compile Include="Features\Performance\FrameIntervals.cs" />
     <Compile Include="Features\Performance\FramePacer.cs" />
     <Compile Include="Features\Performance\FramerateLimiter.cs" />
+    <Compile Include="Features\Performance\GatewayTasks.cs" />
+    <Compile Include="Features\Performance\GcDeferral.cs" />
     <Compile Include="Features\Performance\GfxQualitySettings.cs" />
     <Compile Include="Features\Performance\GpuPerformance.cs" />
+    <Compile Include="Features\Performance\HudNumberTexts.cs" />
+    <Compile Include="Features\Performance\ItemSmoothRest.cs" />
+    <Compile Include="Features\Performance\LoadingScreenGui.cs" />
+    <Compile Include="Features\Performance\MainMenuPilotLabel.cs" />
+    <Compile Include="Features\Performance\NetworkIdLookup.cs" />
     <Compile Include="Features\Performance\ParticleLifetime.cs" />
     <Compile Include="Features\Performance\RemoteThunderboltLight.cs" />
     <Compile Include="Features\Performance\RenderExperiments.cs" />
@@ -341,7 +352,10 @@
     <Compile Include="Features\Performance\ShipGuiLayout.cs" />
     <Compile Include="Features\Performance\ShipLightCull.cs" />
     <Compile Include="Features\Performance\ShipMeshCombine.cs" />
+    <Compile Include="Features\Performance\SmoothStateReuse.cs" />
+    <Compile Include="Features\Performance\TobiiStubGaze.cs" />
     <Compile Include="Features\PickupCheck.cs" />
+    <Compile Include="Features\PostgameSuper.cs" />
     <Compile Include="Features\PrevWeapon.cs" />
     <Compile Include="Features\Primaries.cs" />
     <Compile Include="Features\Profiler.cs" />
@@ -374,6 +388,8 @@
     <Compile Include="Features\ServerBrowser\TrackerPost.cs" />
     <Compile Include="Features\ServerBrowser\UI\ServerBrowser.cs" />
     <Compile Include="Features\ServerCleanup.cs" />
+    <Compile Include="Features\ServerCpuLoad\ServerCpuLoad.cs" />
+    <Compile Include="Features\ServerCpuLoad\UI\ServerCpuLoadHud.cs" />
     <Compile Include="Features\ServerOptimization.cs" />
     <Compile Include="Features\ServerPort.cs" />
     <Compile Include="Features\ServerStatLog.cs" />

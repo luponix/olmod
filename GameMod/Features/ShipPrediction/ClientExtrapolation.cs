@@ -304,6 +304,30 @@ namespace GameMod {
         private static float m_last_message_server_time = -1.0f;    // the SERVER's timestamp of the latest message
         private static int m_unsynced_messages_count = 0;           // number of new messages since the last time ResyncTime() was called
         private static object m_last_messages_lock = new object();  // lock used to guard access to buffer contents AND m_last_update_time
+        private static readonly NewPlayerSnapshotToClientMessage[] m_received_messages = {
+            new NewPlayerSnapshotToClientMessage(), new NewPlayerSnapshotToClientMessage(), new NewPlayerSnapshotToClientMessage(),
+            new NewPlayerSnapshotToClientMessage(), new NewPlayerSnapshotToClientMessage()
+        };
+
+        public static NewPlayerSnapshotToClientMessage MessageOutsideRing()
+        {
+            lock (m_last_messages_lock) {
+                foreach (NewPlayerSnapshotToClientMessage message in m_received_messages) {
+                    if (!IsInRing(message))
+                        return message;
+                }
+            }
+            throw new InvalidOperationException("every received snapshot message is in the ring");
+        }
+
+        private static bool IsInRing(NewPlayerSnapshotToClientMessage message)
+        {
+            for (int i = 0; i < m_last_messages_ring.Length; i++) {
+                if (m_last_messages_ring[i] == message)
+                    return true;
+            }
+            return false;
+        }
 
         private static void EnqueueToRing(NewPlayerSnapshotToClientMessage msg, bool estimateVelocities = false)
         {

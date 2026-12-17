@@ -51,15 +51,20 @@ namespace GameMod {
                 DrawDeathSummary(__instance);
         }
 
+        static DeathReviewView view;
+
         static void DrawDeathSummary(UIElement uie) {
+            if (view == null || view.review != MPDeathReview.lastDeathReview || Time.unscaledTime >= view.refreshTime)
+                view = new DeathReviewView(MPDeathReview.lastDeathReview);
+
             Vector2 pos;
             if (MPDeathReview.stickyDeathReview) {
                 pos = new Vector2(UIManager.UI_LEFT + 160f, UIManager.UI_TOP + 250f);
             } else {
                 pos = new Vector2((UIManager.UI_LEFT + UIManager.UI_RIGHT) / 2f, UIManager.UI_TOP + 180f);
             }
-            var killer = Overload.NetworkManager.m_Players.FirstOrDefault(x => x.netId == MPDeathReview.lastDeathReview.m_killer_id);
-            var assister = Overload.NetworkManager.m_Players.FirstOrDefault(x => x.netId == MPDeathReview.lastDeathReview.m_assister_id);
+            var killer = view.killer;
+            var assister = view.assister;
 
             var c = UIManager.m_col_red;
             var alpha_mod = 1f;
@@ -68,52 +73,46 @@ namespace GameMod {
             if ((!MPDeathReview.stickyDeathReview || MPDeathReview.showDeathReviewDetails) && killer && killer != GameManager.m_local_player) {
                 UIManager.DrawQuadBarHorizontal(pos - Vector2.down * 24f, 103f, 36f, 36f, 0.3f * UIManager.m_col_black, 199);
                 c = NetworkMatch.IsTeamMode(NetworkMatch.GetMode()) ? MPTeams.TeamColor(killer.m_mp_team, 0) : UIManager.m_col_red;
-                var damages = MPDeathReview.lastDeathReview.players.FirstOrDefault(x => x.Key == killer.netId).Value;
-                DrawHeader(uie, pos, $"KILLER: {killer.m_mp_name}", $"[{(damages.Sum(x => x.damage) / MPDeathReview.lastDeathReview.players.SelectMany(x => x.Value).Sum(x => x.damage)):P0}]", w, c, 0.35f);
+                DrawHeader(uie, pos, view.killerTitle, view.killerShare, w, c, 0.35f);
                 pos.y += 32f;
-                DrawDamageSummary(uie, pos, c, 0.45f, alpha_mod, damages);
+                DrawDamageSummary(uie, pos, c, 0.45f, alpha_mod, view.killerDamage);
                 pos.y += 40f;
             }
 
             if (MPDeathReview.showDeathReviewDetails && assister != null && assister.netId != killer.netId) {
                 UIManager.DrawQuadBarHorizontal(pos - Vector2.down * 24f, 103f, 36f, 36f, 0.3f * UIManager.m_col_black, 199);
                 c = NetworkMatch.IsTeamMode(NetworkMatch.GetMode()) ? MPTeams.TeamColor(assister.m_mp_team, 0) : UIManager.m_col_white;
-                var damages = MPDeathReview.lastDeathReview.players.FirstOrDefault(x => x.Key == assister.netId).Value;
-                DrawHeader(uie, pos, $"ASSIST: {assister.m_mp_name}", $"[{(damages.Sum(x => x.damage) / MPDeathReview.lastDeathReview.players.SelectMany(x => x.Value).Sum(x => x.damage)):P0}]", w, c, 0.35f);
+                DrawHeader(uie, pos, view.assisterTitle, view.assisterShare, w, c, 0.35f);
                 pos.y += 32f;
-                DrawDamageSummary(uie, pos, c, 0.45f, alpha_mod, damages);
+                DrawDamageSummary(uie, pos, c, 0.45f, alpha_mod, view.assisterDamage);
                 pos.y += 40f;
             }
 
             // Other enemy damage not contributed by killer/assister
-            var otherIds = Overload.NetworkManager.m_Players.Where(x => x.netId != GameManager.m_local_player.netId && x != killer && x != assister && (x.m_mp_team == MpTeam.ANARCHY || x.m_mp_team != GameManager.m_local_player.m_mp_team)).Select(x => x.netId);
-            if (MPDeathReview.showDeathReviewDetails && MPDeathReview.lastDeathReview.players.Any(x => otherIds.Contains(x.Key))) {
+            if (MPDeathReview.showDeathReviewDetails && view.hasOther) {
                 UIManager.DrawQuadBarHorizontal(pos - Vector2.down * 24f, 103f, 36f, 36f, 0.3f * UIManager.m_col_black, 199);
-                var otherDamages = MPDeathReview.lastDeathReview.players.Where(x => otherIds.Contains(x.Key)).SelectMany(x => x.Value);
                 c = NetworkMatch.IsTeamMode(NetworkMatch.GetMode()) ? MPTeams.TeamColor(GameManager.m_local_player.m_mp_team, 0) : UIManager.m_col_white;
-                DrawHeader(uie, pos, "OTHER", $"[{(otherDamages.Sum(x => x.damage) / MPDeathReview.lastDeathReview.players.SelectMany(x => x.Value).Sum(x => x.damage)):P0}]", w, c, 0.35f);
+                DrawHeader(uie, pos, "OTHER", view.otherShare, w, c, 0.35f);
                 pos.y += 32f;
-                DrawDamageSummary(uie, pos, c, 0.45f, alpha_mod, otherDamages);
+                DrawDamageSummary(uie, pos, c, 0.45f, alpha_mod, view.otherDamage);
                 pos.y += 40f;
             }
 
             // Self and misc damage
-            var selfIds = Overload.NetworkManager.m_Players.Where(x => x.netId == GameManager.m_local_player.netId || (NetworkMatch.GetMode() == MatchMode.TEAM_ANARCHY && x.m_mp_team == GameManager.m_local_player.m_mp_team)).Select(x => x.netId);
-            if ((MPDeathReview.showDeathReviewDetails || killer == GameManager.m_local_player && !MPDeathReview.stickyDeathReview) && MPDeathReview.lastDeathReview.players.Any(x => selfIds.Contains(x.Key))) {
+            if ((MPDeathReview.showDeathReviewDetails || killer == GameManager.m_local_player && !MPDeathReview.stickyDeathReview) && view.hasSelf) {
                 UIManager.DrawQuadBarHorizontal(pos - Vector2.down * 24f, 103f, 36f, 36f, 0.3f * UIManager.m_col_black, 199);
-                var selfDamages = MPDeathReview.lastDeathReview.players.Where(x => selfIds.Contains(x.Key)).SelectMany(x => x.Value);
                 c = NetworkMatch.IsTeamMode(NetworkMatch.GetMode()) ? MPTeams.TeamColor(GameManager.m_local_player.m_mp_team, 0) : UIManager.m_col_white;
-                DrawHeader(uie, pos, "SELF/MISC", $"[{(selfDamages.Sum(x => x.damage) / MPDeathReview.lastDeathReview.players.SelectMany(x => x.Value).Sum(x => x.damage)):P0}]", w, c, 0.35f);
+                DrawHeader(uie, pos, "SELF/MISC", view.selfShare, w, c, 0.35f);
                 pos.y += 32f;
-                DrawDamageSummary(uie, pos, c, 0.45f, alpha_mod, selfDamages);
+                DrawDamageSummary(uie, pos, c, 0.45f, alpha_mod, view.selfDamage);
                 pos.y += 40f;
             }
 
-            if (MPDeathReview.stickyDeathReview || (!MPDeathReview.showDeathReviewDetails && ((assister != null && assister.netId != killer.netId) || MPDeathReview.lastDeathReview.players.Any(x => otherIds.Contains(x.Key)) || (killer != GameManager.m_local_player && MPDeathReview.lastDeathReview.players.Any(x => selfIds.Contains(x.Key)))))) {
+            if (MPDeathReview.stickyDeathReview || (!MPDeathReview.showDeathReviewDetails && ((assister != null && assister.netId != killer.netId) || view.hasOther || (killer != GameManager.m_local_player && view.hasSelf)))) {
                 if (MPDeathReview.stickyDeathReview && !MPDeathReview.showDeathReviewDetails) {
                     pos.y = 100f;
                 }
-                uie.DrawStringSmall(ScriptTutorialMessage.ControlString(CCInput.USE_BOOST) + " - SHOW MORE DETAILS", pos + Vector2.down * 18f, 0.3f, StringOffset.CENTER, UIManager.m_col_ui5 * 0.7f, alpha_mod, -1f);
+                uie.DrawStringSmall(ControlPrompts.For(CCInput.USE_BOOST, "SHOW MORE DETAILS"), pos + Vector2.down * 18f, 0.3f, StringOffset.CENTER, UIManager.m_col_ui5 * 0.7f, alpha_mod, -1f);
             }
         }
 
@@ -131,28 +130,23 @@ namespace GameMod {
             uie.DrawWideBox(pos, w, 1.2f, c, 1f, 4);
         }
 
-        static void DrawDamageSummary(UIElement uie, Vector2 pos, Color c, float sc, float m_alpha, IEnumerable<DamageSummary> ds) {
+        static void DrawDamageSummary(UIElement uie, Vector2 pos, Color c, float sc, float m_alpha, DamageGroup[] groups) {
             pos.x -= 125f;
-            var grouped = ds.GroupBy(x => x.weapon).OrderByDescending(x => x.Sum(y => y.damage));
-            int i = 0;
-            foreach (var g in grouped) {
-                var w = 10f + (((int)Math.Max(0f, Mathf.Log10(g.Sum(y => y.damage))) + 1f) * 10f * sc);
+            for (int i = 0; i < groups.Length && i < 5; i++) {
+                var w = 10f + (((int)Math.Max(0f, Mathf.Log10(groups[i].damage)) + 1f) * 10f * sc);
                 pos.x += w;
-                uie.DrawDigitsVariable(pos, (int)Math.Max(1f, g.Sum(y => y.damage)), sc, StringOffset.CENTER, c, m_alpha);
+                uie.DrawDigitsVariable(pos, (int)Math.Max(1f, groups[i].damage), sc, StringOffset.CENTER, c, m_alpha);
                 pos.x += w;
-                var tex_index = GetTextureIndex(g.Key);
+                var tex_index = GetTextureIndex(groups[i].weapon);
                 if (tex_index >= 0) {
-                    UIManager.DrawSpriteUI(pos, 0.3f * sc, 0.3f * sc, c, m_alpha, GetTextureIndex(g.Key));
+                    UIManager.DrawSpriteUI(pos, 0.3f * sc, 0.3f * sc, c, m_alpha, tex_index);
                 } else {
                     uie.DrawStringSmall(">", pos, sc * 0.75f, StringOffset.CENTER, c, m_alpha);
                 }
 
                 pos.x += 10f;
-                if (i + 1 < grouped.Count() && i + 1 < 5)
+                if (i + 1 < groups.Length && i + 1 < 5)
                     uie.DrawStringSmall("·", pos, sc * 1.5f, StringOffset.CENTER, c, m_alpha * 0.5f);
-                if (i + 1 > 4)
-                    break;
-                i++;
             }
         }
 
@@ -331,6 +325,72 @@ namespace GameMod {
     public class DamageSummary {
         public ProjPrefab weapon;
         public float damage;
+    }
+
+    struct DamageGroup {
+        public ProjPrefab weapon;
+        public float damage;
+    }
+
+    class DeathReviewView {
+        public readonly DeathReviewMessage review;
+        public readonly float refreshTime;
+        public readonly Player killer;
+        public readonly Player assister;
+        public readonly string killerTitle, killerShare, assisterTitle, assisterShare, otherShare, selfShare;
+        public readonly DamageGroup[] killerDamage, assisterDamage, otherDamage, selfDamage;
+        public readonly bool hasOther, hasSelf;
+
+        public DeathReviewView(DeathReviewMessage review) {
+            this.review = review;
+            var players = Overload.NetworkManager.m_Players;
+            var local = GameManager.m_local_player;
+            refreshTime = Time.unscaledTime + 0.5f;
+            killer = players.FirstOrDefault(x => x.netId == review.m_killer_id);
+            assister = players.FirstOrDefault(x => x.netId == review.m_assister_id);
+            float total = review.players.SelectMany(x => x.Value).Sum(x => x.damage);
+
+            if (killer != null) {
+                var damages = DamageOf(killer.netId);
+                killerTitle = $"KILLER: {killer.m_mp_name}";
+                killerShare = Share(damages, total);
+                killerDamage = Group(damages);
+            }
+            if (assister != null) {
+                var damages = DamageOf(assister.netId);
+                assisterTitle = $"ASSIST: {assister.m_mp_name}";
+                assisterShare = Share(damages, total);
+                assisterDamage = Group(damages);
+            }
+
+            var otherIds = players.Where(x => x.netId != local.netId && x != killer && x != assister && (x.m_mp_team == MpTeam.ANARCHY || x.m_mp_team != local.m_mp_team)).Select(x => x.netId).ToList();
+            hasOther = review.players.Any(x => otherIds.Contains(x.Key));
+            var otherDamages = review.players.Where(x => otherIds.Contains(x.Key)).SelectMany(x => x.Value).ToList();
+            otherShare = Share(otherDamages, total);
+            otherDamage = Group(otherDamages);
+
+            var selfIds = players.Where(x => x.netId == local.netId || (NetworkMatch.GetMode() == MatchMode.TEAM_ANARCHY && x.m_mp_team == local.m_mp_team)).Select(x => x.netId).ToList();
+            hasSelf = review.players.Any(x => selfIds.Contains(x.Key));
+            var selfDamages = review.players.Where(x => selfIds.Contains(x.Key)).SelectMany(x => x.Value).ToList();
+            selfShare = Share(selfDamages, total);
+            selfDamage = Group(selfDamages);
+        }
+
+        List<DamageSummary> DamageOf(NetworkInstanceId id) {
+            List<DamageSummary> damages;
+            return review.players.TryGetValue(id, out damages) ? damages : new List<DamageSummary>();
+        }
+
+        static string Share(List<DamageSummary> damages, float total) {
+            return $"[{(damages.Sum(x => x.damage) / total):P0}]";
+        }
+
+        static DamageGroup[] Group(List<DamageSummary> damages) {
+            return damages.GroupBy(x => x.weapon)
+                .Select(g => new DamageGroup { weapon = g.Key, damage = g.Sum(y => y.damage) })
+                .OrderByDescending(g => g.damage)
+                .ToArray();
+        }
     }
 
     public class DeathReviewMessage : MessageBase {

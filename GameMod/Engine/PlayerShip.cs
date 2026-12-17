@@ -722,7 +722,7 @@ namespace GameMod.Hooks
         static void Postfix(PlayerShip __instance)
         {
             if (__instance.c_player.isLocalPlayer)
-                System.GC.Collect();
+                GcDeferral.CollectAtLocalDeath();
         }
     }
 
@@ -740,6 +740,15 @@ namespace GameMod.Hooks
                 return true;
             ShipEffectMesh.KeepEffectMeshProperties(ref ___m_spawn_mpb, str, cloak);
             return false;
+        }
+    }
+
+    [HarmonyPatch(typeof(PlayerShip), "DrawSpawnMesh")]
+    class PlayerShip_DrawSpawnMesh
+    {
+        static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        {
+            return ShipEffectMesh.UseCachedMountFilters(instructions, "DrawSpawnMesh");
         }
     }
 

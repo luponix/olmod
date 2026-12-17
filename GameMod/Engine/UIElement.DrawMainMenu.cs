@@ -1,3 +1,4 @@
+using GameMod.Perf;
 using GameMod.VersionHandling;
 using Overload;
 using UnityEngine;
@@ -25,10 +26,10 @@ namespace GameMod.Overrides
             if (!string.IsNullOrEmpty(PilotManager.PilotName))
             {
                 position.x = UIManager.UI_LEFT + 10f;
-                uie.DrawStringSmall(Loc.LS("PILOT:") + " " + PilotManager.PilotName.ToUpper(), position, 0.5f, StringOffset.LEFT, UIManager.m_col_ui1, 0.5f);
+                uie.DrawStringSmall(MainMenuPilotLabel.Text(), position, 0.5f, StringOffset.LEFT, UIManager.m_col_ui1, 0.5f);
             }
             position.x = UIManager.UI_RIGHT - 10f;
-            uie.DrawStringSmall(PatchVersionInfo.GetVersion(string.Format(Loc.LS("VERSION {0}.{1} BUILD {2}"), GameManager.Version.Major, GameManager.Version.Minor, GameManager.Version.Build)), position, 0.5f, StringOffset.RIGHT, UIManager.m_col_ui1, 0.5f);
+            uie.DrawStringSmall(PatchVersionInfo.VersionLabel(), position, 0.5f, StringOffset.RIGHT, UIManager.m_col_ui1, 0.5f);
             if (GameManager.m_newest_version != null && GameManager.m_newest_version > GameManager.Version)
             {
                 position.y += 50f;

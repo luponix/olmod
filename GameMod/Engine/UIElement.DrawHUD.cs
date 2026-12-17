@@ -1,5 +1,6 @@
 using System;
 using GameMod.Core;
+using GameMod.Perf;
 using Overload;
 using UnityEngine;
 
@@ -54,7 +55,7 @@ namespace GameMod.Overrides
                 {
                     vector.y -= 165f;
                     UIElement.average_fps = FrameTime.CalculateFPS();
-                    uie.DrawStringSmall("FPS: " + (int)UIElement.average_fps, vector, 0.5f, StringOffset.CENTER, UIManager.m_col_ui4, 1f);
+                    uie.DrawStringSmall(HudNumberTexts.Fps((int)UIElement.average_fps), vector, 0.5f, StringOffset.CENTER, UIManager.m_col_ui4, 1f);
                     if ((float)LocalPlayer(uie).m_hitpoints < 0f)
                     {
                         vector.y -= 30f;

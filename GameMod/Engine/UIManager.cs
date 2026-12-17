@@ -4,6 +4,7 @@ using System.Reflection.Emit;
 using System.Reflection;
 using System;
 using GameMod.Overrides;
+using GameMod.Perf;
 using GameMod.Replay;
 using HarmonyLib;
 using Overload;
@@ -129,6 +130,20 @@ namespace GameMod.Hooks
         static bool Prefix(Player player, ref Vector2 offset)
         {
             return MPColoredPlayerNames.DrawLargerPlayerName(player, ref offset);
+        }
+    }
+
+    [HarmonyPatch(typeof(UIManager), "UpdateEyePositionBuffer")]
+    class UIManager_UpdateEyePositionBuffer
+    {
+        static bool Prepare()
+        {
+            return TobiiStubGaze.HostIsStub();
+        }
+
+        static bool Prefix()
+        {
+            return TobiiStubGaze.SkipGazePoll();
         }
     }
 
