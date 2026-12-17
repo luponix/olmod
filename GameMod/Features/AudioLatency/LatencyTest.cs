@@ -78,7 +78,6 @@ namespace GameMod
         private static AudioSource speaker;
         private static volatile bool audioReset;
         private static bool watchingAudioReset;
-        private static int vSyncBeforeTest;
 
         public static string MicrophoneName
         {
@@ -205,9 +204,6 @@ namespace GameMod
             Unstable = false;
             Detail = null;
             GameManager.m_audio.MusicVolume = 0f;
-            vSyncBeforeTest = QualitySettings.vSyncCount;
-            QualitySettings.vSyncCount = 0;
-            Perf.FramePacer.ForcedFramerate = 200;
             UIManager.m_menu_selection = -1;
             Enter(Phase.Listening);
         }
@@ -543,8 +539,6 @@ namespace GameMod
             MicrophoneInput.Stop();
             checkPress = -1;
             GameManager.m_audio.MusicVolume = MenuManager.opt_volume_music;
-            QualitySettings.vSyncCount = vSyncBeforeTest;
-            Perf.FramePacer.ForcedFramerate = 0;
             MenuManager.SetDefaultSelection(SelectionStart);
             Enter(next);
         }
