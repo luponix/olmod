@@ -397,6 +397,15 @@ namespace GameMod.Hooks
     }
 
     [HarmonyPatch(typeof(Client), "RegisterHandlers")]
+    class ServerCpuLoad_Client_RegisterHandlers
+    {
+        static void Postfix()
+        {
+            ServerCpuLoad.RegisterClientHandler();
+        }
+    }
+
+    [HarmonyPatch(typeof(Client), "RegisterHandlers")]
     public class MPTeams_Client_RegisterHandlers
     {
         static void Postfix()
