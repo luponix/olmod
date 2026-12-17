@@ -341,6 +341,15 @@ namespace GameMod.Hooks
     }
 
     [HarmonyPatch(typeof(UIElement), "DrawHUD")]
+    class ServerCpuLoad_UIElement_DrawHUD
+    {
+        static void Postfix(UIElement __instance)
+        {
+            ServerCpuLoadHud.Draw(__instance);
+        }
+    }
+
+    [HarmonyPatch(typeof(UIElement), "DrawHUD")]
     class MatchModeRace_UIElement_DrawHUD
     {
         static void Postfix(UIElement __instance)

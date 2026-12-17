@@ -109,6 +109,10 @@ namespace GameMod {
                                     MPScoreboards.ShowScores = !MPScoreboards.ShowScores;
                                     MenuManager.PlayCycleSound(1f, (float)UIManager.m_select_dir);
                                     break;
+                                case 15:
+                                    ServerCpuLoad.CycleShowMode(UIManager.m_select_dir);
+                                    MenuManager.PlayCycleSound(1f, (float)UIManager.m_select_dir);
+                                    break;
                                 default:
                                     if (menu_selection == 100)
                                     {

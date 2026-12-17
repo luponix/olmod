@@ -157,6 +157,7 @@ namespace GameMod {
                 HUDVelocity.MenuManagerEnabled = ModPrefs.GetBool("MP_PM_SHOWHUDVELOCITY", HUDVelocity.MenuManagerEnabled);
                 FrameTime.mms_show_framerate = ModPrefs.GetBool("MP_PM_SHOWFRAMERATE", FrameTime.mms_show_framerate);
                 MPScoreboards.ShowScores = ModPrefs.GetBool("MP_PM_SHOW_SCORES", MPScoreboards.ShowScores);
+                ServerCpuLoad.Show = (ServerCpuLoad.ShowMode)ModPrefs.GetInt("MP_PM_SHOW_SERVER_LOAD", (int)ServerCpuLoad.Show);
                 MPSoundOcclusion.mms_audio_occlusion_strength = ModPrefs.GetInt("MP_PM_AUDIO_OCCLUSION_STRENGTH", MPSoundOcclusion.mms_audio_occlusion_strength);
                 MenuMusic.SetModeFromPrefs(ModPrefs.GetInt("MENU_MUSIC_MODE", (int)MenuMusic.Mode));
                 MPDirectionalWarning.mms_directional_warnings = ModPrefs.GetBool("MP_PM_DIRECTIONAL_WARNINGS", MPDirectionalWarning.mms_directional_warnings);
@@ -261,6 +262,7 @@ namespace GameMod {
             ModPrefs.SetBool("MP_PM_SHOWHUDVELOCITY", HUDVelocity.MenuManagerEnabled);
             ModPrefs.SetBool("MP_PM_SHOWFRAMERATE", FrameTime.mms_show_framerate);
             ModPrefs.SetBool("MP_PM_SHOW_SCORES", MPScoreboards.ShowScores);
+            ModPrefs.SetInt("MP_PM_SHOW_SERVER_LOAD", (int)ServerCpuLoad.Show);
             ModPrefs.SetInt("MP_PM_AUDIO_OCCLUSION_STRENGTH", MPSoundOcclusion.mms_audio_occlusion_strength);
             ModPrefs.SetInt("MENU_MUSIC_MODE", (int)MenuMusic.Mode);
             ModPrefs.SetBool("MP_PM_DIRECTIONAL_WARNINGS", MPDirectionalWarning.mms_directional_warnings);

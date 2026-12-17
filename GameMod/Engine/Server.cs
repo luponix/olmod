@@ -333,6 +333,15 @@ namespace GameMod.Hooks
     }
 
     [HarmonyPatch(typeof(Server), "RegisterHandlers")]
+    class ServerCpuLoad_Server_RegisterHandlers
+    {
+        static void Postfix()
+        {
+            ServerCpuLoad.StartMeasuring();
+        }
+    }
+
+    [HarmonyPatch(typeof(Server), "RegisterHandlers")]
     class MPTeams_Server_RegisterHandlers
     {
         static void Postfix()

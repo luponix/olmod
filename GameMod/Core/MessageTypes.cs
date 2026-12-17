@@ -61,6 +61,7 @@ namespace GameMod
 
         public const short MsgMassdriverProjectilePacket = 157;
 
+        public const short MsgServerCpuLoad = 176;
 
         // Do not use 400, it is in use by Mod-Projdata.dll.
     }
