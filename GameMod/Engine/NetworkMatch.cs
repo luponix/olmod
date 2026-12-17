@@ -80,6 +80,15 @@ namespace GameMod.Hooks
         }
     }
 
+    [HarmonyPatch(typeof(NetworkMatch), "ProcessPostgame")]
+    class PostgameSuper_NetworkMatch_ProcessPostgame
+    {
+        static void Postfix(ref float ___m_spawn_super_timer)
+        {
+            global::GameMod.PostgameSuper.TickSuperTimer(ref ___m_spawn_super_timer);
+        }
+    }
+
     [HarmonyPatch(typeof(NetworkMatch), "InitBeforeEachMatch")]
     class CreeperSyncMatchInit
     {

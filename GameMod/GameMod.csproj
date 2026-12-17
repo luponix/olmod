@@ -283,6 +283,7 @@
     <Compile Include="Features\FrameTime.cs" />
     <Compile Include="Features\GhostProjectiles.cs" />
     <Compile Include="Features\HUDVelocity.cs" />
+    <Compile Include="Features\PostgameSuper.cs" />
     <Compile Include="Features\ServerCpuLoad\ServerCpuLoad.cs" />
     <Compile Include="Features\ServerCpuLoad\UI\ServerCpuLoadHud.cs" />
     <Compile Include="Features\Homing.cs" />
