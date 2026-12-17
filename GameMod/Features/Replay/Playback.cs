@@ -491,7 +491,8 @@ namespace GameMod.Replay
                 damageType == DamageType.ENERGY ? SFXCue.impact_energy_bot : SFXCue.impact_projectile,
                 pos, UnityEngine.Random.Range(0.3f, 0.5f) + Mathf.Min(0.5f, damage * 0.03f));
             ExplosionManager.CreateMinorExplosion(pos);
-            if (victimIndex == Viewpoint.Watching && GameManager.m_shake_manager != null)
+            if (victimIndex == Viewpoint.Watching && Viewpoint.Mode == CameraMode.FirstPerson &&
+                GameManager.m_shake_manager != null)
             {
                 float shake = damage * 0.05f;
                 shakingFromImpactFx = true;
