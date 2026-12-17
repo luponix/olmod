@@ -10,7 +10,11 @@ olmod.so: olmod.o
 olmod.dylib: olmod.o
 	$(CC) -dynamiclib -o $@ $^
 
-GameMod.dll: ../GameMod/*.cs ../GameMod/*/*.cs
+GAMEMOD_DEPS := $(shell find ../GameMod -name '*.cs') \
+	$(wildcard ../GameMod/Core/Resources/lang/*.txt) \
+	../GameMod/Core/Resources/meshes ../GameMod/0Harmony.dll mono_build.sh
+
+GameMod.dll: $(GAMEMOD_DEPS)
 	./mono_build.sh
 
 clean:
