@@ -38,7 +38,7 @@ namespace GameMod {
 
         public static int CheckPing(int packetType, byte[] packetData, IPEndPoint senderEndPoint, UdpClient client) // packetType is actually an enum but it's private so use int here
         {
-            if (BitConverter.ToInt32(packetData, 0) == -1) // seqnum -1 = ping packet
+            if (packetData.Length >= 12 && BitConverter.ToInt32(packetData, 0) == -1) // seqnum -1 = ping packet
             {
                 ProcessPing(packetData, senderEndPoint, client);
                 return 0;
