@@ -680,14 +680,40 @@ namespace GameMod
 
         private static void OnServerCustomLoadoutDataMessage(NetworkMessage rawMsg)
         {
-            MPLoadouts.StoreNetworkLoadout(rawMsg.ReadMessage<MPLoadouts.LoadoutDataMessage>());
+            var msg = rawMsg.ReadMessage<MPLoadouts.LoadoutDataMessage>();
+            msg.lobby_id = rawMsg.conn.connectionId;
+            if (!IsValidLoadoutData(msg))
+            {
+                Debug.LogWarningFormat("[Loadouts] rejected custom loadout data from connection {0}", rawMsg.conn.connectionId);
+                return;
+            }
+            MPLoadouts.StoreNetworkLoadout(msg);
+        }
+
+        static bool IsValidLoadoutData(MPLoadouts.LoadoutDataMessage msg)
+        {
+            if (msg.loadouts.Count < 1 || msg.loadouts.Count > MPLoadouts.Loadouts.Length)
+                return false;
+            if (msg.selected_idx < 0 || msg.selected_idx >= msg.loadouts.Count)
+                return false;
+            foreach (var loadout in msg.loadouts)
+            {
+                if (loadout.weapons.Count < 1 || loadout.weapons.Count > 8 || loadout.missiles.Count < 1 || loadout.missiles.Count > 8)
+                    return false;
+                if (loadout.weapons.Any(w => w < 0 || w > WeaponType.NUM) || loadout.missiles.Any(m => m < 0 || m > MissileType.NUM))
+                    return false;
+            }
+            return true;
         }
 
         private static void OnServerSetCustomLoadoutMessage(NetworkMessage rawMsg)
         {
             var msg = rawMsg.ReadMessage<MPLoadouts.SetCustomLoadoutMessage>();
+            msg.lobby_id = rawMsg.conn.connectionId;
             if (MPLoadouts.NetworkLoadouts.ContainsKey(msg.lobby_id))
             {
+                if (msg.selected_idx < 0 || msg.selected_idx >= MPLoadouts.NetworkLoadouts[msg.lobby_id].loadouts.Count)
+                    return;
                 MPLoadouts.NetworkLoadouts[msg.lobby_id].selected_idx = msg.selected_idx;
 
                 foreach (var player in Overload.NetworkManager.m_Players.Where(x => x.connectionToClient.connectionId > 0))
@@ -890,6 +916,8 @@ namespace GameMod
             if (MPLoadouts.NetworkLoadouts.ContainsKey(lobby_id))
             {
                 var loadout_idx = player.isLocalPlayer ? MPLoadouts.mms_selected_loadout_idx : MPLoadouts.NetworkLoadouts[lobby_id].selected_idx;
+                if (loadout_idx < 0 || loadout_idx >= MPLoadouts.NetworkLoadouts[lobby_id].loadouts.Count)
+                    loadout_idx = 0;
                 SetMultiplayerLoadout(player, lobby_id, loadout_idx);
                 SetMultiplayerModifiers(player, loadout_data, use_loadout1);
             }
