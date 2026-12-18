@@ -329,6 +329,7 @@ namespace GameMod {
     {
         private static Hashtable m_prefs_hashtable = new Hashtable();
         private static string m_serialized_data = string.Empty;
+        private static string m_serialized_filename;
 
         private static object oldPrefs, oldData;
 
@@ -357,6 +358,7 @@ namespace GameMod {
             SwapPre();
             GamePreferences.Load(filename);
             SwapPost();
+            m_serialized_filename = filename;
             bool loaded = m_serialized_data != null;
             GfxQualitySettings.LoadPrefs();
             GpuPerf.LoadPrefs();
@@ -369,9 +371,12 @@ namespace GameMod {
             GfxQualitySettings.StorePrefs();
             GpuPerf.StorePrefs();
             ImpactMarks.StorePrefs();
+            if (filename != m_serialized_filename)
+                m_serialized_data = null;
             SwapPre();
             GamePreferences.Flush(filename);
             SwapPost();
+            m_serialized_filename = filename;
         }
 
         public static void DeleteAll()
