@@ -156,8 +156,21 @@ namespace GameMod
 
             if (downloadRequired)
             {
-                foreach (var x in LookupAndDownloadLevel(levelIdHash))
+                var steps = LookupAndDownloadLevel(levelIdHash).GetEnumerator();
+                while (true)
                 {
+                    try
+                    {
+                        if (!steps.MoveNext())
+                            break;
+                    }
+                    catch (Exception ex)
+                    {
+                        _callbacks.LogDebug(ex);
+                        _callbacks.LogError("LEVEL DOWNLOAD FAILED", true);
+                        _callbacks.DownloadFailed();
+                        yield break;
+                    }
                     yield return null;
                 }
             }
