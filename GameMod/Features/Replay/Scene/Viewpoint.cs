@@ -35,7 +35,7 @@ namespace GameMod.Replay
         {
             Watching = -1;
             Mode = CameraMode.Free;
-            hiddenHullRenderers = null;
+            RestoreShip();
         }
 
         public static void Watch(int rosterIndex)
@@ -181,9 +181,13 @@ namespace GameMod.Replay
         }
 
         private static MeshRenderer[] hiddenHullRenderers;
+        private static bool[] hullWasEnabled;
+        private static Collider[] disabledColliders;
+        private static bool[] colliderWasEnabled;
 
         public static void HideShip()
         {
+            RestoreShip();
             var ship = GameManager.m_player_ship;
             if (ship == null)
                 return;
@@ -197,14 +201,39 @@ namespace GameMod.Replay
                         continue;
                     if (cameraTransform != null && renderer.transform.IsChildOf(cameraTransform))
                         continue;
-                    renderer.enabled = false;
                     hull.Add(renderer);
                 }
                 hiddenHullRenderers = hull.ToArray();
+                hullWasEnabled = new bool[hiddenHullRenderers.Length];
+                for (int i = 0; i < hiddenHullRenderers.Length; i++)
+                {
+                    hullWasEnabled[i] = hiddenHullRenderers[i].enabled;
+                    hiddenHullRenderers[i].enabled = false;
+                }
             }
-            foreach (var collider in ship.GetComponentsInChildren<Collider>(true))
-                if (collider != null)
-                    collider.enabled = false;
+            disabledColliders = ship.GetComponentsInChildren<Collider>(true);
+            colliderWasEnabled = new bool[disabledColliders.Length];
+            for (int i = 0; i < disabledColliders.Length; i++)
+            {
+                colliderWasEnabled[i] = disabledColliders[i].enabled;
+                disabledColliders[i].enabled = false;
+            }
+        }
+
+        public static void RestoreShip()
+        {
+            if (hiddenHullRenderers != null)
+                for (int i = 0; i < hiddenHullRenderers.Length; i++)
+                    if (hiddenHullRenderers[i] != null)
+                        hiddenHullRenderers[i].enabled = hullWasEnabled[i];
+            if (disabledColliders != null)
+                for (int i = 0; i < disabledColliders.Length; i++)
+                    if (disabledColliders[i] != null)
+                        disabledColliders[i].enabled = colliderWasEnabled[i];
+            hiddenHullRenderers = null;
+            hullWasEnabled = null;
+            disabledColliders = null;
+            colliderWasEnabled = null;
         }
 
         public static void KeepShipInert()
