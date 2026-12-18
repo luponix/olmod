@@ -2,7 +2,6 @@
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Timers;
 using HarmonyLib;
 using Overload;
 using UnityEngine;
@@ -666,7 +665,7 @@ namespace GameMod
                 {
                     if (!__instance.CanFireMissileAmmo(MissileType.NUM))
                     {
-                        new DelayedSwitchTimer().Awake();
+                        delayedMissileSwitchSeconds = 0.25f;
                         return false;
                     }
                 }
@@ -702,6 +701,12 @@ namespace GameMod
                     waitingSwapWeaponType = "";
                 }
             }
+            if (delayedMissileSwitchSeconds > 0f)
+            {
+                delayedMissileSwitchSeconds -= Time.unscaledDeltaTime;
+                if (delayedMissileSwitchSeconds <= 0f)
+                    SwitchToBestMissileAfterDelay();
+            }
             if (sp_next_missileType != MissileType.NUM && delay == 0) // do this properly once you wake up again
             {
                 swapToMissile((int)sp_next_missileType);
@@ -714,36 +719,23 @@ namespace GameMod
 
 
 
-        // This class is used to initiate a delayed swap in order to not confuse or get overwritten by a slow server control
-        internal class DelayedSwitchTimer
+        private static float delayedMissileSwitchSeconds;
+
+        private static void SwitchToBestMissileAfterDelay()
         {
-            Timer timer;
-
-            public DelayedSwitchTimer() {}
-
-            public void Awake()
+            var player = GameManager.m_local_player;
+            if (player == null)
+                return;
+            int weapon_num = findHighestPrioritizedUseableMissile();
+            if (weapon_num < 0 || player.m_missile_level[weapon_num] == WeaponUnlock.LOCKED || player.m_missile_ammo[weapon_num] == 0)
             {
-                var ntimer = new Timer(250);
-                ntimer.Elapsed += new ElapsedEventHandler(timer_Elapsed);
-                ntimer.Enabled = true;
-                ntimer.AutoReset = false;
-                timer = ntimer;
+                return;
             }
-
-            private void timer_Elapsed(object sender, ElapsedEventArgs e)
+            if (player.m_missile_type != (MissileType)weapon_num && (player.NumUnlockedMissilesWithAmmo() > 1 || (player.NumUnlockedMissilesWithAmmo() == 1 && player.m_missile_ammo[(int)player.m_missile_type] == 0)))
             {
-                int weapon_num = findHighestPrioritizedUseableMissile();
-
-                if (GameManager.m_local_player.m_missile_level[weapon_num] == WeaponUnlock.LOCKED || GameManager.m_local_player.m_missile_ammo[weapon_num] == 0)
-                {
-                    return;
-                }
-                if (GameManager.m_local_player.m_missile_type != (MissileType)weapon_num && (GameManager.m_local_player.NumUnlockedMissilesWithAmmo() > 1 || (GameManager.m_local_player.NumUnlockedMissilesWithAmmo() == 1 && GameManager.m_local_player.m_missile_ammo[(int)GameManager.m_local_player.m_missile_type] == 0)))
-                {
-                    GameManager.m_local_player.Networkm_missile_type = (MissileType)weapon_num;
-                    GameManager.m_local_player.CallCmdSetCurrentMissile(GameManager.m_local_player.m_missile_type);
-                    GameManager.m_local_player.UpdateCurrentMissileName();
-                }
+                player.Networkm_missile_type = (MissileType)weapon_num;
+                player.CallCmdSetCurrentMissile(player.m_missile_type);
+                player.UpdateCurrentMissileName();
             }
         }
 
