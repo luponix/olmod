@@ -25,7 +25,7 @@ namespace GameMod.VersionHandling
         internal static void PVersionDisplayPostfix(UIElement __instance)
         {
             Vector2 pos = new Vector2(UIManager.UI_RIGHT - 10f, -155f - 60f + 50f + 40f);
-            __instance.DrawStringSmall("UNOFFICIAL MODIFIED VERSION", pos,
+            __instance.DrawStringSmall(Loc.LS("UNOFFICIAL MODIFIED VERSION"), pos,
                 0.35f, StringOffset.RIGHT, UIManager.m_col_ui1, 0.5f, -1f);
         }
     }

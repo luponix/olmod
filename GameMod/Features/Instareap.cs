@@ -1780,7 +1780,7 @@ namespace GameMod
             if (!IsActive)
                 return;
 
-            __instance.CurrentWeaponName = "MASSDRIVER";
+            __instance.CurrentWeaponName = Loc.LS("MASSDRIVER");
         }
 
         // The massdriver is not one of the eight weapons, so the engine's marks are suppressed

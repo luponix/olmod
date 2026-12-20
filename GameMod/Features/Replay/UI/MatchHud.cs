@@ -247,7 +247,7 @@ namespace GameMod.Replay
             UIManager.DrawQuadBarHorizontal(pos, 12f, 12f, TEAM_SCORE_HALF_WIDTH * 2f, bar, 7);
             ui.DrawDigitsVariable(pos + Vector2.right * TEAM_SCORE_HALF_WIDTH, score, 0.55f,
                 StringOffset.RIGHT, text, ui.m_alpha);
-            ui.DrawStringSmall(MPTeams.TeamName((MpTeam)team),
+            ui.DrawStringSmall(Loc.LS(MPTeams.TeamName((MpTeam)team)),
                 pos - Vector2.right * (TEAM_SCORE_HALF_WIDTH + TEAM_NAME_GAP), 0.5f, StringOffset.LEFT,
                 text, 1f);
         }
@@ -496,16 +496,16 @@ namespace GameMod.Replay
 
         private static string GoalMessage(int scoringTeam, bool ownGoal)
         {
-            string teamName = scoringTeam >= 0 ? MPTeams.TeamName((MpTeam)scoringTeam) : "";
-            return ownGoal ? "OWN GOAL -- " + teamName + " SCORED!" : teamName + " SCORED!";
+            string teamName = scoringTeam >= 0 ? Loc.LS(MPTeams.TeamName((MpTeam)scoringTeam)) : "";
+            return string.Format(Loc.LS(ownGoal ? "OWN GOAL -- {0} SCORED!" : "{0} SCORED!"), teamName);
         }
 
         private static string FlagTransitionMessage(Recording replay, int flag,
             FlagState from, FlagState to, int actor, float previousTime,
             float previousReturnSecondsLeft, float now)
         {
-            string flagTeam = MPTeams.TeamName(FlagOwnerTeam(flag));
-            string carrierTeam = MPTeams.TeamName(CarrierTeam(flag));
+            string flagTeam = Loc.LS(MPTeams.TeamName(FlagOwnerTeam(flag)));
+            string carrierTeam = Loc.LS(MPTeams.TeamName(CarrierTeam(flag)));
             string actorName = ActorName(replay, actor);
             if (to == FlagState.PICKEDUP)
                 return from == FlagState.HOME
@@ -522,7 +522,7 @@ namespace GameMod.Replay
                                     previousReturnSecondsLeft - (now - previousTime) <= 0f;
                 return timerExpired
                     ? string.Format(Loc.LS("LOST {0} FLAG RETURNED AFTER TIMER EXPIRED!"), flagTeam)
-                    : "THE " + flagTeam + " FLAG HAS BEEN RETURNED!";
+                    : string.Format(Loc.LS("THE {0} FLAG HAS BEEN RETURNED!"), flagTeam);
             }
             if (to == FlagState.LOST && from == FlagState.PICKEDUP)
             {
@@ -631,12 +631,12 @@ namespace GameMod.Replay
                     Vector2 labelAt = statusAt;
                     if (counting)
                         labelAt.x -= 46f; // clear the return-timer digits
-                    ui.DrawStringSmall("DROPPED", labelAt, 0.4f, StringOffset.RIGHT,
+                    ui.DrawStringSmall(Loc.LS("DROPPED"), labelAt, 0.4f, StringOffset.RIGHT,
                         flagColor, 1f, FLAG_STATUS_WIDTH);
                 }
                 else
                 {
-                    ui.DrawStringSmall("HOME", statusAt, 0.4f, StringOffset.RIGHT,
+                    ui.DrawStringSmall(Loc.LS("HOME"), statusAt, 0.4f, StringOffset.RIGHT,
                         flagColor, 1f, FLAG_STATUS_WIDTH);
                 }
                 pos.y += FLAG_ROW_STRIDE;

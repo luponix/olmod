@@ -32,15 +32,15 @@ namespace GameMod
             switch (mms_audio_occlusion_strength)
             {
                 case 0:
-                    return "OFF";
+                    return Loc.LS("OFF");
                 case 1:
-                    return "WEAK";
+                    return Loc.LS("WEAK");
                 case 2:
-                    return "MEDIUM";
+                    return Loc.LS("MEDIUM");
                 case 3:
-                    return "STRONG";
+                    return Loc.LS("STRONG");
                 default:
-                    return "UNKNOWN";
+                    return Loc.LS("UNKNOWN");
             }
         }
 

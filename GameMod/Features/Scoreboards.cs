@@ -357,15 +357,15 @@ namespace GameMod
 
             static void DrawScoreHeader(UIElement uie, ref Vector2 pos, bool score = false)
             {
-                uie.DrawStringSmall("PLAYER", pos + Vector2.right * col1, 0.4f, StringOffset.LEFT, UIManager.m_col_ui0, 1f, -1f);
-                uie.DrawStringSmall("CAPT", pos + Vector2.right * col2, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
-                uie.DrawStringSmall("PU", pos + Vector2.right * col3, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
-                uie.DrawStringSmall("CK", pos + Vector2.right * col4, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
-                uie.DrawStringSmall("RET", pos + Vector2.right * col5, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
-                uie.DrawStringSmall("K", pos + Vector2.right * col6, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
+                uie.DrawStringSmall(Loc.LS("PLAYER"), pos + Vector2.right * col1, 0.4f, StringOffset.LEFT, UIManager.m_col_ui0, 1f, -1f);
+                uie.DrawStringSmall(Loc.LS("CAPT"), pos + Vector2.right * col2, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
+                uie.DrawStringSmall(Loc.LS("PU"), pos + Vector2.right * col3, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
+                uie.DrawStringSmall(Loc.LS("CK"), pos + Vector2.right * col4, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
+                uie.DrawStringSmall(Loc.LS("RET"), pos + Vector2.right * col5, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
+                uie.DrawStringSmall(Loc.LS("K"), pos + Vector2.right * col6, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
                 if (MPModPrivateData.AssistScoring)
-                    uie.DrawStringSmall("A", pos + Vector2.right * col7, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
-                uie.DrawStringSmall("D", pos + Vector2.right * col8, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
+                    uie.DrawStringSmall(Loc.LS("A"), pos + Vector2.right * col7, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
+                uie.DrawStringSmall(Loc.LS("D"), pos + Vector2.right * col8, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
                 UIManager.DrawSpriteUI(pos + Vector2.right * col9, 0.13f, 0.13f, UIManager.m_col_ui0, uie.m_alpha, 204);
             }
 
@@ -642,15 +642,15 @@ namespace GameMod
 
             static void DrawScoreHeader(UIElement uie, ref Vector2 pos, bool score = false)
             {
-                uie.DrawStringSmall("PLAYER", pos + Vector2.right * col1, 0.4f, StringOffset.LEFT, UIManager.m_col_ui0, 1f, -1f);
-                uie.DrawStringSmall("GOALS", pos + Vector2.right * col2, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
+                uie.DrawStringSmall(Loc.LS("PLAYER"), pos + Vector2.right * col1, 0.4f, StringOffset.LEFT, UIManager.m_col_ui0, 1f, -1f);
+                uie.DrawStringSmall(Loc.LS("GOALS"), pos + Vector2.right * col2, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
                 if (MPModPrivateData.AssistScoring)
-                    uie.DrawStringSmall("ASSISTS", pos + Vector2.right * col3, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
-                uie.DrawStringSmall("BLUNDERS", pos + Vector2.right * col4, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
-                uie.DrawStringSmall("K", pos + Vector2.right * col5, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
+                    uie.DrawStringSmall(Loc.LS("ASSISTS"), pos + Vector2.right * col3, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
+                uie.DrawStringSmall(Loc.LS("BLUNDERS"), pos + Vector2.right * col4, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
+                uie.DrawStringSmall(Loc.LS("K"), pos + Vector2.right * col5, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
                 if (MPModPrivateData.AssistScoring)
-                    uie.DrawStringSmall("A", pos + Vector2.right * col6, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
-                uie.DrawStringSmall("D", pos + Vector2.right * col7, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
+                    uie.DrawStringSmall(Loc.LS("A"), pos + Vector2.right * col6, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
+                uie.DrawStringSmall(Loc.LS("D"), pos + Vector2.right * col7, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, 85f);
                 UIManager.DrawSpriteUI(pos + Vector2.right * col8, 0.13f, 0.13f, UIManager.m_col_ui0, uie.m_alpha, 204);
             }
 

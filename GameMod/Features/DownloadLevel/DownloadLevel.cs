@@ -152,7 +152,7 @@ namespace GameMod
             Debug.LogErrorFormat("[Download] {0}", errorMessage);
             if (showInStatus)
             {
-                MenuManager.AddMpStatus(errorMessage, flash, 9);
+                MenuManager.AddMpStatus(Loc.LS(errorMessage), flash, 9);
             }
             LastError = errorMessage;
         }

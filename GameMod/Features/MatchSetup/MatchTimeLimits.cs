@@ -13,11 +13,11 @@ namespace GameMod
         {
             if (MPMatchTimeLimits.mms_match_time_limit == 0)
             {
-                __result = "NONE";
+                __result = Loc.LS("NONE");
             }
             else
             {
-                __result = (MPMatchTimeLimits.mms_match_time_limit / 60).ToString() + " MINUTE" + ((MPMatchTimeLimits.mms_match_time_limit > 60) ? "S" : "");
+                __result = string.Format(Loc.LS((MPMatchTimeLimits.mms_match_time_limit > 60) ? "{0} MINUTES" : "{0} MINUTE"), MPMatchTimeLimits.mms_match_time_limit / 60);
             }
             return false;
         }

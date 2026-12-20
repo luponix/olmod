@@ -23,9 +23,9 @@ namespace GameMod {
             }
             else
             {
-                selection = (MPTeams.mms_team_selection ?? GameManager.m_local_player.m_mp_team) == GameManager.m_local_player.m_mp_team ? "CURRENT" : "SWITCH";
+                selection = (MPTeams.mms_team_selection ?? GameManager.m_local_player.m_mp_team) == GameManager.m_local_player.m_mp_team ? Loc.LS("CURRENT") : Loc.LS("SWITCH");
             }
-            uie.SelectAndDrawStringOptionItem("TEAM", position, 13, selection, "", 1f, false);
+            uie.SelectAndDrawStringOptionItem(Loc.LS("TEAM"), position, 13, selection, "", 1f, false);
 
             position.y += 62f;
         }

@@ -19,15 +19,15 @@ namespace GameMod
             switch (mms_loadout_hotkeys)
             {
                 case 0:
-                    return "OFF";
+                    return Loc.LS("OFF");
                 case 1:
-                    return "PRIMARY SELECT KEYS";
+                    return Loc.LS("PRIMARY SELECT KEYS");
                 case 2:
-                    return "SEPARATE PRIMARIES";
+                    return Loc.LS("SEPARATE PRIMARIES");
                 case 3:
-                    return "NUMBER KEYS 1-4";
+                    return Loc.LS("NUMBER KEYS 1-4");
                 default:
-                    return "UNKNOWN";
+                    return Loc.LS("UNKNOWN");
             }
         }
 

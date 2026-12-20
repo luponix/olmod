@@ -20,16 +20,16 @@ namespace GameMod {
             position.y += ITEM_SPACING;
             uie.SelectAndDrawStringOptionItem(Loc.LS("AUDIO BUFFER SIZE"), position, 12, AudioBuffer.SizeName(), Loc.LS("A SMALLER BUFFER PLAYS SOUNDS SOONER. USE A LARGER BUFFER IF THE SOUND CRACKLES"));
             position.y += ITEM_SPACING;
-            uie.SelectAndDrawSliderItem("AUDIO TAUNT VOLUME", position, 5, MPAudioTaunts.AClient.audio_taunt_volume / 100f);
+            uie.SelectAndDrawSliderItem(Loc.LS("AUDIO TAUNT VOLUME"), position, 5, MPAudioTaunts.AClient.audio_taunt_volume / 100f);
             position.y += ITEM_SPACING;
             uie.SelectAndDrawStringOptionItem(Loc.LS("AUDIO OCCLUSION STRENGTH"), position, 6, MPSoundOcclusion.GetMMSAudioOcclusionStrength(), Loc.LS("SOUND EFFECTS OUT OF LINE-OF-SIGHT WILL BE FILTERED DEPENDING ON DISTANCE"));
             position.y += ITEM_SPACING;
             uie.SelectAndDrawStringOptionItem(Loc.LS("DIRECTIONAL HOMING WARNINGS"), position, 7, MPDirectionalWarning.GetMMSDirectionalWarnings(), Loc.LS("PLAYS HOMING WARNINGS FROM THE DIRECTION OF THE INCOMING PROJECTILE"));
             position.y += ITEM_SPACING;
-            uie.SelectAndDrawStringOptionItem(Loc.LS("DISTINCT MULTIPLAYER KILL SOUNDS"), position, 8, (MPSoundExt.mms_distinct_kill_sound ? "ON" : "OFF"), Loc.LS("PLAY A DISTINCT SOUND EFFECT FOR YOUR OWN KILLS IN MULTIPLAYER"));
+            uie.SelectAndDrawStringOptionItem(Loc.LS("DISTINCT MULTIPLAYER KILL SOUNDS"), position, 8, (MPSoundExt.mms_distinct_kill_sound ? Loc.LS("ON") : Loc.LS("OFF")), Loc.LS("PLAY A DISTINCT SOUND EFFECT FOR YOUR OWN KILLS IN MULTIPLAYER"));
             position.y += ITEM_SPACING;
-            uie.SelectAndDrawItem("REINITIALIZE AUDIO DEVICE", position + Vector2.left * 175f, 9, false, 0.6f);
-            uie.SelectAndDrawItem("AUDIO LATENCY TEST", position + Vector2.right * 175f, LatencyTest.SoundMenuSelection, false, 0.6f);
+            uie.SelectAndDrawItem(Loc.LS("REINITIALIZE AUDIO DEVICE"), position + Vector2.left * 175f, 9, false, 0.6f);
+            uie.SelectAndDrawItem(Loc.LS("AUDIO LATENCY TEST"), position + Vector2.right * 175f, LatencyTest.SoundMenuSelection, false, 0.6f);
         }
 
         // First SelectAndDrawStringOptionItem() after "SPEAKER MODE" string, draw our menu

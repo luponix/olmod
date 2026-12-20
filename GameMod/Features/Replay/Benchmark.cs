@@ -434,22 +434,22 @@ namespace GameMod.Replay
             UIManager.DrawQuadUIInner(pos, 15f, 15f, Color.black, 1f, 11, 0.8f);
 
             pos.x = -532f; pos.y = -323f;
-            ui.DrawStringSmall("RESULTS", pos, 0.42f, StringOffset.LEFT, accent, 1f);
+            ui.DrawStringSmall(Loc.LS("RESULTS"), pos, 0.42f, StringOffset.LEFT, accent, 1f);
             pos.y += 11f;
             DrawSolidLine(0f, pos.y, 535f, 0.5f, dim, 0.5f);
 
             pos.y += 22f;
-            ui.DrawStringSmall("AVERAGE FPS", pos, 0.35f, StringOffset.LEFT, dim, 1f);
+            ui.DrawStringSmall(Loc.LS("AVERAGE FPS"), pos, 0.35f, StringOffset.LEFT, dim, 1f);
             pos.x += 100f;
             pos.y += 5f;
             ui.DrawStringSmall(averageFpsLabel, pos, 0.9f, StringOffset.LEFT, accent, 1f);
             pos.y -= 5f;
             pos.x += 152f;
-            ui.DrawStringSmall("1% LOW FPS", pos, 0.35f, StringOffset.LEFT, dim, 1f);
+            ui.DrawStringSmall(Loc.LS("1% LOW FPS"), pos, 0.35f, StringOffset.LEFT, dim, 1f);
             pos.x += 95f;
             ui.DrawStringSmall(low1PercentLabel, pos, 0.50f, StringOffset.LEFT, accent, 1f);
             pos.x += 115f;
-            ui.DrawStringSmall("0.1% LOW FPS", pos, 0.35f, StringOffset.LEFT, dim, 1f);
+            ui.DrawStringSmall(Loc.LS("0.1% LOW FPS"), pos, 0.35f, StringOffset.LEFT, dim, 1f);
             pos.x += 105f;
             ui.DrawStringSmall(low01PercentLabel, pos, 0.50f, StringOffset.LEFT, accent, 1f);
 
@@ -459,7 +459,7 @@ namespace GameMod.Replay
             DrawInfoColumn(ui, settingsRows, 0f, -232f, 539f, bright, dim, accent);
 
             pos.x = EXIT_BUTTON_X; pos.y = EXIT_BUTTON_Y;
-            ui.DrawSmallItem("EXIT", pos, exitHover, false, EXIT_BUTTON_SCALE, 0.6f);
+            ui.DrawSmallItem(Loc.LS("EXIT"), pos, exitHover, false, EXIT_BUTTON_SCALE, 0.6f);
         }
 
         private static void DrawSolidLine(float centerX, float centerY, float halfW, float halfH,
@@ -485,7 +485,7 @@ namespace GameMod.Replay
 
             if (graphFps == null || graphFps.Length == 0 || graphMaxFps <= 0f)
             {
-                ui.DrawStringSmall("NO SAMPLES", pos, 0.4f, StringOffset.CENTER, dim, 1f);
+                ui.DrawStringSmall(Loc.LS("NO SAMPLES"), pos, 0.4f, StringOffset.CENTER, dim, 1f);
                 return;
             }
 
@@ -506,7 +506,7 @@ namespace GameMod.Replay
             float averageY = bottom - Mathf.Clamp01(graphAvgFps / graphMaxFps) * graphHeight;
             DrawSolidLine(centerX, averageY, graphWidth * 0.5f, 1f, accent, 0.55f);
             pos.y = averageY;
-            ui.DrawStringSmall("AVG", pos, 0.25f, StringOffset.RIGHT, accent, 1f);
+            ui.DrawStringSmall(Loc.LS("AVG"), pos, 0.25f, StringOffset.RIGHT, accent, 1f);
             if (graph1PercentLowFps > 0f)
             {
                 float lowFpsY = bottom - Mathf.Clamp01(graph1PercentLowFps / graphMaxFps) * graphHeight;
@@ -541,14 +541,14 @@ namespace GameMod.Replay
                 var row = rows[i];
                 if (row.header)
                 {
-                    ui.DrawStringSmall(row.label, pos, 0.42f, StringOffset.LEFT, accent, 1f);
+                    ui.DrawStringSmall(Loc.LS(row.label), pos, 0.42f, StringOffset.LEFT, accent, 1f);
                     pos.y += 10f;
                     DrawSolidLine(x + columnWidth * 0.5f, pos.y, columnWidth * 0.5f, 0.5f, dim, 0.5f);
                     pos.y += 18f;
                 }
                 else
                 {
-                    ui.DrawStringSmall(row.label, pos, 0.35f, StringOffset.LEFT, dim, 1f);
+                    ui.DrawStringSmall(Loc.LS(row.label), pos, 0.35f, StringOffset.LEFT, dim, 1f);
                     pos.x += columnWidth;
                     ui.DrawStringSmall(row.value, pos, 0.35f, StringOffset.RIGHT, bright, 1f, columnWidth * 0.72f);
                     pos.x -= columnWidth;

@@ -24,9 +24,9 @@ namespace GameMod.Replay
             {
                 switch (Mode)
                 {
-                    case CameraMode.FirstPerson: return "1ST";
-                    case CameraMode.ThirdPerson: return "3RD";
-                    default: return "FREE";
+                    case CameraMode.FirstPerson: return Loc.LS("1ST");
+                    case CameraMode.ThirdPerson: return Loc.LS("3RD");
+                    default: return Loc.LS("FREE");
                 }
             }
         }
@@ -87,7 +87,7 @@ namespace GameMod.Replay
                         Watching = FirstWatchablePlayer();
                     if (Watching < 0)
                     {
-                        GameplayManager.AddHUDMessage("Replay: nobody to follow");
+                        GameplayManager.AddHUDMessage(Loc.LS("Replay: nobody to follow"));
                         return;
                     }
                     Mode = CameraMode.FirstPerson;
@@ -123,11 +123,11 @@ namespace GameMod.Replay
         private static void Announce()
         {
             if (Mode == CameraMode.Free)
-                GameplayManager.AddHUDMessage("Camera: free");
+                GameplayManager.AddHUDMessage(Loc.LS("Camera: free"));
             else
-                GameplayManager.AddHUDMessage("Camera: " +
-                    (Mode == CameraMode.FirstPerson ? "first person - " : "third person - ") +
-                    Playback.PlayerName(Watching));
+                GameplayManager.AddHUDMessage(string.Format(
+                    Loc.LS(Mode == CameraMode.FirstPerson ? "Camera: first person - {0}" : "Camera: third person - {0}"),
+                    Playback.PlayerName(Watching)));
         }
 
         private static void PullBackWhenLeavingFirstPerson(CameraMode previousMode)

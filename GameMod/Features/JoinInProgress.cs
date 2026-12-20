@@ -84,8 +84,8 @@ namespace GameMod {
             if (UIManager.m_menu_selection == 2)
             {
                 UIElement.ToolTipActive = true;
-                UIElement.ToolTipTitle = "CREATE OPEN MATCH";
-                UIElement.ToolTipDescription = "CREATE MATCH AND ALLOW OTHERS TO JOIN AFTER STARTING";
+                UIElement.ToolTipTitle = Loc.LS("CREATE OPEN MATCH");
+                UIElement.ToolTipDescription = Loc.LS("CREATE MATCH AND ALLOW OTHERS TO JOIN AFTER STARTING");
             }
             else
                 UIElement.ToolTipActive = false;

@@ -27,7 +27,7 @@ namespace GameMod
         {
             if (ProjDataExists)
             {
-                MenuManager.AddMpStatus("USING CUSTOM PROJDATA FOR THIS MATCH", 1f, 21);
+                MenuManager.AddMpStatus(Loc.LS("USING CUSTOM PROJDATA FOR THIS MATCH"), 1f, 21);
             }
             else
             {
@@ -83,7 +83,7 @@ namespace GameMod
                 Vector2 vector = default(Vector2);
                 vector.x = UIManager.UI_LEFT + 110;
                 vector.y = UIManager.UI_TOP + 120f;
-                __instance.DrawStringSmall("Using custom projdata", vector, 0.5f, StringOffset.CENTER, UIManager.m_col_damage, 1f);
+                __instance.DrawStringSmall(Loc.LS("Using custom projdata"), vector, 0.5f, StringOffset.CENTER, UIManager.m_col_damage, 1f);
             }
         }
 

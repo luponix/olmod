@@ -505,7 +505,7 @@ namespace GameMod.Replay
             if ((int)team != teamBannerTeam)
             {
                 teamBannerTeam = (int)team;
-                teamBannerLabel = MPTeams.TeamName(team) + " " + Loc.LS("TEAM");
+                teamBannerLabel = string.Format(Loc.LS("{0} TEAM"), Loc.LS(MPTeams.TeamName(team)));
             }
             return teamBannerLabel;
         }

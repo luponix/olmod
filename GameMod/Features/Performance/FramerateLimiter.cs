@@ -15,8 +15,8 @@ namespace GameMod
         {
             position.y += 62f;
             number_position = position + Vector2.right * 90f;
-            Menus_UIElement_DrawMpOptions.SelectAndDrawSliderItem(uie, "FRAMERATE LIMIT", position, 282, target_framerate, maximum_framerate,
-                "SETS THE MAXIMUM FRAMERATE (0 = NO LIMIT). CLICK THE NUMBER OR TYPE DIGITS TO ENTER IT. THIS WILL BE OVERRIDDEN WHEN VSYNC IS ACTIVE",
+            Menus_UIElement_DrawMpOptions.SelectAndDrawSliderItem(uie, Loc.LS("FRAMERATE LIMIT"), position, 282, target_framerate, maximum_framerate,
+                Loc.LS("SETS THE MAXIMUM FRAMERATE (0 = NO LIMIT). CLICK THE NUMBER OR TYPE DIGITS TO ENTER IT. THIS WILL BE OVERRIDDEN WHEN VSYNC IS ACTIVE"),
                 value_text: typed_framerate == null ? null : typed_framerate.Length < 3 ? typed_framerate + "_" : typed_framerate);
 
         }

@@ -162,13 +162,13 @@ namespace GameMod
                 Vector2 vector = default(Vector2);
                 vector.x = UIManager.UI_LEFT + 20f;
                 vector.y = UIManager.UI_TOP + 120f;
-                __instance.DrawStringSmall("Spawnpoint Edit Mode", vector, 0.55f, StringOffset.LEFT, UIManager.m_col_damage, 1f);
+                __instance.DrawStringSmall(Loc.LS("Spawnpoint Edit Mode"), vector, 0.55f, StringOffset.LEFT, UIManager.m_col_damage, 1f);
                 vector.y += 18f;
-                __instance.DrawStringSmall("Use SMASH ATTACK to add or remove spawnpoints", vector, 0.4f, StringOffset.LEFT, UIManager.m_col_damage, 1f);
+                __instance.DrawStringSmall(Loc.LS("Use SMASH ATTACK to add or remove spawnpoints"), vector, 0.4f, StringOffset.LEFT, UIManager.m_col_damage, 1f);
                 vector.y += 15f;
-                __instance.DrawStringSmall("Use command \"export-spawns\" when finished", vector, 0.4f, StringOffset.LEFT, UIManager.m_col_damage, 1f);
+                __instance.DrawStringSmall(Loc.LS("Use command \"export-spawns\" when finished"), vector, 0.4f, StringOffset.LEFT, UIManager.m_col_damage, 1f);
                 vector.y += 20f;
-                __instance.DrawStringSmall("Additional spawnpoints: " + MPSpawnExtensionVis.ExtraSpawns.Count, vector, 0.4f, StringOffset.LEFT, UIManager.m_col_damage, 1f);
+                __instance.DrawStringSmall(string.Format(Loc.LS("Additional spawnpoints: {0}"), MPSpawnExtensionVis.ExtraSpawns.Count), vector, 0.4f, StringOffset.LEFT, UIManager.m_col_damage, 1f);
             }
         }
     }

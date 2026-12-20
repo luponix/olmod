@@ -497,12 +497,12 @@ namespace GameMod
             if (controller.isConnected)
             {
                 Vector2 pos = new Vector2(-605f, -270f);
-                uie.DrawStringSmall("CONTROLLER:", pos, 0.32f, StringOffset.LEFT, UIManager.m_col_ui1, 1f, -1f);
+                uie.DrawStringSmall(Loc.LS("CONTROLLER:"), pos, 0.32f, StringOffset.LEFT, UIManager.m_col_ui1, 1f, -1f);
                 pos.x += 95f;
                 uie.DrawStringSmall(controller.name, pos, 0.45f, StringOffset.LEFT, UIManager.m_col_ui1, 1f, -1f);
                 pos.y += 42f;
                 pos.x -= 95f;
-                uie.DrawStringSmall("AXIS:", pos, 0.32f, StringOffset.LEFT, UIManager.m_col_ui1, 1f, -1f);
+                uie.DrawStringSmall(Loc.LS("AXIS:"), pos, 0.32f, StringOffset.LEFT, UIManager.m_col_ui1, 1f, -1f);
                 pos.x += 95f;
                 uie.DrawStringSmall(MenuManager.m_calibration_current_axis + ": [" + Loc.LSX(controller.m_joystick.AxisElementIdentifiers[MenuManager.m_calibration_current_axis].name + "]"), pos, 0.45f, StringOffset.LEFT, UIManager.m_col_ui1, 1f, -1f);
 
@@ -514,30 +514,30 @@ namespace GameMod
 
                 DrawResponseCurve(uie, initial_pos, xrange, yrange);
 
-                uie.DrawStringSmall("Horizontal", new Vector2(437, -148), 0.35f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, -1f);
-                uie.DrawStringSmall("Vertical", new Vector2(530, -148), 0.35f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, -1f);
+                uie.DrawStringSmall(Loc.LS("Horizontal"), new Vector2(437, -148), 0.35f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, -1f);
+                uie.DrawStringSmall(Loc.LS("Vertical"), new Vector2(530, -148), 0.35f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, -1f);
 
                 pos.x += 960f;
                 Vector2 pos2 = pos;
                 Vector2[] curve_points = ExtendedConfig.Section_JoystickCurve.controllers[MenuManager.m_calibration_current_controller].axes[MenuManager.m_calibration_current_axis].curve_points;
                 pos2.x -= 10f;
                 pos2.y += 100f;
-                DrawDumbTextEntry(uie, pos2, FloatToString(curve_points[0].x), "POINT 1:");
+                DrawDumbTextEntry(uie, pos2, FloatToString(curve_points[0].x), Loc.LS("POINT 1:"));
                 pos2.x += 92f;
                 DrawTextEntry(uie, pos2, 237, currently_edited_index == 0 ? currently_edited_value : (FloatToString(curve_points[0].y).Length > 6 ? FloatToString(curve_points[0].y).Substring(0, 6) : FloatToString(curve_points[0].y)));
                 pos2.x -= 92f;
                 pos2.y += 33f;
-                DrawTextEntry(uie, pos2, 238, currently_edited_index == 1 ? currently_edited_value : (FloatToString(curve_points[1].x).Length > 6 ? FloatToString(curve_points[1].x).Substring(0, 6) : FloatToString(curve_points[1].x)), "POINT 2:");
+                DrawTextEntry(uie, pos2, 238, currently_edited_index == 1 ? currently_edited_value : (FloatToString(curve_points[1].x).Length > 6 ? FloatToString(curve_points[1].x).Substring(0, 6) : FloatToString(curve_points[1].x)), Loc.LS("POINT 2:"));
                 pos2.x += 92f;
                 DrawTextEntry(uie, pos2, 239, currently_edited_index == 2 ? currently_edited_value : (FloatToString(curve_points[1].y).Length > 6 ? FloatToString(curve_points[1].y).Substring(0, 6) : FloatToString(curve_points[1].y)));
                 pos2.x -= 92f;
                 pos2.y += 33f;
-                DrawTextEntry(uie, pos2, 240, currently_edited_index == 3 ? currently_edited_value : (FloatToString(curve_points[2].x).Length > 6 ? FloatToString(curve_points[2].x).Substring(0, 6) : FloatToString(curve_points[2].x)), "POINT 3:");
+                DrawTextEntry(uie, pos2, 240, currently_edited_index == 3 ? currently_edited_value : (FloatToString(curve_points[2].x).Length > 6 ? FloatToString(curve_points[2].x).Substring(0, 6) : FloatToString(curve_points[2].x)), Loc.LS("POINT 3:"));
                 pos2.x += 92f;
                 DrawTextEntry(uie, pos2, 241, currently_edited_index == 4 ? currently_edited_value : (FloatToString(curve_points[2].y).Length > 6 ? FloatToString(curve_points[2].y).Substring(0, 6) : FloatToString(curve_points[2].y)));
                 pos2.x -= 92f;
                 pos2.y += 33f;
-                DrawDumbTextEntry(uie, pos2, FloatToString(curve_points[3].x), "POINT 4:");
+                DrawDumbTextEntry(uie, pos2, FloatToString(curve_points[3].x), Loc.LS("POINT 4:"));
                 pos2.x += 92f;
                 DrawTextEntry(uie, pos2, 242, currently_edited_index == 5 ? currently_edited_value : (FloatToString(curve_points[3].y).Length > 6 ? FloatToString(curve_points[3].y).Substring(0, 6) : FloatToString(curve_points[3].y)));
 
@@ -553,7 +553,7 @@ namespace GameMod
             position.y = UIManager.UI_BOTTOM - 120f;
             uie.DrawMenuSeparator(position);
             position.y += 25f;
-            uie.DrawStringSmall("AXIS DEFLECTION", position, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, -1f);
+            uie.DrawStringSmall(Loc.LS("AXIS DEFLECTION"), position, 0.4f, StringOffset.CENTER, UIManager.m_col_ui0, 1f, -1f);
             position.y = UIManager.UI_BOTTOM - 30f;
             uie.SelectAndDrawItem(Loc.LS("BACK"), position, 100, fade: false);
         }

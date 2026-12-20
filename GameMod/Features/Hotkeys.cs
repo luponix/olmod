@@ -26,14 +26,14 @@ namespace GameMod
         private static void Test()
         {
             hks_testCounter++;
-            string message = "HOTKEY TEST " + hks_testCounter;
+            string message = string.Format(Loc.LS("HOTKEY TEST {0}"), hks_testCounter);
             if (GameManager.m_game_state == GameManager.GameState.GAMEPLAY)
             {
                 GameplayManager.AddHUDMessage(message, -1, true);
             }
             else
             {
-                MenuManager.PopupMessage(message, "HOTKEY", 0f, 3f);
+                MenuManager.PopupMessage(message, Loc.LS("HOTKEY"), 0f, 3f);
             }
             SFXCueManager.PlayRawSoundEffect2D(SoundEffect.hud_notify_message1, 0.8f);
         }

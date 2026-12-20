@@ -227,7 +227,7 @@ namespace GameMod {
             if (__exception != null) {
                 if (__exception.GetType() == typeof(SocketException)) {
                     if (MPInternet.Enabled) {
-                        NetworkMatch.CreateGeneralUIPopup("ERROR connecting to server", __exception.Message, 5.0f);
+                        NetworkMatch.CreateGeneralUIPopup(Loc.LS("ERROR connecting to server"), __exception.Message, 5.0f);
                         NetworkMatch.ExitMatchToMainMenu();
                     }
                     return null;

@@ -149,15 +149,15 @@ namespace GameMod {
                 switch (idx)
                 {
                     case 0:
-                        return "BOMBER 1";
+                        return Loc.LS("BOMBER 1");
                     case 1:
-                        return "GUNNER 1";
+                        return Loc.LS("GUNNER 1");
                     case 2:
-                        return "BOMBER 2";
+                        return Loc.LS("BOMBER 2");
                     case 3:
-                        return "GUNNER 2";
+                        return Loc.LS("GUNNER 2");
                     default:
-                        return "UNKNOWN";
+                        return Loc.LS("UNKNOWN");
                 }
             }
 

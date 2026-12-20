@@ -176,7 +176,7 @@ namespace GameMod {
             Vector2 position = uie.m_position;
             if (!String.IsNullOrEmpty(filter)) {
               position.y = UIManager.UI_TOP + 90f;
-              uie.DrawTextLineSmall("Filter: '" + filter + "'", position);
+              uie.DrawTextLineSmall(string.Format(Loc.LS("Filter: '{0}'"), filter), position);
             }
             position.y = UIManager.UI_TOP + 85f;
             // is this useful?

@@ -58,106 +58,106 @@ namespace GameMod
                 show = true;
                 if (NetworkMatch.m_match_time_limit_seconds < int.MaxValue)
                 {
-                    uie.DrawStringSmall("TIME LIMIT:", position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 120f);
-                    uie.DrawStringSmall((NetworkMatch.m_match_time_limit_seconds / 60) + " min", position, TEXT_SIZE, StringOffset.RIGHT, UIManager.m_col_ui2, uie.m_alpha);
+                    uie.DrawStringSmall(Loc.LS("TIME LIMIT:"), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 120f);
+                    uie.DrawStringSmall(string.Format(Loc.LS("{0} min"), NetworkMatch.m_match_time_limit_seconds / 60), position, TEXT_SIZE, StringOffset.RIGHT, UIManager.m_col_ui2, uie.m_alpha);
                 }
                 else
                 {
-                    uie.DrawStringSmall("NO TIME LIMIT", position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 120f);
+                    uie.DrawStringSmall(Loc.LS("NO TIME LIMIT"), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 120f);
                 }
                 position.y += LINE_SIZE;
             }
             if (NetworkMatch.m_match_score_limit != 0)
             {
                 show = true;
-                uie.DrawStringSmall("SCORE LIMIT:", position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 120f);
+                uie.DrawStringSmall(Loc.LS("SCORE LIMIT:"), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 120f);
                 uie.DrawStringSmall(NetworkMatch.m_match_score_limit.ToString(), position, TEXT_SIZE, StringOffset.RIGHT, UIManager.m_col_ui2, uie.m_alpha);
                 position.y += LINE_SIZE;
             }
             if (MPModPrivateData.ShipMeshCollider != 0)
             {
                 show = true;
-                uie.DrawStringSmall("SHIP COLLIDER:", position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 120f);
-                uie.DrawStringSmall(GetColliderName(MPModPrivateData.ShipMeshCollider), position, TEXT_SIZE, StringOffset.RIGHT, UIManager.m_col_ui2, uie.m_alpha);
+                uie.DrawStringSmall(Loc.LS("SHIP COLLIDER:"), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 120f);
+                uie.DrawStringSmall(Loc.LS(GetColliderName(MPModPrivateData.ShipMeshCollider)), position, TEXT_SIZE, StringOffset.RIGHT, UIManager.m_col_ui2, uie.m_alpha);
                 position.y += LINE_SIZE;
             }
             if (MPServerOptimization.enabled)
             {
                 show = true;
-                uie.DrawStringSmall("CLIENT-SIDE PHYSICS ENABLED", position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
+                uie.DrawStringSmall(Loc.LS("CLIENT-SIDE PHYSICS ENABLED"), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
                 position.y += LINE_SIZE;
             }
             if (MPServerOptimization.RoundRollSpeedLimit != 7)
             {
                 show = true;
-                uie.DrawStringSmall("ROLL SPEED LIMIT:", position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 120f);
+                uie.DrawStringSmall(Loc.LS("ROLL SPEED LIMIT:"), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 120f);
                 uie.DrawStringSmall("+" + (MPServerOptimization.RoundRollSpeedLimit - 3), position, TEXT_SIZE, StringOffset.RIGHT, UIManager.m_col_ui2, uie.m_alpha);
                 position.y += LINE_SIZE;
             }
             if (MPModPrivateData.ClassicSpawnsEnabled)
             {
                 show = true;
-                uie.DrawStringSmall("CLASSIC SPAWNS ENABLED", position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
+                uie.DrawStringSmall(Loc.LS("CLASSIC SPAWNS ENABLED"), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
                 position.y += LINE_SIZE;
             }
             if (NetworkMatch.m_team_damage)
             {
                 show = true;
-                uie.DrawStringSmall("FRIENDLY FIRE ENABLED", position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
+                uie.DrawStringSmall(Loc.LS("FRIENDLY FIRE ENABLED"), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
                 position.y += LINE_SIZE;
             }
             if (MPModPrivateData.ThunderboltPassthrough)
             {
                 show = true;
-                uie.DrawStringSmall("THUNDERBOLT PASSTHRU ENABLED", position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
+                uie.DrawStringSmall(Loc.LS("THUNDERBOLT PASSTHRU ENABLED"), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
                 position.y += LINE_SIZE;
             }
             if (MPModPrivateData.AllowSmash)
             {
                 show = true;
-                uie.DrawStringSmall("SMASH ATTACK ENABLED", position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
+                uie.DrawStringSmall(Loc.LS("SMASH ATTACK ENABLED"), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
                 position.y += LINE_SIZE;
             }
             if (MPModPrivateData.DestructibleMissiles)
             {
                 show = true;
-                uie.DrawStringSmall("DESTRUCTIBLE MISSILES ENABLED", position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
+                uie.DrawStringSmall(Loc.LS("DESTRUCTIBLE MISSILES ENABLED"), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
                 position.y += LINE_SIZE;
             }
             if (MPModPrivateData.InstareapEnabled)
             {
                 show = true;
-                uie.DrawStringSmall("INSTAREAP ENABLED", position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
+                uie.DrawStringSmall(Loc.LS("INSTAREAP ENABLED"), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
                 position.y += LINE_SIZE;
             }
             if (MPModPrivateData.InstareapRapidFire)
             {
                 show = true;
-                uie.DrawStringSmall("MASSDRIVER RAPID FIRE ENABLED", position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
+                uie.DrawStringSmall(Loc.LS("MASSDRIVER RAPID FIRE ENABLED"), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
                 position.y += LINE_SIZE;
             }
             if (MPModPrivateData.BoostFireEnabled)
             {
                 show = true;
-                uie.DrawStringSmall("FIRE WHILE BOOSTING ENABLED", position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
+                uie.DrawStringSmall(Loc.LS("FIRE WHILE BOOSTING ENABLED"), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
                 position.y += LINE_SIZE;
             }
             if (MPModPrivateData.CtfCarrierBoostEnabled)
             {
                 show = true;
-                uie.DrawStringSmall("CTF CARRIER BOOSTING ENABLED", position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
+                uie.DrawStringSmall(Loc.LS("CTF CARRIER BOOSTING ENABLED"), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
                 position.y += LINE_SIZE;
             }
             if (MPModPrivateData.AlwaysCloaked)
             {
                 show = true;
-                uie.DrawStringSmall("SHIPS ALWAYS CLOAKED", position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
+                uie.DrawStringSmall(Loc.LS("SHIPS ALWAYS CLOAKED"), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 200f);
                 position.y += LINE_SIZE;
             }
             if (NetworkMatch.m_force_loadout != 0)
             {
                 show = true;
-                uie.DrawStringSmall("FORCED LOADOUT:", position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 100f);
+                uie.DrawStringSmall(Loc.LS("FORCED LOADOUT:"), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 100f);
                 if (NetworkMatch.m_force_w1 != WeaponType.NUM)
                 {
                     uie.DrawStringSmall(Player.WeaponNames[(int)NetworkMatch.m_force_w1], position, TEXT_SIZE, StringOffset.RIGHT, UIManager.m_col_ui2, uie.m_alpha);
@@ -182,7 +182,7 @@ namespace GameMod
             if (NetworkMatch.m_force_modifier1 != 4 || (NetworkMatch.m_force_modifier2 != 4))
             {
                 show = true;
-                uie.DrawStringSmall("FORCED MODS:", position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 100f);
+                uie.DrawStringSmall(Loc.LS("FORCED MODS:"), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 100f);
 
                 if (NetworkMatch.m_force_modifier1 != 4)
                 {
@@ -198,7 +198,7 @@ namespace GameMod
             if (disabledpowerups)
             {
                 show = true;
-                uie.DrawStringSmall("DISABLED POWERUPS:", position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 100f);
+                uie.DrawStringSmall(Loc.LS("DISABLED POWERUPS:"), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 100f);
                 for (int p = 0; p < 8; p++)
                 {
                     if (!primarypowerups[p])
@@ -218,7 +218,7 @@ namespace GameMod
             }
             if (NetworkMatch.m_force_loadout == 0 && loadouts.Count > 0) {
                 show = true;
-                uie.DrawStringSmall(loadouts_mode, position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 100f);
+                uie.DrawStringSmall(Loc.LS(loadouts_mode), position - Vector2.right * LEFT_OFFSET, TEXT_SIZE, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 100f);
                 foreach(var s in loadouts) {
                         uie.DrawStringSmall(s, position, TEXT_SIZE, StringOffset.RIGHT, UIManager.m_col_ui2, uie.m_alpha);
                         position.y += LINE_SIZE;

@@ -113,7 +113,7 @@ namespace GameMod.Bots
             uie.DrawStringSmall(Loc.LS("TEAM"), new Vector2(TEAM_X, headerY), 0.45f, StringOffset.CENTER, header, 1f);
             string[] loadoutHeaders = { "W1", "W2", "M1", "M2" };
             for (int i = 0; i < loadoutHeaders.Length; i++)
-                uie.DrawStringSmall(loadoutHeaders[i], new Vector2(LOADOUT_X + LOADOUT_STEP * i, headerY), 0.45f, StringOffset.CENTER, header, 1f);
+                uie.DrawStringSmall(Loc.LS(loadoutHeaders[i]), new Vector2(LOADOUT_X + LOADOUT_STEP * i, headerY), 0.45f, StringOffset.CENTER, header, 1f);
 
             Color frame = UIManager.m_col_ui0;
             DrawLine(new Vector2(-TABLE_HALF_WIDTH, TABLE_TOP), new Vector2(TABLE_HALF_WIDTH, TABLE_TOP), frame, 1f);
@@ -156,7 +156,7 @@ namespace GameMod.Bots
                 DrawLine(new Vector2(-TABLE_HALF_WIDTH + 4f, y + half), new Vector2(TABLE_HALF_WIDTH - 4f, y + half), color, 1f);
             }
             uie.DrawStringSmall(slot.PilotName, new Vector2(NAME_X, y), 0.5f, StringOffset.LEFT, color, 1f, TIER_X - NAME_X - 70f);
-            uie.DrawStringSmall(BotSettings.TierName(slot.Tier), new Vector2(TIER_X, y), 0.5f, StringOffset.CENTER, color, 1f, 120f);
+            uie.DrawStringSmall(Loc.LS(BotSettings.TierName(slot.Tier)), new Vector2(TIER_X, y), 0.5f, StringOffset.CENTER, color, 1f, 120f);
             string team = NetworkMatch.IsTeamMode(MenuManager.mms_mode) ? BotForm.TeamName(slot.Team) : "-";
             uie.DrawStringSmall(team, new Vector2(TEAM_X, y), 0.5f, StringOffset.CENTER, color, 1f, 100f);
             DrawLoadoutIcon(uie, new Vector2(LOADOUT_X, y), (int)slot.Primary1, (int)WeaponType.NUM, 26, color);

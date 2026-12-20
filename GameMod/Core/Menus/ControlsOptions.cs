@@ -31,7 +31,7 @@ namespace GameMod {
                 JoystickRotationFix.server_support = true;
                 Debug.Log("[Controls] ramping: server_support did not reset properly");
             }
-            uie.SelectAndDrawStringOptionItem(Loc.LS("MAX TURN RAMP MODE"), position, 0, JoystickRotationFix.alt_turn_ramp_mode ? "LINEAR" : "DEFAULT", "LINEAR ADDS THE MAX TURN RAMPING SPEED LINEARLY ALONG THE INPUT [KB/JOYSTICK ONLY]", colwidth, !JoystickRotationFix.server_support);
+            uie.SelectAndDrawStringOptionItem(Loc.LS("MAX TURN RAMP MODE"), position, 0, JoystickRotationFix.alt_turn_ramp_mode ? Loc.LS("LINEAR") : Loc.LS("DEFAULT"), Loc.LS("LINEAR ADDS THE MAX TURN RAMPING SPEED LINEARLY ALONG THE INPUT [KB/JOYSTICK ONLY]"), colwidth, !JoystickRotationFix.server_support);
             position.y += 62f;
             uie.SelectAndDrawStringOptionItem(Loc.LS("TURN SPEED LIMITING"), position, 6, MenuManager.GetTurnSpeedLimit(), Loc.LS("ABSOLUTE LIMIT OF PITCH AND YAW ROTATION SPEED (ALL CONTROL TYPES)"), colwidth);
             position.y += 62f;
@@ -64,7 +64,7 @@ namespace GameMod {
 
         internal static void DrawAdditionalBindings(UIElement uie, Vector2 position, bool joystick)
         {
-            uie.SelectAndDrawControlOption("TOGGLE LOADOUT PRIMARY", position, (int)CCInputExt.TOGGLE_LOADOUT_PRIMARY, joystick);
+            uie.SelectAndDrawControlOption(Loc.LS("TOGGLE LOADOUT PRIMARY"), position, (int)CCInputExt.TOGGLE_LOADOUT_PRIMARY, joystick);
             position.y += 48f;
         }
     }
