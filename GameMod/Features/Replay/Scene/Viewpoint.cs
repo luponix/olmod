@@ -52,7 +52,7 @@ namespace GameMod.Replay
             else if (Mode == CameraMode.Free)
                 Mode = CameraMode.FirstPerson;
             PullBackWhenLeavingFirstPerson(previousMode);
-            StopShakeOutsideFirstPerson();
+            StopShake();
             Announce();
         }
 
@@ -94,7 +94,7 @@ namespace GameMod.Replay
                     break;
             }
             PullBackWhenLeavingFirstPerson(previousMode);
-            StopShakeOutsideFirstPerson();
+            StopShake();
             Announce();
         }
 
@@ -140,9 +140,9 @@ namespace GameMod.Replay
                                                   + cameraTransform.up * 2f;
         }
 
-        private static void StopShakeOutsideFirstPerson()
+        private static void StopShake()
         {
-            if (Mode != CameraMode.FirstPerson && GameManager.m_shake_manager != null)
+            if (GameManager.m_shake_manager != null)
                 GameManager.m_shake_manager.KillAllShakes();
         }
 
@@ -220,7 +220,7 @@ namespace GameMod.Replay
             }
         }
 
-        public static void RestoreShip()
+        private static void RestoreShip()
         {
             if (hiddenHullRenderers != null)
                 for (int i = 0; i < hiddenHullRenderers.Length; i++)
