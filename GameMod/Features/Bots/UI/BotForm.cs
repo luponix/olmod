@@ -24,7 +24,7 @@ namespace GameMod.Bots
             Vector2 left = new Vector2(-COLUMN_X, top);
             DrawTextRow(uie, left, nameSelection, Loc.LS("BOT NAME"), slot.PilotName);
             left.y += ROW_STEP;
-            DrawOptionRow(uie, left, nameSelection + TIER, Loc.LS("DIFFICULTY"), BotSettings.TierName(slot.Tier), true);
+            DrawOptionRow(uie, left, nameSelection + TIER, Loc.LS("DIFFICULTY"), Loc.LS(BotSettings.TierName(slot.Tier)), true);
             left.y += ROW_STEP;
             DrawOptionRow(uie, left, nameSelection + TEAM, Loc.LS("TEAM"), TeamName(slot.Team), isTeamMode);
 
@@ -166,7 +166,7 @@ namespace GameMod.Bots
                 return Loc.LS("AUTO");
             if (team == BotSettings.RANDOM)
                 return Loc.LS("RANDOM");
-            return Loc.LS("TEAM") + " " + (team + 1);
+            return string.Format(Loc.LS("TEAM {0}"), team + 1);
         }
 
         static string WeaponName(WeaponType weapon)

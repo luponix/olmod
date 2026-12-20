@@ -43,7 +43,7 @@ namespace GameMod {
             if (GameplayManager.IsMultiplayer)
             {
                 NetworkMatch.m_show_enemy_names = MatchShowEnemyNames.ALWAYS;
-                GameplayManager.AddHUDMessage("Observer mode - Use switch weapon to select player, fire missle for third person view");
+                GameplayManager.AddHUDMessage(Loc.LS("Observer mode - Use switch weapon to select player, fire missle for third person view"));
             }
             else
             {
@@ -51,7 +51,7 @@ namespace GameMod {
                 foreach (var robot in RobotManager.m_master_robot_list)
                     if (robot != null && !robot.gameObject.activeSelf)
                         robot.gameObject.SetActive(true);
-                GameplayManager.AddHUDMessage("Observer mode enabled");
+                GameplayManager.AddHUDMessage(Loc.LS("Observer mode enabled"));
             }
         }
 
@@ -405,15 +405,15 @@ namespace GameMod {
             if (MPModPrivateData.AssistScoring) {
                 vector.y += 22f;
             }
-            uie.DrawStringSmall("NOW OBSERVING:", vector, 0.35f, StringOffset.LEFT, UIManager.m_col_hi3, uie.m_alpha, -1f);
+            uie.DrawStringSmall(Loc.LS("NOW OBSERVING:"), vector, 0.35f, StringOffset.LEFT, UIManager.m_col_hi3, uie.m_alpha, -1f);
             vector.y += 22f;
-            uie.DrawStringSmall("KILLS:", vector, 0.35f, StringOffset.LEFT, UIManager.m_col_hi3, uie.m_alpha, -1f);
+            uie.DrawStringSmall(Loc.LS("KILLS:"), vector, 0.35f, StringOffset.LEFT, UIManager.m_col_hi3, uie.m_alpha, -1f);
             if (MPModPrivateData.AssistScoring) {
                 vector.y += 22f;
-                uie.DrawStringSmall("ASSISTS:", vector, 0.35f, StringOffset.LEFT, UIManager.m_col_hi3, uie.m_alpha, -1f);
+                uie.DrawStringSmall(Loc.LS("ASSISTS:"), vector, 0.35f, StringOffset.LEFT, UIManager.m_col_hi3, uie.m_alpha, -1f);
             }
             vector.y += 22f;
-            uie.DrawStringSmall("DEATHS:", vector, 0.35f, StringOffset.LEFT, UIManager.m_col_hi3, uie.m_alpha, -1f);
+            uie.DrawStringSmall(Loc.LS("DEATHS:"), vector, 0.35f, StringOffset.LEFT, UIManager.m_col_hi3, uie.m_alpha, -1f);
 
             vector.x = UIManager.UI_RIGHT - 20f;
             vector.y = UIManager.UI_BOTTOM - 70f - 22f * 4;
@@ -477,7 +477,7 @@ namespace GameMod {
 
                     if (player == null)
                     {
-                        GameplayManager.AddHUDMessage($"No {MPTeams.TeamName(MpTeam.TEAM0)} player is carrying a flag.");
+                        GameplayManager.AddHUDMessage(string.Format(Loc.LS("No {0} player is carrying a flag."), MPTeams.TeamName(MpTeam.TEAM0)));
                     }
                     else
                     {
@@ -493,7 +493,7 @@ namespace GameMod {
 
                     if (player == null)
                     {
-                        GameplayManager.AddHUDMessage($"No {MPTeams.TeamName(MpTeam.TEAM1)} player is carrying a flag.");
+                        GameplayManager.AddHUDMessage(string.Format(Loc.LS("No {0} player is carrying a flag."), MPTeams.TeamName(MpTeam.TEAM1)));
                     }
                     else
                     {

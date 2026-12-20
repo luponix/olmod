@@ -84,11 +84,11 @@ namespace GameMod.Replay
 
             pendingSeekSeconds = -1f;
             if (on)
-                GameplayManager.AddHUDMessage("Replay: controls shown - N to hide and fly");
+                GameplayManager.AddHUDMessage(Loc.LS("Replay: controls shown - N to hide and fly"));
             else if (Viewpoint.IsFree)
-                GameplayManager.AddHUDMessage("Replay: flying - N for controls");
+                GameplayManager.AddHUDMessage(Loc.LS("Replay: flying - N for controls"));
             else
-                GameplayManager.AddHUDMessage("Replay: controls hidden - N to show");
+                GameplayManager.AddHUDMessage(Loc.LS("Replay: controls hidden - N to show"));
         }
 
         public static void FreeCursor()
@@ -232,12 +232,12 @@ namespace GameMod.Replay
             {
                 povLabelPov = pov;
                 povLabelPaused = Playback.Paused;
-                povLabel = (povLabelPaused ? "[PAUSED]  " : "") +
-                           (pov < 0 ? "FREE CAMERA" : Playback.PlayerName(pov));
+                povLabel = (povLabelPaused ? Loc.LS("[PAUSED]") + "  " : "") +
+                           (pov < 0 ? Loc.LS("FREE CAMERA") : Playback.PlayerName(pov));
             }
             if (!Shown)
             {
-                ui.DrawStringSmall("N: replay controls",
+                ui.DrawStringSmall(Loc.LS("N: replay controls"),
                     new Vector2(0f, UIManager.UI_BOTTOM - 18f), 0.35f, StringOffset.CENTER,
                     UIManager.m_col_ui1, 0.6f, -1f);
                 ui.DrawStringSmall(povLabel, new Vector2(0f, ShipHud.BannerY - 28f), 0.45f,
@@ -285,7 +285,7 @@ namespace GameMod.Replay
 
             ui.DrawSmallItem("- 5s", new Vector2(SKIP_BACK_X, buttonRowY),
                 hovered == BarButton.SkipBack, false, SKIP_HALF_WIDTH / SMALL_ITEM_HALF_WIDTH, BUTTON_TEXT_SIZE);
-            ui.DrawSmallItem(Playback.Paused ? "PLAY" : "PAUSE", new Vector2(PLAY_PAUSE_X, buttonRowY),
+            ui.DrawSmallItem(Loc.LS(Playback.Paused ? "PLAY" : "PAUSE"), new Vector2(PLAY_PAUSE_X, buttonRowY),
                 hovered == BarButton.PlayPause, false, PLAY_PAUSE_HALF_WIDTH / SMALL_ITEM_HALF_WIDTH, BUTTON_TEXT_SIZE);
             ui.DrawSmallItem("+ 5s", new Vector2(SKIP_FORWARD_X, buttonRowY),
                 hovered == BarButton.SkipForward, false, SKIP_HALF_WIDTH / SMALL_ITEM_HALF_WIDTH, BUTTON_TEXT_SIZE);
@@ -293,9 +293,9 @@ namespace GameMod.Replay
                 hovered == BarButton.SpeedDown, false, SPEED_STEP_HALF_WIDTH / SMALL_ITEM_HALF_WIDTH, BUTTON_TEXT_SIZE);
             ui.DrawSmallItem("+", new Vector2(SPEED_UP_X, buttonRowY),
                 hovered == BarButton.SpeedUp, false, SPEED_STEP_HALF_WIDTH / SMALL_ITEM_HALF_WIDTH, BUTTON_TEXT_SIZE);
-            ui.DrawSmallItem("PREV POV", new Vector2(PREVIOUS_POV_X, buttonRowY),
+            ui.DrawSmallItem(Loc.LS("PREV POV"), new Vector2(PREVIOUS_POV_X, buttonRowY),
                 hovered == BarButton.PreviousPov, false, POV_HALF_WIDTH / SMALL_ITEM_HALF_WIDTH, BUTTON_TEXT_SIZE);
-            ui.DrawSmallItem("NEXT POV", new Vector2(NEXT_POV_X, buttonRowY),
+            ui.DrawSmallItem(Loc.LS("NEXT POV"), new Vector2(NEXT_POV_X, buttonRowY),
                 hovered == BarButton.NextPov, false, POV_HALF_WIDTH / SMALL_ITEM_HALF_WIDTH, BUTTON_TEXT_SIZE);
             ui.DrawSmallItem(Viewpoint.ModeLabel, new Vector2(CAMERA_MODE_X, buttonRowY),
                 hovered == BarButton.CameraMode, false, CAMERA_MODE_HALF_WIDTH / SMALL_ITEM_HALF_WIDTH, BUTTON_TEXT_SIZE);

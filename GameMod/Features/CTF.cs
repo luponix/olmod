@@ -657,7 +657,7 @@ namespace GameMod {
         {
             if (MenuManager.mms_mode == CTF.MatchModeCTF)
             {
-                __result = "CTF";
+                __result = Loc.LS("CTF");
                 return false;
             }
             return true;

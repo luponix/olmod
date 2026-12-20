@@ -42,7 +42,7 @@ namespace GameMod
         public virtual IEnumerable<string> GetLevelDownloadUrl(string levelIdHash)
         {
             var li = levelIdHash.IndexOf(".MP");
-            ShowStatusMessage("SEARCHING " + levelIdHash.Substring(0, li), true);
+            ShowStatusMessage(string.Format(Loc.LS("SEARCHING {0}"), levelIdHash.Substring(0, li)), true);
 
             string lastData = null;
             foreach (var x in NetworkMatch.Get("mpget", new Dictionary<string, string> { { "level", levelIdHash } }, "https://www.overloadmaps.com/api/"))
@@ -85,17 +85,17 @@ namespace GameMod
                 var request = www.SendWebRequest();
                 while (!request.isDone)
                 {
-                    ShowStatusMessage("DOWNLOADING " + basefn + " ... " + Math.Round(request.progress * 100) + "%", true);
+                    ShowStatusMessage(string.Format(Loc.LS("DOWNLOADING {0} ... {1}%"), basefn, Math.Round(request.progress * 100)), true);
                     yield return null;
                 }
                 if (www.isNetworkError || www.isHttpError)
                 {
                     DeleteFile(fntmp);
-                    ShowStatusMessage("DOWNLOADING " + basefn + " FAILED, " + (www.isNetworkError ? "NETWORK ERROR" : "SERVER ERROR"), true);
+                    ShowStatusMessage(string.Format(Loc.LS("DOWNLOADING {0} FAILED, {1}"), basefn, Loc.LS(www.isNetworkError ? "NETWORK ERROR" : "SERVER ERROR")), true);
                     yield break;
                 }
             }
-            ShowStatusMessage("DOWNLOADING " + basefn + " ... INSTALLING", true);
+            ShowStatusMessage(string.Format(Loc.LS("DOWNLOADING {0} ... INSTALLING"), basefn), true);
             string msg = null;
             try
             {
@@ -108,7 +108,7 @@ namespace GameMod
             }
             if (msg != null)
             {
-                ShowStatusMessage("DOWNLOADING " + basefn + " FAILED, " + msg, true);
+                ShowStatusMessage(string.Format(Loc.LS("DOWNLOADING {0} FAILED, {1}"), basefn, msg), true);
             }
         }
     }
@@ -215,7 +215,7 @@ namespace GameMod
             }
             catch (Exception ex)
             {
-                _callbacks.ShowStatusMessage("ENABLING " + Path.GetFileName(originalFilename) + " FAILED, " + ex.Message, false);
+                _callbacks.ShowStatusMessage(string.Format(Loc.LS("ENABLING {0} FAILED, {1}"), Path.GetFileName(originalFilename), ex.Message), false);
                 return false; // try download
             }
             _callbacks.AddMPLevel(originalFilename);
@@ -227,7 +227,7 @@ namespace GameMod
                 throw new Exception();
             }
 
-            _callbacks.ShowStatusMessage("ENABLING " + Path.GetFileName(originalFilename) + " SUCCEEDED", false);
+            _callbacks.ShowStatusMessage(string.Format(Loc.LS("ENABLING {0} SUCCEEDED"), Path.GetFileName(originalFilename)), false);
             return true;
         }
 
@@ -319,7 +319,7 @@ namespace GameMod
                 _callbacks.LogError("CANNOT DISABLE OTHER VERSION " + Path.GetFileName(fn), true);
                 throw;
             }
-            _callbacks.ShowStatusMessage("OTHER VERSION " + Path.GetFileName(fn) + " DISABLED", false);
+            _callbacks.ShowStatusMessage(string.Format(Loc.LS("OTHER VERSION {0} DISABLED"), Path.GetFileName(fn)), false);
         }
 
         /// <summary>
@@ -371,7 +371,7 @@ namespace GameMod
                     yield break;
                 }
 
-                _callbacks.ShowStatusMessage("DOWNLOADING " + displayName, true);
+                _callbacks.ShowStatusMessage(string.Format(Loc.LS("DOWNLOADING {0}"), displayName), true);
                 foreach (var x in _callbacks.DownloadLevel(url, fileName))
                 {
                     yield return null;
@@ -386,7 +386,7 @@ namespace GameMod
             }
             else
             {
-                _callbacks.ShowStatusMessage("DOWNLOADING " + displayName + " COMPLETED", true);
+                _callbacks.ShowStatusMessage(string.Format(Loc.LS("DOWNLOADING {0} COMPLETED"), displayName), true);
             }
         }
 

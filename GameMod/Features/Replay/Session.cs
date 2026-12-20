@@ -24,18 +24,18 @@ namespace GameMod.Replay
                 return rosterName.ToUpperInvariant();
             if (!string.IsNullOrEmpty(nameFromEvent))
                 return nameFromEvent.ToUpperInvariant();
-            return rosterIndex >= 0 ? "PLAYER " + (rosterIndex + 1) : "?";
+            return rosterIndex >= 0 ? string.Format(Loc.LS("PLAYER {0}"), rosterIndex + 1) : "?";
         }
 
         public static string ModeName(int matchMode)
         {
             if (matchMode == Recording.CHALLENGE_MATCH_MODE)
-                return "CHALLENGE";
+                return Loc.LS("CHALLENGE");
             if (matchMode == (int)MPInstareap.LEGACY_MATCH_MODE)
-                return "INSTAREAP";
+                return Loc.LS("INSTAREAP");
             if (matchMode >= 0 && matchMode < (int)ExtMatchMode.NUM)
-                return ExtMatchMode.ToString((MatchMode)matchMode);
-            return "MODE " + matchMode;
+                return Loc.LS(ExtMatchMode.ToString((MatchMode)matchMode));
+            return string.Format(Loc.LS("MODE {0}"), matchMode);
         }
 
         public static string FormatTime(float seconds)

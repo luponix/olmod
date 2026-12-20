@@ -431,7 +431,7 @@ namespace GameMod
                 var lastLap = TimeSpan.FromSeconds(rp.Laps.LastOrDefault().Time);
                 var personalBest = TimeSpan.FromSeconds(rp.Laps.Min(x => x.Time));
                 var matchBest = TimeSpan.FromSeconds(Race.Players.SelectMany(x => x.Laps).Min(y => y.Time));
-                GameplayManager.AddHUDMessage($"Last Lap ({lastLap.Minutes:0}:{lastLap.Seconds:00}.{lastLap.Milliseconds:000}), Personal Best ({personalBest.Minutes:0}:{personalBest.Seconds:00}.{personalBest.Milliseconds:000}), Match Best ({matchBest.Minutes:0}:{matchBest.Seconds:00}.{matchBest.Milliseconds:000})", -1, true);
+                GameplayManager.AddHUDMessage(string.Format(Loc.LS("Last Lap ({0:0}:{1:00}.{2:000}), Personal Best ({3:0}:{4:00}.{5:000}), Match Best ({6:0}:{7:00}.{8:000})"), lastLap.Minutes, lastLap.Seconds, lastLap.Milliseconds, personalBest.Minutes, personalBest.Seconds, personalBest.Milliseconds, matchBest.Minutes, matchBest.Seconds, matchBest.Milliseconds), -1, true);
 
                 if (rp.isFinished)
                 {
@@ -491,7 +491,7 @@ namespace GameMod
                     if (Vector3.Dot(__instance.transform.forward, direction) > 0)
                     {
                         rp.lastTriggerForward = false;
-                        playerShip.c_player.CallTargetAddHUDMessage(playerShip.c_player.connectionToClient, "WRONG WAY!", -1, false);
+                        playerShip.c_player.CallTargetAddHUDMessage(playerShip.c_player.connectionToClient, Loc.LSN("WRONG WAY!"), -1, false);
                     }
                     if (Vector3.Dot(__instance.transform.forward, direction) < 0)
                     {
@@ -510,7 +510,7 @@ namespace GameMod
                     if (Vector3.Dot(__instance.transform.forward, direction) == 0)
                     {
                         rp.lastTriggerForward = false;
-                        playerShip.c_player.CallTargetAddHUDMessage(playerShip.c_player.connectionToClient, "SIDE", -1, false);
+                        playerShip.c_player.CallTargetAddHUDMessage(playerShip.c_player.connectionToClient, Loc.LSN("SIDE"), -1, false);
 
                     }
                 }
@@ -625,19 +625,19 @@ namespace GameMod
             vector.y = UIManager.UI_TOP - 210f;
             var vel = GameManager.m_player_ship.c_rigidbody.velocity;
             if (!GameManager.m_player_ship.c_player.m_spectator)
-                __instance.DrawStringSmall($"Vel: {vel.magnitude:n2}", vector, 0.5f, StringOffset.CENTER, UIManager.m_col_ui4, 1f);
+                __instance.DrawStringSmall(string.Format(Loc.LS("Vel: {0}"), vel.magnitude.ToString("n2")), vector, 0.5f, StringOffset.CENTER, UIManager.m_col_ui4, 1f);
 
             vector.x = UIManager.UI_LEFT + 10f;
             vector.y = UIManager.UI_TOP + 90f;
-            __instance.DrawStringSmall($"Current: {last.Minutes:0}:{last.Seconds:00}.{last.Milliseconds:000}", vector, 0.4f, StringOffset.LEFT, UIManager.m_col_damage, 1f);
+            __instance.DrawStringSmall(string.Format(Loc.LS("Current: {0:0}:{1:00}.{2:000}"), last.Minutes, last.Seconds, last.Milliseconds), vector, 0.4f, StringOffset.LEFT, UIManager.m_col_damage, 1f);
             vector.y += 24F;
-            __instance.DrawStringSmall($"Last: {last.Minutes:0}:{last.Seconds:00}.{last.Milliseconds:000}", vector, 0.4f, StringOffset.LEFT, UIManager.m_col_damage, 1f);
+            __instance.DrawStringSmall(string.Format(Loc.LS("Last: {0:0}:{1:00}.{2:000}"), last.Minutes, last.Seconds, last.Milliseconds), vector, 0.4f, StringOffset.LEFT, UIManager.m_col_damage, 1f);
             vector.y += 24f;
-            __instance.DrawStringSmall($"Best: {best.Minutes:0}:{best.Seconds:00}.{best.Milliseconds:000}", vector, 0.4f, StringOffset.LEFT, UIManager.m_col_damage, 1f);
+            __instance.DrawStringSmall(string.Format(Loc.LS("Best: {0:0}:{1:00}.{2:000}"), best.Minutes, best.Seconds, best.Milliseconds), vector, 0.4f, StringOffset.LEFT, UIManager.m_col_damage, 1f);
             vector.y += 24f;
-            __instance.DrawStringSmall($"Leader: {leader.Minutes:0}:{leader.Seconds:00}.{leader.Milliseconds:000}", vector, 0.4f, StringOffset.LEFT, UIManager.m_col_damage, 1f);
+            __instance.DrawStringSmall(string.Format(Loc.LS("Leader: {0:0}:{1:00}.{2:000}"), leader.Minutes, leader.Seconds, leader.Milliseconds), vector, 0.4f, StringOffset.LEFT, UIManager.m_col_damage, 1f);
             vector.y += 24f;
-            __instance.DrawStringSmall($"Total: {TimeSpan.FromSeconds(NetworkMatch.m_match_elapsed_seconds).Minutes:0}:{TimeSpan.FromSeconds(NetworkMatch.m_match_elapsed_seconds).Seconds:00}.{TimeSpan.FromSeconds(NetworkMatch.m_match_elapsed_seconds).Milliseconds:000}", vector, 0.4f, StringOffset.LEFT, UIManager.m_col_damage, 1f);
+            __instance.DrawStringSmall(string.Format(Loc.LS("Total: {0:0}:{1:00}.{2:000}"), TimeSpan.FromSeconds(NetworkMatch.m_match_elapsed_seconds).Minutes, TimeSpan.FromSeconds(NetworkMatch.m_match_elapsed_seconds).Seconds, TimeSpan.FromSeconds(NetworkMatch.m_match_elapsed_seconds).Milliseconds), vector, 0.4f, StringOffset.LEFT, UIManager.m_col_damage, 1f);
             vector.y += 24F;
         }
 

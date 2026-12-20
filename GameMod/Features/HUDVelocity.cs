@@ -33,9 +33,9 @@ namespace GameMod
             if (vel.magnitude > max.vel || max.time < GameplayManager.m_total_time - historyDuration)
                 max = new Max { vel = vel.magnitude, time = GameplayManager.m_total_time };
 
-            __instance.DrawStringSmall($"Vel: {vel.magnitude.ToString("n2")}", pos, 0.5f, StringOffset.CENTER, UIManager.m_col_ui4, 1f);
+            __instance.DrawStringSmall(string.Format(Loc.LS("Vel: {0}"), vel.magnitude.ToString("n2")), pos, 0.5f, StringOffset.CENTER, UIManager.m_col_ui4, 1f);
             pos.y -= 24f;
-            __instance.DrawStringSmall($"Max: {max.vel.ToString("n2")}", pos, 0.5f, StringOffset.CENTER, UIManager.m_col_ui4, 1f);
+            __instance.DrawStringSmall(string.Format(Loc.LS("Max: {0}"), max.vel.ToString("n2")), pos, 0.5f, StringOffset.CENTER, UIManager.m_col_ui4, 1f);
 
         }
     }

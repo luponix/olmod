@@ -74,7 +74,7 @@ namespace GameMod
         private static string m_current_label = "";
 
         private const string TooltipBase = "REPLACES THE MAIN MENU TRACK WITH THE OTHER MUSIC FROM THE GAME";
-        private static string m_tooltip = TooltipBase;
+        private static string m_tooltip;
 
         private static float m_last_time;
 
@@ -95,17 +95,17 @@ namespace GameMod
         {
             switch (Mode)
             {
-                case PlayMode.Shuffle: return "SHUFFLE";
-                case PlayMode.InOrder: return "IN ORDER";
-                case PlayMode.ShuffleAll: return "SHUFFLE (LEVELS TOO)";
-                case PlayMode.InOrderAll: return "IN ORDER (LEVELS TOO)";
-                default: return "DEFAULT";
+                case PlayMode.Shuffle: return Loc.LS("SHUFFLE");
+                case PlayMode.InOrder: return Loc.LS("IN ORDER");
+                case PlayMode.ShuffleAll: return Loc.LS("SHUFFLE (LEVELS TOO)");
+                case PlayMode.InOrderAll: return Loc.LS("IN ORDER (LEVELS TOO)");
+                default: return Loc.LS("DEFAULT");
             }
         }
 
         public static string Tooltip()
         {
-            return m_tooltip;
+            return m_tooltip ?? Loc.LS(TooltipBase);
         }
 
         public static string CurrentLabel()
@@ -364,9 +364,9 @@ namespace GameMod
 
         private static void UpdateTooltip()
         {
-            m_tooltip = TooltipBase;
+            m_tooltip = Loc.LS(TooltipBase);
             if (m_active && Enabled)
-                m_tooltip += " (NOW PLAYING: " + m_current_label + ")";
+                m_tooltip += " " + string.Format(Loc.LS("(NOW PLAYING: {0})"), m_current_label);
         }
 
         internal static bool AllowFadeMusic()

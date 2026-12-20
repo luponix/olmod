@@ -92,7 +92,7 @@ namespace GameMod {
             if (MPDeathReview.showDeathReviewDetails && view.hasOther) {
                 UIManager.DrawQuadBarHorizontal(pos - Vector2.down * 24f, 103f, 36f, 36f, 0.3f * UIManager.m_col_black, 199);
                 c = NetworkMatch.IsTeamMode(NetworkMatch.GetMode()) ? MPTeams.TeamColor(GameManager.m_local_player.m_mp_team, 0) : UIManager.m_col_white;
-                DrawHeader(uie, pos, "OTHER", view.otherShare, w, c, 0.35f);
+                DrawHeader(uie, pos, Loc.LS("OTHER"), view.otherShare, w, c, 0.35f);
                 pos.y += 32f;
                 DrawDamageSummary(uie, pos, c, 0.45f, alpha_mod, view.otherDamage);
                 pos.y += 40f;
@@ -102,7 +102,7 @@ namespace GameMod {
             if ((MPDeathReview.showDeathReviewDetails || killer == GameManager.m_local_player && !MPDeathReview.stickyDeathReview) && view.hasSelf) {
                 UIManager.DrawQuadBarHorizontal(pos - Vector2.down * 24f, 103f, 36f, 36f, 0.3f * UIManager.m_col_black, 199);
                 c = NetworkMatch.IsTeamMode(NetworkMatch.GetMode()) ? MPTeams.TeamColor(GameManager.m_local_player.m_mp_team, 0) : UIManager.m_col_white;
-                DrawHeader(uie, pos, "SELF/MISC", view.selfShare, w, c, 0.35f);
+                DrawHeader(uie, pos, Loc.LS("SELF/MISC"), view.selfShare, w, c, 0.35f);
                 pos.y += 32f;
                 DrawDamageSummary(uie, pos, c, 0.45f, alpha_mod, view.selfDamage);
                 pos.y += 40f;
@@ -112,7 +112,7 @@ namespace GameMod {
                 if (MPDeathReview.stickyDeathReview && !MPDeathReview.showDeathReviewDetails) {
                     pos.y = 100f;
                 }
-                uie.DrawStringSmall(ControlPrompts.For(CCInput.USE_BOOST, "SHOW MORE DETAILS"), pos + Vector2.down * 18f, 0.3f, StringOffset.CENTER, UIManager.m_col_ui5 * 0.7f, alpha_mod, -1f);
+                uie.DrawStringSmall(ControlPrompts.For(CCInput.USE_BOOST, Loc.LS("SHOW MORE DETAILS")), pos + Vector2.down * 18f, 0.3f, StringOffset.CENTER, UIManager.m_col_ui5 * 0.7f, alpha_mod, -1f);
             }
         }
 
@@ -352,13 +352,13 @@ namespace GameMod {
 
             if (killer != null) {
                 var damages = DamageOf(killer.netId);
-                killerTitle = $"KILLER: {killer.m_mp_name}";
+                killerTitle = string.Format(Loc.LS("KILLER: {0}"), killer.m_mp_name);
                 killerShare = Share(damages, total);
                 killerDamage = Group(damages);
             }
             if (assister != null) {
                 var damages = DamageOf(assister.netId);
-                assisterTitle = $"ASSIST: {assister.m_mp_name}";
+                assisterTitle = string.Format(Loc.LS("ASSIST: {0}"), assister.m_mp_name);
                 assisterShare = Share(damages, total);
                 assisterDamage = Group(damages);
             }

@@ -24,7 +24,7 @@ namespace GameMod
             uie.m_alpha = 1f;
             UIManager.ui_bg_dark = true;
             uie.DrawMenuBG();
-            uie.DrawHeaderMedium(Vector2.up * (UIManager.UI_TOP + 20f), "AUDIO LATENCY TEST");
+            uie.DrawHeaderMedium(Vector2.up * (UIManager.UI_TOP + 20f), Loc.LS("AUDIO LATENCY TEST"));
 
             switch (LatencyTest.State)
             {
@@ -33,17 +33,17 @@ namespace GameMod
                     break;
                 case LatencyTest.Phase.Listening:
                 case LatencyTest.Phase.Finishing:
-                    DrawText(uie, "LISTENING", -298f, 1.4f, UIManager.m_col_ui2);
+                    DrawText(uie, Loc.LS("LISTENING"), -298f, 1.4f, UIManager.m_col_ui2);
                     break;
                 case LatencyTest.Phase.Checking:
                     bool canCheck = LatencyTest.CanClick && !LatencyTest.CheckRunning;
-                    DrawText(uie, canCheck ? "CLICK" : "CHECKING", -302f, 1.4f, canCheck ? Sound : UIManager.m_col_ui2);
-                    DrawText(uie, "CHECK CLICK", -274f, 0.5f, UIManager.m_col_ui1);
+                    DrawText(uie, Loc.LS(canCheck ? "CLICK" : "CHECKING"), -302f, 1.4f, canCheck ? Sound : UIManager.m_col_ui2);
+                    DrawText(uie, Loc.LS("CHECK CLICK"), -274f, 0.5f, UIManager.m_col_ui1);
                     break;
                 case LatencyTest.Phase.Clicking:
                     bool ready = LatencyTest.CanClick || LatencyTest.Holding;
-                    DrawText(uie, ready ? "CLICK" : "WAIT", -302f, 1.4f, ready ? Sound : UIManager.m_col_ui2);
-                    DrawText(uie, LatencyTest.ClicksLeft + " MORE", -274f, 0.5f, UIManager.m_col_ui1);
+                    DrawText(uie, Loc.LS(ready ? "CLICK" : "WAIT"), -302f, 1.4f, ready ? Sound : UIManager.m_col_ui2);
+                    DrawText(uie, string.Format(Loc.LS("{0} MORE"), LatencyTest.ClicksLeft), -274f, 0.5f, UIManager.m_col_ui1);
                     break;
             }
 
@@ -65,9 +65,9 @@ namespace GameMod
             {
                 float y = -250f + 90f * i;
                 uie.DrawStringSmall((i + 1).ToString(), new Vector2(-440f, y), 0.9f, StringOffset.CENTER, Sound, 1f);
-                uie.DrawStringSmall(Steps[i][0], new Vector2(-405f, y), 0.75f, StringOffset.LEFT, UIManager.m_col_ui2, 1f, 860f);
+                uie.DrawStringSmall(Loc.LS(Steps[i][0]), new Vector2(-405f, y), 0.75f, StringOffset.LEFT, UIManager.m_col_ui2, 1f, 860f);
                 if (Steps[i].Length > 1)
-                    uie.DrawStringSmall(Steps[i][1], new Vector2(-405f, y + 28f), 0.55f, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 860f);
+                    uie.DrawStringSmall(Loc.LS(Steps[i][1]), new Vector2(-405f, y + 28f), 0.55f, StringOffset.LEFT, UIManager.m_col_ui1, 1f, 860f);
             }
         }
 
@@ -97,7 +97,7 @@ namespace GameMod
             float axisY = RowY(rows - 1) + RowHalfHeight + 10f;
             for (int ms = 0; ms <= toMs; ms += 50)
                 uie.DrawStringSmall(ms.ToString(), new Vector2(RowX(ms), axisY), 0.45f, StringOffset.CENTER, ms % 100 == 0 ? UIManager.m_col_ui2 : UIManager.m_col_ui1, 1f);
-            uie.DrawStringSmall("MS", new Vector2(GraphLeft + GraphWidth + 14f, axisY), 0.45f, StringOffset.LEFT, UIManager.m_col_ui1, 1f);
+            uie.DrawStringSmall(Loc.LS("MS"), new Vector2(GraphLeft + GraphWidth + 14f, axisY), 0.45f, StringOffset.LEFT, UIManager.m_col_ui1, 1f);
 
             int rate = LatencyTest.MicRate;
             int before = (int)(-FromMs / 1000f * rate), span = (int)((toMs - FromMs) / 1000f * rate);
@@ -129,7 +129,7 @@ namespace GameMod
                 }
                 DrawWaveform(recording, start, start + span, y, level, failed ? Failed : UIManager.m_col_ui3);
                 if (failed)
-                    uie.DrawStringSmall("FAIL", new Vector2(GraphLeft + GraphWidth - 4f, y), 0.65f, StringOffset.RIGHT, Failed, 1f);
+                    uie.DrawStringSmall(Loc.LS("FAIL"), new Vector2(GraphLeft + GraphWidth - 4f, y), 0.65f, StringOffset.RIGHT, Failed, 1f);
             }
         }
 
@@ -142,8 +142,8 @@ namespace GameMod
             UIManager.DrawQuadUI(new Vector2(chirpX, y), 1f, RowHalfHeight, Sound, 1f, SolidSprite);
             if (!withTags)
                 return;
-            uie.DrawStringSmall("CLICK", new Vector2(clickX - 5f, y - RowHalfHeight + 8f), 0.35f, StringOffset.RIGHT, UIManager.m_col_hi3, 1f);
-            uie.DrawStringSmall("SOUND", new Vector2(chirpX + 5f, y - RowHalfHeight + 8f), 0.35f, StringOffset.LEFT, Sound, 1f);
+            uie.DrawStringSmall(Loc.LS("CLICK"), new Vector2(clickX - 5f, y - RowHalfHeight + 8f), 0.35f, StringOffset.RIGHT, UIManager.m_col_hi3, 1f);
+            uie.DrawStringSmall(Loc.LS("SOUND"), new Vector2(chirpX + 5f, y - RowHalfHeight + 8f), 0.35f, StringOffset.LEFT, Sound, 1f);
         }
 
         private static void DrawSolution(UIElement uie)
@@ -153,33 +153,33 @@ namespace GameMod
             if (LatencyTest.Measuring)
             {
                 if (LatencyTest.Detail != null)
-                    DrawText(uie, LatencyTest.Detail, LatencyTest.State == LatencyTest.Phase.Checking ? RowsTop + RowHeight + 24f : y, 0.55f, LatencyTest.Loopback ? UIManager.m_col_ui2 : Failed);
+                    DrawText(uie, Loc.LS(LatencyTest.Detail), LatencyTest.State == LatencyTest.Phase.Checking ? RowsTop + RowHeight + 24f : y, 0.55f, LatencyTest.Loopback ? UIManager.m_col_ui2 : Failed);
                 return;
             }
             if (LatencyTest.State == LatencyTest.Phase.Failed)
             {
-                uie.DrawStringSmall(LatencyTest.Detail, new Vector2(right - 200f, y), 0.5f, StringOffset.RIGHT, UIManager.m_col_ui2, 1f);
-                uie.DrawStringSmall("TEST FAILED", new Vector2(right, y), 0.9f, StringOffset.RIGHT, Failed, 1f);
+                uie.DrawStringSmall(Loc.LS(LatencyTest.Detail), new Vector2(right - 200f, y), 0.5f, StringOffset.RIGHT, UIManager.m_col_ui2, 1f);
+                uie.DrawStringSmall(Loc.LS("TEST FAILED"), new Vector2(right, y), 0.9f, StringOffset.RIGHT, Failed, 1f);
                 return;
             }
             if (LatencyTest.State != LatencyTest.Phase.Result)
                 return;
-            uie.DrawStringSmall(LatencyTest.Loopback ? "GAME OUTPUT ONLY" : "END TO END AUDIO LATENCY", new Vector2(right - 200f, y), 0.65f, StringOffset.RIGHT, UIManager.m_col_ui2, 1f);
-            uie.DrawStringSmall(LatencyTest.LatencyMs.ToString("0.0") + " MS", new Vector2(right, y), 1.1f, StringOffset.RIGHT, UIManager.m_col_ui5, 1f);
-            uie.DrawStringSmall(string.Format("MIN {0:0.0}   MAX {1:0.0}", LatencyTest.LatencyMinMs, LatencyTest.LatencyMaxMs), new Vector2(right, y + 26f), 0.45f, StringOffset.RIGHT, UIManager.m_col_ui1, 1f);
+            uie.DrawStringSmall(Loc.LS(LatencyTest.Loopback ? "GAME OUTPUT ONLY" : "END TO END AUDIO LATENCY"), new Vector2(right - 200f, y), 0.65f, StringOffset.RIGHT, UIManager.m_col_ui2, 1f);
+            uie.DrawStringSmall(string.Format(Loc.LS("{0} MS"), LatencyTest.LatencyMs.ToString("0.0")), new Vector2(right, y), 1.1f, StringOffset.RIGHT, UIManager.m_col_ui5, 1f);
+            uie.DrawStringSmall(string.Format(Loc.LS("MIN {0:0.0}   MAX {1:0.0}"), LatencyTest.LatencyMinMs, LatencyTest.LatencyMaxMs), new Vector2(right, y + 26f), 0.45f, StringOffset.RIGHT, UIManager.m_col_ui1, 1f);
             if (LatencyTest.Unstable)
-                uie.DrawStringSmall("UNSTABLE", new Vector2(right - 200f, y + 26f), 0.45f, StringOffset.RIGHT, Failed, 1f);
+                uie.DrawStringSmall(Loc.LS("UNSTABLE"), new Vector2(right - 200f, y + 26f), 0.45f, StringOffset.RIGHT, Failed, 1f);
             if (LatencyTest.Detail != null)
-                DrawText(uie, LatencyTest.Detail, y + 52f, 0.45f, UIManager.m_col_ui1);
+                DrawText(uie, Loc.LS(LatencyTest.Detail), y + 52f, 0.45f, UIManager.m_col_ui1);
         }
 
         private static void DrawItems(UIElement uie)
         {
             bool measuring = LatencyTest.Measuring;
-            uie.SelectAndDrawStringOptionItem("MICROPHONE", new Vector2(0f, 222f), LatencyTest.SelectionMicrophone, LatencyTest.MicrophoneName.ToUpperInvariant(), "", 1.5f, measuring);
-            string action = measuring || LatencyTest.State == LatencyTest.Phase.Ready ? "START" : "TEST AGAIN";
+            uie.SelectAndDrawStringOptionItem(Loc.LS("MICROPHONE"), new Vector2(0f, 222f), LatencyTest.SelectionMicrophone, Loc.LS(LatencyTest.MicrophoneName.ToUpperInvariant()), "", 1.5f, measuring);
+            string action = Loc.LS(measuring || LatencyTest.State == LatencyTest.Phase.Ready ? "START" : "TEST AGAIN");
             uie.SelectAndDrawItem(action, new Vector2(0f, 280f), LatencyTest.SelectionStart, measuring);
-            uie.SelectAndDrawItem("BACK", new Vector2(0f, UIManager.UI_BOTTOM - 30f), LatencyTest.SelectionBack, false);
+            uie.SelectAndDrawItem(Loc.LS("BACK"), new Vector2(0f, UIManager.UI_BOTTOM - 30f), LatencyTest.SelectionBack, false);
         }
 
         private static float DelayMs(int i)

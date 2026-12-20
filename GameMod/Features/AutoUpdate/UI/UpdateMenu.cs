@@ -195,11 +195,11 @@ namespace GameMod.VersionHandling
             UIManager.DrawQuadBarHorizontal(pos, 26f + 5f * pulse, 26f + 5f * pulse, 200f, glow, 7);
 
             ui.TestMouseInRect(pos, 134.5f, 24f, SEL_UPDATE);
-            ui.DrawSmallItemOrange(label, pos, UIManager.m_menu_selection == SEL_UPDATE, false, 0.4f, 0.5f);
+            ui.DrawSmallItemOrange(Loc.LS(label), pos, UIManager.m_menu_selection == SEL_UPDATE, false, 0.4f, 0.5f);
 
             // which release the button would install, so pressing it is not the way to find out
             if (SelfUpdate.State == SelfUpdateState.Available && SelfUpdate.Latest != null)
-                ui.DrawStringSmall(SelfUpdate.Latest.name + " AVAILABLE", pos - Vector2.up * 38f, 0.4f,
+                ui.DrawStringSmall(string.Format(Loc.LS("{0} AVAILABLE"), SelfUpdate.Latest.name), pos - Vector2.up * 38f, 0.4f,
                     StringOffset.CENTER, UIManager.m_col_hi5, 1f);
         }
 
@@ -239,7 +239,7 @@ namespace GameMod.VersionHandling
             bool restartFailed = !Preview && SelfUpdate.State == SelfUpdateState.Installed;
             string detail = restartFailed ? "RESTART THE GAME TO FINISH" : SelfUpdate.StatusDetail;
             if (!string.IsNullOrEmpty(detail) && !PreviewInstalling)
-                ui.DrawStringSmall(detail, new Vector2(0f, 110f), 0.45f, StringOffset.CENTER,
+                ui.DrawStringSmall(Loc.LS(detail), new Vector2(0f, 110f), 0.45f, StringOffset.CENTER,
                     SelfUpdate.State == SelfUpdateState.Failed ? UIManager.m_col_em4 : UIManager.m_col_ui4, 1f);
 
             if (!Installing)
@@ -253,16 +253,16 @@ namespace GameMod.VersionHandling
             {
                 SelfUpdate.Release latest = Newest;
                 if (latest == null)
-                    return "PYRO UPDATE";
+                    return Loc.LS("PYRO UPDATE");
                 if (!StepsShown)
-                    return "DO YOU WANT TO UPDATE TO PYRO " + latest.name + "?";
+                    return string.Format(Loc.LS("DO YOU WANT TO UPDATE TO PYRO {0}?"), latest.name);
                 if (Preview)
-                    return "UPDATING TO PYRO " + latest.name;
+                    return string.Format(Loc.LS("UPDATING TO PYRO {0}"), latest.name);
                 switch (SelfUpdate.State)
                 {
-                    case SelfUpdateState.Failed: return "UPDATING TO PYRO " + latest.name + " FAILED";
-                    case SelfUpdateState.Installed: return "PYRO " + latest.name + " IS INSTALLED";
-                    default: return "UPDATING TO PYRO " + latest.name;
+                    case SelfUpdateState.Failed: return string.Format(Loc.LS("UPDATING TO PYRO {0} FAILED"), latest.name);
+                    case SelfUpdateState.Installed: return string.Format(Loc.LS("PYRO {0} IS INSTALLED"), latest.name);
+                    default: return string.Format(Loc.LS("UPDATING TO PYRO {0}"), latest.name);
                 }
             }
         }
@@ -283,12 +283,12 @@ namespace GameMod.VersionHandling
                 if (step < current)
                 {
                     color = UIManager.m_col_ui2;
-                    status = "DONE";
+                    status = Loc.LS("DONE");
                 }
                 else if (step == current && stopped)
                 {
                     color = UIManager.m_col_em4;
-                    status = SelfUpdate.State == SelfUpdateState.Failed ? "FAILED" : "DID NOT RESTART";
+                    status = Loc.LS(SelfUpdate.State == SelfUpdateState.Failed ? "FAILED" : "DID NOT RESTART");
                 }
                 else if (step == current)
                 {
@@ -298,7 +298,7 @@ namespace GameMod.VersionHandling
                 }
 
                 float y = -130f + 40f * i;
-                ui.DrawStringSmall(STEP_LABELS[i], new Vector2(-220f, y), 0.5f, StringOffset.LEFT, color, alpha);
+                ui.DrawStringSmall(Loc.LS(STEP_LABELS[i]), new Vector2(-220f, y), 0.5f, StringOffset.LEFT, color, alpha);
                 ui.DrawStringSmall(status, new Vector2(220f, y), 0.5f, StringOffset.RIGHT, color, alpha);
             }
         }
@@ -373,13 +373,13 @@ namespace GameMod.VersionHandling
 
             Vector2 back = new Vector2(action == null ? 0f : -150f, 180f);
             ui.TestMouseInRect(back, 134.5f, 24f, SEL_BACK);
-            ui.DrawSmallItem("BACK", back, selection == SEL_BACK, false, 0.4f, 0.5f);
+            ui.DrawSmallItem(Loc.LS("BACK"), back, selection == SEL_BACK, false, 0.4f, 0.5f);
 
             if (action == null)
                 return;
             Vector2 install = new Vector2(150f, 180f);
             ui.TestMouseInRect(install, 134.5f, 24f, SEL_INSTALL);
-            ui.DrawSmallItemOrange(action, install, selection == SEL_INSTALL, false, 0.4f, 0.5f);
+            ui.DrawSmallItemOrange(Loc.LS(action), install, selection == SEL_INSTALL, false, 0.4f, 0.5f);
         }
 
         // ---- popup input, in place of the stock main menu handling ----

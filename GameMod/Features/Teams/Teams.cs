@@ -359,7 +359,7 @@ namespace GameMod
             if (teams.Length >= 2 && NetworkMatch.m_team_scores[(int)teams[0]] != NetworkMatch.m_team_scores[(int)teams[1]])
             {
                 c = TeamColor(teams[0], 4);
-                s = TeamName(teams[0]) + " WINS!";
+                s = string.Format(Loc.LS("{0} WINS!"), Loc.LS(TeamName(teams[0])));
             }
             float a = uie.m_alpha * uie.m_alpha * uie.m_alpha;
             uie.DrawWideBox(pos, 300f, 29f, c, a, 7);
@@ -436,7 +436,7 @@ namespace GameMod
             if (teams.Length >= 2 && NetworkMatch.m_team_scores[(int)teams[0]] != NetworkMatch.m_team_scores[(int)teams[1]])
             {
                 c = MPTeams.TeamColor(teams[0], 4);
-                s = MPTeams.TeamName(teams[0]) + " WINS!";
+                s = string.Format(Loc.LS("{0} WINS!"), Loc.LS(MPTeams.TeamName(teams[0])));
             }
         }
 
@@ -603,7 +603,7 @@ namespace GameMod
             }
             else
             {
-                __result = MPTeams.TeamName(team) + " TEAM";
+                __result = string.Format(Loc.LS("{0} TEAM"), Loc.LS(MPTeams.TeamName(team)));
             }
 
             return false;
@@ -1110,7 +1110,7 @@ namespace GameMod
                 player.m_mp_team = msg.newTeam;
                 MPTeams.UpdateClientColors();
 
-                GameplayManager.AddHUDMessage($"{player.m_mp_name} changed teams", -1, true);
+                GameplayManager.AddHUDMessage(string.Format(Loc.LS("{0} changed teams"), player.m_mp_name), -1, true);
                 SFXCueManager.PlayRawSoundEffect2D(SoundEffect.hud_notify_message1);
             }
         }

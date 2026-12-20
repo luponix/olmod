@@ -351,7 +351,7 @@ namespace GameMod
 
         public static void DrawMatchNotes(UIElement uie, Vector2 position)
         {
-            SelectAndDrawTextEntry(uie, "MATCH NOTES", mms_match_notes, position, 303, 1.5f, false);
+            SelectAndDrawTextEntry(uie, Loc.LS("MATCH NOTES"), mms_match_notes, position, 303, 1.5f, false);
         }
 
         public static bool UpdateMatchNotes(ref float menuStateTimer)
@@ -474,7 +474,7 @@ namespace GameMod
 
         private static void DrawBrowserButton(UIElement __instance, ref Vector2 position)
         {
-            __instance.SelectAndDrawItem("SERVER BROWSER", position, 5, false, 1f, 0.75f);
+            __instance.SelectAndDrawItem(Loc.LS("SERVER BROWSER"), position, 5, false, 1f, 0.75f);
             position.y += 62f;
         }
 
@@ -548,18 +548,18 @@ namespace GameMod
             get
             {
                 if (!online)
-                    return "OFFLINE";
+                    return Loc.LS("OFFLINE");
 
                 switch (status)
                 {
                     case BrowserItemStatus.INLOBBY:
-                        return String.Format("IN LOBBY ({0}/{1})", currentPlayers, maxPlayers);
+                        return String.Format(Loc.LS("IN LOBBY ({0}/{1})"), currentPlayers, maxPlayers);
                     case BrowserItemStatus.PLAYING:
-                        return String.Format("IN MATCH ({0}/{1})", currentPlayers, maxPlayers);
+                        return String.Format(Loc.LS("IN MATCH ({0}/{1})"), currentPlayers, maxPlayers);
                     case BrowserItemStatus.READY:
-                        return "READY";
+                        return Loc.LS("READY");
                     default:
-                        return "ERROR";
+                        return Loc.LS("ERROR");
                 }
             }
         }
@@ -682,11 +682,11 @@ namespace GameMod
                         Color c2 = item.online ? Color.Lerp(UIManager.m_col_hi5, UIManager.m_col_hi6, UnityEngine.Random.Range(0f, 0.5f * UIElement.FLICKER)) : c;
                         if (item.actionText == "CREATE" || item.actionText == "JOIN" || item.actionText == "JOIN (PW)")
                         {
-                            SelectAndDrawSmallerItem(uie, item.actionText, position + Vector2.right * d9, 10000 + i, false, 0.1f, 0.5f);
+                            SelectAndDrawSmallerItem(uie, Loc.LS(item.actionText), position + Vector2.right * d9, 10000 + i, false, 0.1f, 0.5f);
                         }
                         else
                         {
-                            uie.DrawStringSmall(item.actionText, position + Vector2.right * d9, 0.5f, StringOffset.CENTER, c2, 1f, 50f);
+                            uie.DrawStringSmall(Loc.LS(item.actionText), position + Vector2.right * d9, 0.5f, StringOffset.CENTER, c2, 1f, 50f);
                         }
                         UIManager.m_fixed_width_digits = false;
                         if (i % 2 == 0)

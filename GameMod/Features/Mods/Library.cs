@@ -42,7 +42,7 @@ namespace GameMod.ModsHandler
             {
                 // Windows keeps a loaded assembly mapped, so a mod that is running cannot
                 // be removed until the next start.
-                LastError = "COULD NOT DELETE " + file.ToUpper() + " -- " + ex.Message.ToUpper();
+                LastError = string.Format(Loc.LS("COULD NOT DELETE {0} -- {1}"), file.ToUpper(), ex.Message.ToUpper());
                 return false;
             }
             try
@@ -179,7 +179,7 @@ namespace GameMod.ModsHandler
         private static void Fail(string file, string reason)
         {
             Downloading = null;
-            LastError = "COULD NOT DOWNLOAD " + file.ToUpper() + " -- " + reason.ToUpper();
+            LastError = string.Format(Loc.LS("COULD NOT DOWNLOAD {0} -- {1}"), file.ToUpper(), Loc.LS(reason).ToUpper());
             Debug.Log("[Mods] " + LastError);
         }
 

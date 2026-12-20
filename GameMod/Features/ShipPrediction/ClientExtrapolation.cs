@@ -56,13 +56,13 @@ namespace GameMod {
             {
                 case 0:
                 default:
-                    return "OFF";
+                    return Loc.LS("OFF");
                 case 1:
-                    return "SHIPS ONLY";
+                    return Loc.LS("SHIPS ONLY");
                 case 2:
-                    return "WEAPONS ONLY";
+                    return Loc.LS("WEAPONS ONLY");
                 case 3:
-                    return "ON";
+                    return Loc.LS("ON");
             }
         }
 
@@ -72,11 +72,11 @@ namespace GameMod {
             {
                 case 0:
                 default:
-                    return "WEAK";
+                    return Loc.LS("WEAK");
                 case 1:
-                    return "MEDIUM";
+                    return Loc.LS("MEDIUM");
                 case 2:
-                    return "STRONG";
+                    return Loc.LS("STRONG");
             }
         }
 
@@ -86,13 +86,13 @@ namespace GameMod {
             {
                 case 0:
                 default:
-                    return "OFF";
+                    return Loc.LS("OFF");
                 case 1:
-                    return "WEAK";
+                    return Loc.LS("WEAK");
                 case 2:
-                    return "MEDIUM";
+                    return Loc.LS("MEDIUM");
                 case 3:
-                    return "STRONG";
+                    return Loc.LS("STRONG");
             }
         }
 
@@ -102,13 +102,13 @@ namespace GameMod {
             {
                 case 0:
                 default:
-                    return "VELOCITY";
+                    return Loc.LS("VELOCITY");
                 case 1:
-                    return "VELOCITY + ROTATION";
+                    return Loc.LS("VELOCITY + ROTATION");
                 case 2:
-                    return "MOTION ARC";
+                    return Loc.LS("MOTION ARC");
                 case 3:
-                    return "ADAPTIVE";
+                    return Loc.LS("ADAPTIVE");
             }
         }
 

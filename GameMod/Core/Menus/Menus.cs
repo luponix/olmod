@@ -86,15 +86,15 @@ namespace GameMod {
                 case 1:
                     __instance.SelectAndDrawStringOptionItem(Loc.LS("SHOW SPEEDRUN TIMERS"), position, 8, (!MenuManager.opt_speedrun_timers) ? Loc.LS("NO") : Loc.LS("YES"), Loc.LS("SHOW CURRENT LEVEL AND MISSION TIME ON HUD"), 1.5f, false);
                     position.y += 62f;
-                    __instance.SelectAndDrawStringOptionItem(Loc.LS("SHOW REAR VIEW CAMERA"), position, 11, RearView.MenuManagerEnabled ? "ON" : "OFF", "SHOW REAR VIEW CAMERA ON HUD", 1.5f, false);
+                    __instance.SelectAndDrawStringOptionItem(Loc.LS("SHOW REAR VIEW CAMERA"), position, 11, RearView.MenuManagerEnabled ? Loc.LS("ON") : Loc.LS("OFF"), Loc.LS("SHOW REAR VIEW CAMERA ON HUD"), 1.5f, false);
                     position.y += 62f;
-                    __instance.SelectAndDrawStringOptionItem(Loc.LS("SHOW SHIP VELOCITY"), position, 12, HUDVelocity.MenuManagerEnabled ? "ON" : "OFF", "SHOW SHIP VELOCITY ON HUD", 1.5f, false);
+                    __instance.SelectAndDrawStringOptionItem(Loc.LS("SHOW SHIP VELOCITY"), position, 12, HUDVelocity.MenuManagerEnabled ? Loc.LS("ON") : Loc.LS("OFF"), Loc.LS("SHOW SHIP VELOCITY ON HUD"), 1.5f, false);
                     position.y += 62f;
-                    __instance.SelectAndDrawStringOptionItem(Loc.LS("SHOW FRAME RATE"), position, 13, FrameTime.mms_show_framerate ? "ON" : "OFF", "SHOW FRAME RATE ON HUD (FPS)", 1.5f, false);
+                    __instance.SelectAndDrawStringOptionItem(Loc.LS("SHOW FRAME RATE"), position, 13, FrameTime.mms_show_framerate ? Loc.LS("ON") : Loc.LS("OFF"), Loc.LS("SHOW FRAME RATE ON HUD (FPS)"), 1.5f, false);
                     position.y += 62f;
-                    __instance.SelectAndDrawStringOptionItem(Loc.LS("SHOW SCORES ON HUD"), position, 14, MPScoreboards.ShowScores ? "ON" : "OFF", "SHOW SCORES NEXT TO PLAYER NAMES ON HUD IN MULTIPLAYER", 1.5f, false);
+                    __instance.SelectAndDrawStringOptionItem(Loc.LS("SHOW SCORES ON HUD"), position, 14, MPScoreboards.ShowScores ? Loc.LS("ON") : Loc.LS("OFF"), Loc.LS("SHOW SCORES NEXT TO PLAYER NAMES ON HUD IN MULTIPLAYER"), 1.5f, false);
                     position.y += 62f;
-                    __instance.SelectAndDrawStringOptionItem(Loc.LS("SHOW SERVER LOAD"), position, 15, ServerCpuLoad.ShowModeName, "SHOW THE CPU LOAD OF THE SERVER ON HUD IN MULTIPLAYER", 1.5f, false);
+                    __instance.SelectAndDrawStringOptionItem(Loc.LS("SHOW SERVER LOAD"), position, 15, ServerCpuLoad.ShowModeName, Loc.LS("SHOW THE CPU LOAD OF THE SERVER ON HUD IN MULTIPLAYER"), 1.5f, false);
 
                     break;
                 default:

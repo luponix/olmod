@@ -563,7 +563,7 @@ namespace GameMod.Replay
                 pos + Vector2.right * (TEAM_BAND_LEFT + TEAM_BAND_RIGHT) * 0.5f,
                 (TEAM_BAND_RIGHT - TEAM_BAND_LEFT) * 0.5f, 10f, bandColor,
                 0.35f, TEXTURE_SOLID, SOLID_INNER);
-            ui.DrawStringSmall(MPTeams.TeamName((MpTeam)team), pos + Vector2.right * COL_PLAYER,
+            ui.DrawStringSmall(Loc.LS(MPTeams.TeamName((MpTeam)team)), pos + Vector2.right * COL_PLAYER,
                 0.45f, StringOffset.LEFT, textColor, 1f);
             ui.DrawDigitsVariable(pos + Vector2.right * COL_KILLS, teamScore, 0.55f,
                 StringOffset.CENTER, textColor, 1f);
@@ -654,8 +654,7 @@ namespace GameMod.Replay
             if (fps != cachedFps)
             {
                 cachedFps = fps;
-                fpsLabel = "REC " + Playback.RecordedRateHz.ToString("0") +
-                           "hz  FPS " + fps;
+                fpsLabel = string.Format(Loc.LS("REC {0}hz  FPS {1}"), Playback.RecordedRateHz.ToString("0"), fps);
             }
             __instance.DrawStringSmall(fpsLabel, TopLeftCursor, 0.35f, StringOffset.LEFT,
                 UIManager.m_col_ui1, 1f, -1f);

@@ -14,13 +14,13 @@ namespace GameMod
             {
                 case 0:
                 default:
-                    return "Sphere (Stock)";
+                    return Loc.LS("Sphere (Stock)");
                 case 1:
-                    return "100% Mesh";
+                    return Loc.LS("100% Mesh");
                 case 2:
-                    return "105% Mesh";
+                    return Loc.LS("105% Mesh");
                 case 3:
-                    return "110% Mesh";
+                    return Loc.LS("110% Mesh");
             }
         }
 

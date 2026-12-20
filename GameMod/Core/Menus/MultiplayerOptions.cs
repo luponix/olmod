@@ -15,14 +15,14 @@ namespace GameMod {
             () => mp_general_tab_uie.SelectAndDrawStringOptionItem(Loc.LS("TEXT CHAT"), mp_general_tab_row_position, 0, MenuManager.GetMPTextChat(), string.Empty, 1.5f, false),
             () => mp_general_tab_uie.SelectAndDrawStringOptionItem(Loc.LS("AUTO-RESPAWN TIMER"), mp_general_tab_row_position, 2, MenuManager.GetToggleSetting(MenuManager.opt_mp_auto_respawn), string.Empty, 1.5f, false),
             () => mp_general_tab_uie.SelectAndDrawStringOptionItem(Loc.LS("SPAWN HEALTH"), mp_general_tab_row_position, 11, MPSpawnHealth.mms_spawn_health + "%", Loc.LS("SELF-HANDICAP: SPAWN WITH REDUCED HEALTH")),
-            () => mp_general_tab_uie.SelectAndDrawStringOptionItem(Loc.LS("STICKY DEATH SUMMARY"), mp_general_tab_row_position, 3, MPDeathReview.mms_sticky_death_summary ? "YES" : "NO", "KEEP DEATH SUMMARY ON THE SCREEN AFTER LETTING GO OF THE TOGGLE"),
+            () => mp_general_tab_uie.SelectAndDrawStringOptionItem(Loc.LS("STICKY DEATH SUMMARY"), mp_general_tab_row_position, 3, MPDeathReview.mms_sticky_death_summary ? Loc.LS("YES") : Loc.LS("NO"), Loc.LS("KEEP DEATH SUMMARY ON THE SCREEN AFTER LETTING GO OF THE TOGGLE")),
             () => mp_general_tab_uie.SelectAndDrawSliderItem(Loc.LS("DAMAGE BLUR INTENSITY"), mp_general_tab_row_position, 4, ((float)MPDamageEffects.mms_damageeffect_drunk_blur_mult) / 100f),
             () => mp_general_tab_uie.SelectAndDrawSliderItem(Loc.LS("DAMAGE COLOR INTENSITY"), mp_general_tab_row_position, 5, ((float)MPDamageEffects.mms_damageeffect_alpha_mult) / 100f),
             () => mp_general_tab_uie.SelectAndDrawStringOptionItem(Loc.LS("SHIP EXPLOSION EFFECTS"), mp_general_tab_row_position, 6, MPDeathExplosion.mms_reduced_ship_explosions ? Loc.LS("REDUCED") : Loc.LS("FULL"), Loc.LS("REDUCED VISUAL CLUTTER DURING DEATH ROLL")),
-            () => mp_general_tab_uie.SelectAndDrawStringOptionItem(Loc.LS("INDIVIDUAL PLAYER COLORS"), mp_general_tab_row_position, 7, MPColoredPlayerNames.isActive ? "ON" : "OFF", Loc.LS("MAKES NAMES MORE RECOGNIZABLE AND DISTINCT BY MAKING THEM BIGGER AND COLORING THEM BY PLAYER [ANARCHY ONLY]")),
-            () => mp_general_tab_uie.SelectAndDrawStringOptionItem(Loc.LS("PROFANITY FILTER"), mp_general_tab_row_position, 8, DisableProfanityFilter.profanity_filter ? "ON" : "OFF", Loc.LS("")),
+            () => mp_general_tab_uie.SelectAndDrawStringOptionItem(Loc.LS("INDIVIDUAL PLAYER COLORS"), mp_general_tab_row_position, 7, MPColoredPlayerNames.isActive ? Loc.LS("ON") : Loc.LS("OFF"), Loc.LS("MAKES NAMES MORE RECOGNIZABLE AND DISTINCT BY MAKING THEM BIGGER AND COLORING THEM BY PLAYER [ANARCHY ONLY]")),
+            () => mp_general_tab_uie.SelectAndDrawStringOptionItem(Loc.LS("PROFANITY FILTER"), mp_general_tab_row_position, 8, DisableProfanityFilter.profanity_filter ? Loc.LS("ON") : Loc.LS("OFF"), Loc.LS("")),
             () => mp_general_tab_uie.SelectAndDrawStringOptionItem(Loc.LS("LOADOUT SELECTION HOTKEYS"), mp_general_tab_row_position, 9, MPLoadouts.GetMMSLoadoutHotkeys(), Loc.LS("WEAPON SELECTION HOTKEYS WILL QUICK-SWAP BETWEEN LOADOUTS")),
-            () => mp_general_tab_uie.SelectAndDrawStringOptionItem(Loc.LS("SUPER SPAWN COUNTDOWN"), mp_general_tab_row_position, 10, MPSuperAlert.mms_super_countdown ? "ON" : "OFF", Loc.LS("FLASH A COUNTDOWN TO THE NEXT SUPER WHEN THE SUPER SIREN SOUNDS")),
+            () => mp_general_tab_uie.SelectAndDrawStringOptionItem(Loc.LS("SUPER SPAWN COUNTDOWN"), mp_general_tab_row_position, 10, MPSuperAlert.mms_super_countdown ? Loc.LS("ON") : Loc.LS("OFF"), Loc.LS("FLASH A COUNTDOWN TO THE NEXT SUPER WHEN THE SUPER SIREN SOUNDS")),
             () => mp_general_tab_uie.SelectAndDrawItem(Loc.LS("QUICK CHAT"), mp_general_tab_row_position, 1, false, 1f, 0.75f),
         };
         // selection ids of mp_general_tab_rows, same order -- keep in step
@@ -67,22 +67,22 @@ namespace GameMod {
                 case 1:
                     __instance.SelectAndDrawStringOptionItem(Loc.LS("TEAMMATE NAMES"), position, 0, MenuManager.GetMPTeammateNames(), string.Empty, 1.5f, false);
                     position.y += 62f;
-                    __instance.SelectAndDrawStringOptionItem(Loc.LS("TEAM COLORS"), position, 1, MPTeams.GetMMSTeamColorDefault(), "DISPLAY TEAM COLORS IN DEFAULT ORANGE/BLUE OR CUSTOM", 1.5f, false);
+                    __instance.SelectAndDrawStringOptionItem(Loc.LS("TEAM COLORS"), position, 1, MPTeams.GetMMSTeamColorDefault(), Loc.LS("DISPLAY TEAM COLORS IN DEFAULT ORANGE/BLUE OR CUSTOM"), 1.5f, false);
                     position.y += 64f;
                     __instance.SelectAndDrawStringOptionItem(Loc.LS("MY TEAM"), position, 2, MPTeams.GetMMSTeamColorSelf(), "", 1.5f, MPTeams.mms_team_color_default);
                     position.y += 64f;
                     __instance.SelectAndDrawStringOptionItem(Loc.LS("ENEMY TEAM"), position, 3, MPTeams.GetMMSTeamColorEnemy(), "", 1.5f, MPTeams.mms_team_color_default);
                     position.y += 64f;
-                    __instance.SelectAndDrawStringOptionItem(Loc.LS("SHOW TEAM HEALTH"), position, 4, MPObserver.mms_team_health ? "ON" : "OFF", "SETS WHETHER THE HEALTH OF TEAMMATES SHOULD GET DISPLAYED", 1.5f, false);
+                    __instance.SelectAndDrawStringOptionItem(Loc.LS("SHOW TEAM HEALTH"), position, 4, MPObserver.mms_team_health ? Loc.LS("ON") : Loc.LS("OFF"), Loc.LS("SETS WHETHER THE HEALTH OF TEAMMATES SHOULD GET DISPLAYED"), 1.5f, false);
                     position.y += 64;
-                    __instance.SelectAndDrawStringOptionItem(Loc.LS("SHOW DAMAGE NUMBERS"), position, 5, MPObserver.mms_client_damage_numbers ? "ON" : "OFF", "SETS WHETHER DAMAGE NUMBERS ARE SHOWN IN GAMES WITH THEM ENABLED", 1.5f, false);
+                    __instance.SelectAndDrawStringOptionItem(Loc.LS("SHOW DAMAGE NUMBERS"), position, 5, MPObserver.mms_client_damage_numbers ? Loc.LS("ON") : Loc.LS("OFF"), Loc.LS("SETS WHETHER DAMAGE NUMBERS ARE SHOWN IN GAMES WITH THEM ENABLED"), 1.5f, false);
                     position.y += 64;
-                    __instance.SelectAndDrawStringOptionItem(Loc.LS("TEAM-COLORED CREEPERS"), position, 6, MPTeams.mms_creeper_colors ? "ON" : "OFF", "APPLIES THE CHOSEN TEAM COLORS TO CREEPER GLOW", 1.5f, false);
+                    __instance.SelectAndDrawStringOptionItem(Loc.LS("TEAM-COLORED CREEPERS"), position, 6, MPTeams.mms_creeper_colors ? Loc.LS("ON") : Loc.LS("OFF"), Loc.LS("APPLIES THE CHOSEN TEAM COLORS TO CREEPER GLOW"), 1.5f, false);
                     break;
                 case 2:
-                    __instance.SelectAndDrawStringOptionItem(Loc.LS("LAG COMPENSATION"), position, 1, MPClientExtrapolation.GetMMSLagCompensation(), "ENABLE LAG COMPENSATION FOR MULTIPLAYER GAMES", 1.5f, false);
+                    __instance.SelectAndDrawStringOptionItem(Loc.LS("LAG COMPENSATION"), position, 1, MPClientExtrapolation.GetMMSLagCompensation(), Loc.LS("ENABLE LAG COMPENSATION FOR MULTIPLAYER GAMES"), 1.5f, false);
                     position.y += 62f;
-                    __instance.SelectAndDrawStringOptionItem(Loc.LS("USE ADVANCED SETTINGS"), position, 2, MPClientExtrapolation.GetMMSLagCompensationAdvanced(), "SHOW ADVANCED SETTINGS TO FURTHER FINE TUNE YOUR LAG COMPENSATION", 1.5f, false);
+                    __instance.SelectAndDrawStringOptionItem(Loc.LS("USE ADVANCED SETTINGS"), position, 2, MPClientExtrapolation.GetMMSLagCompensationAdvanced(), Loc.LS("SHOW ADVANCED SETTINGS TO FURTHER FINE TUNE YOUR LAG COMPENSATION"), 1.5f, false);
                     position.y += 62f;
                     //__instance.DrawTextLineSmall("WARNING: ONCE ON, TURNING OFF ADVANCED SETTINGS", position);
                     //position.y += 28f;
@@ -90,25 +90,25 @@ namespace GameMod {
                     //position.y += 62f;
                     if (!MPClientExtrapolation.mms_lag_compensation_advanced)
                     {
-                        SelectAndDrawSliderItem(__instance, Loc.LS("MAX PING TO COMPENSATE"), position, 3, MPClientExtrapolation.mms_ship_lag_compensation_max, 250, "LIMIT LAG COMPENSATION IF YOUR PING EXCEEDS THIS AMOUNT. HAS NO EFFECT WHEN YOUR PING IS LOWER THAN THIS AMOUNT", MPClientExtrapolation.mms_lag_compensation == 0);
+                        SelectAndDrawSliderItem(__instance, Loc.LS("MAX PING TO COMPENSATE"), position, 3, MPClientExtrapolation.mms_ship_lag_compensation_max, 250, Loc.LS("LIMIT LAG COMPENSATION IF YOUR PING EXCEEDS THIS AMOUNT. HAS NO EFFECT WHEN YOUR PING IS LOWER THAN THIS AMOUNT"), MPClientExtrapolation.mms_lag_compensation == 0);
                         position.y += 62f;
-                        __instance.SelectAndDrawStringOptionItem(Loc.LS("LAG COMPENSATION STRENGTH"), position, 4, MPClientExtrapolation.GetMMSLagCompensationStrength(), "SCALES THE STRENGTH OF LAG COMPENSATION RELATIVE TO YOUR PING", fade: MPClientExtrapolation.mms_lag_compensation == 0);
+                        __instance.SelectAndDrawStringOptionItem(Loc.LS("LAG COMPENSATION STRENGTH"), position, 4, MPClientExtrapolation.GetMMSLagCompensationStrength(), Loc.LS("SCALES THE STRENGTH OF LAG COMPENSATION RELATIVE TO YOUR PING"), fade: MPClientExtrapolation.mms_lag_compensation == 0);
                         position.y += 62f;
-                        __instance.SelectAndDrawStringOptionItem(Loc.LS("USE INTERPOLATION"), position, 5, MPClientExtrapolation.GetMMSLagCompensationUseInterpolation(), "HOW STRONGLY TO INTERPOLATE SHIP POSITIONS AT THE COST OF ADDED LAG." + Environment.NewLine + "A STRONGER VALUE WILL BETTER SHOW SHIP POSITIONS WITHOUT GUESSING, BUT REQUIRE YOU TO LEAD SHIPS MORE", fade: MPClientExtrapolation.mms_lag_compensation == 1 || MPClientExtrapolation.mms_lag_compensation == 3);
+                        __instance.SelectAndDrawStringOptionItem(Loc.LS("USE INTERPOLATION"), position, 5, MPClientExtrapolation.GetMMSLagCompensationUseInterpolation(), Loc.LS("HOW STRONGLY TO INTERPOLATE SHIP POSITIONS AT THE COST OF ADDED LAG.") + Environment.NewLine + Loc.LS("A STRONGER VALUE WILL BETTER SHOW SHIP POSITIONS WITHOUT GUESSING, BUT REQUIRE YOU TO LEAD SHIPS MORE"), fade: MPClientExtrapolation.mms_lag_compensation == 1 || MPClientExtrapolation.mms_lag_compensation == 3);
                     }
                     else
                     {
-                        SelectAndDrawSliderItem(__instance, Loc.LS("MAX PING TO COMPENSATE FOR WEAPONS"), position, 6, MPClientExtrapolation.mms_weapon_lag_compensation_max, 250, "LIMIT WEAPON LAG COMPENSATION IF YOUR PING EXCEEDS THIS AMOUNT. HAS NO EFFECT WHEN YOUR PING IS LOWER THAN THIS AMOUNT." + Environment.NewLine + "AT HIGHER PING, A LOWER SETTING LIMITS HOW FAR FROM THE FIRING SHIP WEAPONS WILL BE DRAWN, AT THE COST OF HAVING TO LEAD YOUR DODGES MORE", MPClientExtrapolation.mms_lag_compensation == 0 || MPClientExtrapolation.mms_lag_compensation == 1);
+                        SelectAndDrawSliderItem(__instance, Loc.LS("MAX PING TO COMPENSATE FOR WEAPONS"), position, 6, MPClientExtrapolation.mms_weapon_lag_compensation_max, 250, Loc.LS("LIMIT WEAPON LAG COMPENSATION IF YOUR PING EXCEEDS THIS AMOUNT. HAS NO EFFECT WHEN YOUR PING IS LOWER THAN THIS AMOUNT.") + Environment.NewLine + Loc.LS("AT HIGHER PING, A LOWER SETTING LIMITS HOW FAR FROM THE FIRING SHIP WEAPONS WILL BE DRAWN, AT THE COST OF HAVING TO LEAD YOUR DODGES MORE"), MPClientExtrapolation.mms_lag_compensation == 0 || MPClientExtrapolation.mms_lag_compensation == 1);
                         position.y += 58f;
-                        SelectAndDrawSliderItem(__instance, Loc.LS("MAX PING TO COMPENSATE FOR SHIPS"), position, 7, MPClientExtrapolation.mms_ship_lag_compensation_max, 250, "LIMIT SHIP LAG COMPENSATION IF YOUR PING EXCEEDS THIS AMOUNT. HAS NO EFFECT WHEN YOUR PING IS LOWER THAN THIS AMOUNT." + Environment.NewLine + "AT HIGHER PING, A LOWER SETTING LIMITS HOW FAR INTO THE FUTURE SHIP POSITIONS WILL BE GUESSED, AT THE COST OF HAVING TO LEAD YOUR SHOTS MORE", MPClientExtrapolation.mms_lag_compensation == 0 || MPClientExtrapolation.mms_lag_compensation == 2);
+                        SelectAndDrawSliderItem(__instance, Loc.LS("MAX PING TO COMPENSATE FOR SHIPS"), position, 7, MPClientExtrapolation.mms_ship_lag_compensation_max, 250, Loc.LS("LIMIT SHIP LAG COMPENSATION IF YOUR PING EXCEEDS THIS AMOUNT. HAS NO EFFECT WHEN YOUR PING IS LOWER THAN THIS AMOUNT.") + Environment.NewLine + Loc.LS("AT HIGHER PING, A LOWER SETTING LIMITS HOW FAR INTO THE FUTURE SHIP POSITIONS WILL BE GUESSED, AT THE COST OF HAVING TO LEAD YOUR SHOTS MORE"), MPClientExtrapolation.mms_lag_compensation == 0 || MPClientExtrapolation.mms_lag_compensation == 2);
                         position.y += 58f;
-                        SelectAndDrawSliderItem(__instance, Loc.LS("WEAPON LAG COMPENSATION SCALE"), position, 8, MPClientExtrapolation.mms_weapon_lag_compensation_scale, 100, "THE SCALE AT WHICH WEAPON LAG IS COMPENSATED MEASURED AS A PERCENTAGE OF THE AMOUNT OF PING YOU ARE COMPENSATING FOR." + Environment.NewLine + "A SCALE OF 100% WILL MAKE YOUR DODGING CLOSELY MATCH THE SERVER WHEN YOUR PING IS LESS THAN YOUR MAX PING TO COMPENSATE FOR WEAPONS", MPClientExtrapolation.mms_lag_compensation == 0 || MPClientExtrapolation.mms_lag_compensation == 1);
+                        SelectAndDrawSliderItem(__instance, Loc.LS("WEAPON LAG COMPENSATION SCALE"), position, 8, MPClientExtrapolation.mms_weapon_lag_compensation_scale, 100, Loc.LS("THE SCALE AT WHICH WEAPON LAG IS COMPENSATED MEASURED AS A PERCENTAGE OF THE AMOUNT OF PING YOU ARE COMPENSATING FOR.") + Environment.NewLine + Loc.LS("A SCALE OF 100% WILL MAKE YOUR DODGING CLOSELY MATCH THE SERVER WHEN YOUR PING IS LESS THAN YOUR MAX PING TO COMPENSATE FOR WEAPONS"), MPClientExtrapolation.mms_lag_compensation == 0 || MPClientExtrapolation.mms_lag_compensation == 1);
                         position.y += 58f;
-                        SelectAndDrawSliderItem(__instance, Loc.LS("SHIP LAG COMPENSATION SCALE"), position, 9, MPClientExtrapolation.mms_ship_lag_compensation_scale, 100, "THE SCALE AT WHICH SHIP LAG IS COMPENSATED MEASURED AS A PERCENTAGE OF THE AMOUNT OF PING YOU ARE COMPENSATING FOR." + Environment.NewLine + "A SCALE OF 100% WILL MAKE YOUR SHOTS THAT HIT SHIPS CLOSELY MATCH THE SERVER WHEN YOUR PING IS LESS THAN YOUR MAX PING TO COMPENSATE FOR SHIPS", MPClientExtrapolation.mms_lag_compensation == 0 || MPClientExtrapolation.mms_lag_compensation == 2);
+                        SelectAndDrawSliderItem(__instance, Loc.LS("SHIP LAG COMPENSATION SCALE"), position, 9, MPClientExtrapolation.mms_ship_lag_compensation_scale, 100, Loc.LS("THE SCALE AT WHICH SHIP LAG IS COMPENSATED MEASURED AS A PERCENTAGE OF THE AMOUNT OF PING YOU ARE COMPENSATING FOR.") + Environment.NewLine + Loc.LS("A SCALE OF 100% WILL MAKE YOUR SHOTS THAT HIT SHIPS CLOSELY MATCH THE SERVER WHEN YOUR PING IS LESS THAN YOUR MAX PING TO COMPENSATE FOR SHIPS"), MPClientExtrapolation.mms_lag_compensation == 0 || MPClientExtrapolation.mms_lag_compensation == 2);
                         position.y += 58f;
-                        SelectAndDrawSliderItem(__instance, Loc.LS("SHIP LAG ADDED"), position, 10, MPClientExtrapolation.mms_lag_compensation_ship_added_lag, 50, "ADDS A SET AMOUNT OF LAG TO THE END OF THE SHIP LAG COMPENSATION CALCULATIONS. USEFUL WHEN SHIP LAG COMPENSATION IS TURNED OFF." + Environment.NewLine + "A HIGHER SETTING WILL BETTER SHOW SHIP POSITIONS WITHOUT GUESSING, BUT REQUIRE YOU TO LEAD SHIPS MORE");
+                        SelectAndDrawSliderItem(__instance, Loc.LS("SHIP LAG ADDED"), position, 10, MPClientExtrapolation.mms_lag_compensation_ship_added_lag, 50, Loc.LS("ADDS A SET AMOUNT OF LAG TO THE END OF THE SHIP LAG COMPENSATION CALCULATIONS. USEFUL WHEN SHIP LAG COMPENSATION IS TURNED OFF.") + Environment.NewLine + Loc.LS("A HIGHER SETTING WILL BETTER SHOW SHIP POSITIONS WITHOUT GUESSING, BUT REQUIRE YOU TO LEAD SHIPS MORE"));
                         position.y += 58f;
-                        SelectAndDrawSliderItem(__instance, Loc.LS("LIMIT SHIPS DIVING INTO WALLS"), position, 11, MPClientExtrapolation.mms_lag_compensation_collision_limit, 100, "LIMIT HOW FAR SHIPS MIGHT DIVE INTO WALLS (BUT SHIPS MIGHT APPEAR STUCK AT THE WALLS FOR SHORT MOMENTS INSTEAD)." + Environment.NewLine + "0 FOR UNLIMITED (NO CALCULATION OVERHEAD), OTHERWISE PERCENTAGE OF SHIP DIAMETER WHICH MUST REMAIN VISIBLE (100 = NO DIVE-IN AT ALL).");
+                        SelectAndDrawSliderItem(__instance, Loc.LS("LIMIT SHIPS DIVING INTO WALLS"), position, 11, MPClientExtrapolation.mms_lag_compensation_collision_limit, 100, Loc.LS("LIMIT HOW FAR SHIPS MIGHT DIVE INTO WALLS (BUT SHIPS MIGHT APPEAR STUCK AT THE WALLS FOR SHORT MOMENTS INSTEAD).") + Environment.NewLine + Loc.LS("0 FOR UNLIMITED (NO CALCULATION OVERHEAD), OTHERWISE PERCENTAGE OF SHIP DIAMETER WHICH MUST REMAIN VISIBLE (100 = NO DIVE-IN AT ALL)."));
                         position.y += 58f;
                         position.x = -260f;
                         __instance.SelectAndDrawStringOptionItem(Loc.LS("VECTOR PREDICTION"), position, 12, MPClientExtrapolation.GetMMSLagCompensationPredictionMode(), Loc.LS("\"VELOCITY\" PROJECTS ONLY THE STRAIGHT-LINE VELOCITY - \"VELOCITY + ROTATION\" PROJECTS THE STRAIGHT-LINE VELOCITY AND CONTINUES ROTATION - \"MOTION ARC\" PARTIALLY ROTATES THE PREDICTED VELOCITY VECTOR AS THE SHIP ROTATES - \"ADAPTIVE\" ADAPTS THE PREDICTION TO EACH PLAYER'S MOVEMENT TO REDUCE OVERSHOOT ON DODGING SHIPS AND SMOOTHS CORRECTIONS SO SHIPS DO NOT WARP"), 0.9f);
@@ -124,9 +124,9 @@ namespace GameMod {
                     {
                         Vector2 position2 = position;
                         position2.x -= 185f;
-                        __instance.DrawStringSmall("AUDIO TAUNT SLOTS", position2, 0.65f, StringOffset.CENTER, UIManager.m_col_ui2, 1f, -1f);
+                        __instance.DrawStringSmall(Loc.LS("AUDIO TAUNT SLOTS"), position2, 0.65f, StringOffset.CENTER, UIManager.m_col_ui2, 1f, -1f);
                         position2.x += 372f;
-                        __instance.DrawStringSmall(" KEYBOARD      JOYSTICK", position2, 0.65f, StringOffset.CENTER, UIManager.m_col_ui2, 1f, -1f);
+                        __instance.DrawStringSmall(Loc.LS(" KEYBOARD      JOYSTICK"), position2, 0.65f, StringOffset.CENTER, UIManager.m_col_ui2, 1f, -1f);
 
                         position.x -= 175f;
                         position.y += 50f;
@@ -157,7 +157,7 @@ namespace GameMod {
                             if (highlighted)
                                 MenuManager.option_dir = false;
                             __instance.TestMouseInRect(position, 80f, 22f, 1810 + i, true);
-                            __instance.DrawControlItem(MPAudioTaunts.AClient.keybinds[i] != -1 ? ((KeyCode)MPAudioTaunts.AClient.keybinds[i]).ToString() : "BIND KEY", position, highlighted, 130f, false);
+                            __instance.DrawControlItem(MPAudioTaunts.AClient.keybinds[i] != -1 ? ((KeyCode)MPAudioTaunts.AClient.keybinds[i]).ToString() : Loc.LS("BIND KEY"), position, highlighted, 130f, false);
 
                             // Draws the joystick binding buttons
                             position.x += 165f;
@@ -169,7 +169,7 @@ namespace GameMod {
                             if (Controls.GetNextControllerWithAxes(-1) != -1 && Controls.m_input_joy != null && Controls.m_input_joy.GetLength(0) >= 2 && Controls.m_input_joy.GetLength(1) >= (61 + i))
                                 bound_input_name = Controls.m_input_joy[0, 61 + i].GetName();
                             if (string.IsNullOrEmpty(bound_input_name))
-                                bound_input_name = "BIND KEY";
+                                bound_input_name = Loc.LS("BIND KEY");
 
                             __instance.DrawControlItem(bound_input_name, position, UIManager.m_menu_selection == 2010 + i, 130f, false);
 
@@ -197,11 +197,11 @@ namespace GameMod {
 
                         // Extra buttons on the right side
                         Vector2 right_side_position = new Vector2(500f, -167f);
-                        __instance.SelectAndDrawItem("Audio Taunts: " + (MPAudioTaunts.AClient.active ? "ON" : "OFF"), right_side_position, 2000, false, 0.27f, 0.4f);
+                        __instance.SelectAndDrawItem(string.Format(Loc.LS("Audio Taunts: {0}"), MPAudioTaunts.AClient.active ? Loc.LS("ON") : Loc.LS("OFF")), right_side_position, 2000, false, 0.27f, 0.4f);
                         right_side_position.y += 62f;
-                        __instance.SelectAndDrawItem("Show Audio Spectrum: " + (MPAudioTaunts.AClient.display_audio_spectrum ? "ON" : "OFF"), right_side_position, 2001, false, 0.27f, 0.4f);
+                        __instance.SelectAndDrawItem(string.Format(Loc.LS("Show Audio Spectrum: {0}"), MPAudioTaunts.AClient.display_audio_spectrum ? Loc.LS("ON") : Loc.LS("OFF")), right_side_position, 2001, false, 0.27f, 0.4f);
                         right_side_position.y += 62f;
-                        __instance.SelectAndDrawItem("RELOAD TAUNTS", right_side_position, 2002, false, 0.27f, 0.4f);
+                        __instance.SelectAndDrawItem(Loc.LS("RELOAD TAUNTS"), right_side_position, 2002, false, 0.27f, 0.4f);
 
                         // Overlayed Menu to handle binding keys
                         if (MenuManager.m_menu_micro_state == 4)
@@ -213,7 +213,7 @@ namespace GameMod {
                             UIManager.DrawQuadUI(position + Vector2.up * 50f, 1200f, 2f, UIManager.m_col_ui4, 1f, 4);
                             __instance.DrawLabelSmallBright(position - Vector2.up * 25f, Loc.LS("PRESS A BUTTON TO ASSIGN"), 200f, 1f);
                             Color c2 = Color.Lerp(UIManager.m_col_ui5, UIManager.m_col_ui6, UnityEngine.Random.Range(0f, 0.5f * UIElement.FLICKER));
-                            __instance.DrawStringSmall("AUDIO TAUNT SLOT " + (1 + MPAudioTaunts.AClient.selected_audio_slot) + " : " + MPAudioTaunts.AClient.local_taunts[MPAudioTaunts.AClient.selected_audio_slot].name, position + Vector2.up * 17f, 1f, StringOffset.CENTER, c2, 1f, -1f);
+                            __instance.DrawStringSmall(string.Format(Loc.LS("AUDIO TAUNT SLOT {0} : {1}"), 1 + MPAudioTaunts.AClient.selected_audio_slot, MPAudioTaunts.AClient.local_taunts[MPAudioTaunts.AClient.selected_audio_slot].name), position + Vector2.up * 17f, 1f, StringOffset.CENTER, c2, 1f, -1f);
                         }
                     }
                     break;
@@ -251,12 +251,12 @@ namespace GameMod {
                 if (i == tab_selected)
                 {
                     uie.DrawWideBox(pos, tab_half_width, 16f, UIManager.m_col_ui4, uie.m_alpha, 12);
-                    uie.DrawStringSmall(tab_names[i], pos, 0.6f, StringOffset.CENTER, UIManager.m_col_ub3, 1f, -1f);
+                    uie.DrawStringSmall(Loc.LS(tab_names[i]), pos, 0.6f, StringOffset.CENTER, UIManager.m_col_ub3, 1f, -1f);
                 }
                 else
                 {
                     uie.DrawWideBox(pos, tab_half_width, 16f, UIManager.m_col_ui0, uie.m_alpha, 8);
-                    uie.DrawStringSmall(tab_names[i], pos, 0.6f, StringOffset.CENTER, UIManager.m_col_ui1, 1f, -1f);
+                    uie.DrawStringSmall(Loc.LS(tab_names[i]), pos, 0.6f, StringOffset.CENTER, UIManager.m_col_ui1, 1f, -1f);
                 }
             }
         }

@@ -123,7 +123,7 @@ namespace GameMod
         {
             position.y -= 277f;
             uie.DrawMenuSeparator(position - Vector2.up * 40f);
-            uie.SelectAndDrawStringOptionItem("MATCH PRESET", position, 9, MPMatchPresets.GetMatchPreset(), "PRECONFIGURED SETTINGS FOR MATCHES");
+            uie.SelectAndDrawStringOptionItem(Loc.LS("MATCH PRESET"), position, 9, Loc.LS(MPMatchPresets.GetMatchPreset()), Loc.LS("PRECONFIGURED SETTINGS FOR MATCHES"));
             position.y += 55f;
             uie.SelectAndDrawStringOptionItem(Loc.LS("GAME MODE"), position, 0, MenuManager.GetMMSGameMode());
             position.y += 55f;
@@ -139,8 +139,8 @@ namespace GameMod
             position.y += 55f;
             if (MenuManager.mms_mode == ExtMatchMode.RACE)
             {
-                string lapLimit = ExtMenuManager.mms_ext_lap_limit == 0 ? "NONE" : ExtMenuManager.mms_ext_lap_limit.ToString();
-                uie.SelectAndDrawStringOptionItem("LAP LIMIT", position, 10, lapLimit);
+                string lapLimit = ExtMenuManager.mms_ext_lap_limit == 0 ? Loc.LS("NONE") : ExtMenuManager.mms_ext_lap_limit.ToString();
+                uie.SelectAndDrawStringOptionItem(Loc.LS("LAP LIMIT"), position, 10, lapLimit);
             }
             position.y += 55f;
             MPServerBrowser.DrawMatchNotes(uie, position);
@@ -195,7 +195,7 @@ namespace GameMod
         {
             UIElement.ToolTipActive = false;
             Vector2 bar = new Vector2(0f, UIManager.UI_TOP + 85f);
-            float tabHalfWidth = tabNames.Max(name => UIManager.GetStringWidth(name, 12f)) * 0.5f + 4f;
+            float tabHalfWidth = tabNames.Max(name => UIManager.GetStringWidth(Loc.LS(name), 12f)) * 0.5f + 4f;
             float spacing = 2f * (tabHalfWidth + 16f) + 12f;
             float barHalfWidth = (tabNames.Length - 1) * 0.5f * spacing + tabHalfWidth + 16f + 8f - 22f;
             Menus_UIElement_DrawMpOptions.DrawTabs(uie, bar, Array.IndexOf(tabs, MenuManager.m_menu_micro_state), tabNames, TAB_SELECTION, spacing, tabHalfWidth, barHalfWidth);
@@ -254,7 +254,7 @@ namespace GameMod
                         Loc.LS("ALLOW PLAYERS TO JOIN MATCH AFTER IT HAS STARTED"), widthScale, !MenuManager.m_mp_lan_match || MPJoinInProgress.SingleMatchEnable);
                     break;
                 case 8:
-                    uie.SelectAndDrawStringOptionItem("TEAM COUNT", position, 8, MPTeams.MenuManagerTeamCount.ToString(), string.Empty, widthScale,
+                    uie.SelectAndDrawStringOptionItem(Loc.LS("TEAM COUNT"), position, 8, MPTeams.MenuManagerTeamCount.ToString(), string.Empty, widthScale,
                         MenuManager.mms_mode == MatchMode.ANARCHY || !MenuManager.m_mp_lan_match);
                     break;
                 case 10:
@@ -277,7 +277,7 @@ namespace GameMod
                     uie.SelectAndDrawStringOptionItem(Loc.LS("ALWAYS CLOAKED"), position, 15, MPAlwaysCloaked.GetMMSAlwaysCloaked(), Loc.LS("SHIPS ARE ALWAYS CLOAKED"), widthScale);
                     break;
                 case 16:
-                    uie.SelectAndDrawStringOptionItem(Loc.LS("PROJECTILE DATA"), position, 16, PresetData.mms_mp_projdata_fn == "STOCK" ? "STOCK" : Path.GetFileName(PresetData.mms_mp_projdata_fn), string.Empty, widthScale);
+                    uie.SelectAndDrawStringOptionItem(Loc.LS("PROJECTILE DATA"), position, 16, PresetData.mms_mp_projdata_fn == "STOCK" ? Loc.LS("STOCK") : Path.GetFileName(PresetData.mms_mp_projdata_fn), string.Empty, widthScale);
                     break;
                 case 17:
                     uie.SelectAndDrawStringOptionItem(Loc.LS("ALLOW SMASH ATTACK"), position, 17, MPSmash.GetMMSAllowSmash(), Loc.LS("ALLOWS PLAYERS TO USE THE SMASH ATTACK"), widthScale);
@@ -286,7 +286,7 @@ namespace GameMod
                     uie.SelectAndDrawStringOptionItem(Loc.LS("ASSISTS"), position, 18, MPScoreboards.GetMMSAssistScoring(), Loc.LS("AWARD POINTS FOR ASSISTING WITH KILLS"), widthScale, MenuManager.mms_mode == ExtMatchMode.CTF);
                     break;
                 case 20:
-                    uie.SelectAndDrawStringOptionItem(Loc.LS("TB PENETRATION"), position, 20, MPThunderboltPassthrough.isAllowed ? "ON" : "OFF", Loc.LS("ALLOWS THUNDERBOLT SHOTS TO PENETRATE SHIPS"), widthScale);
+                    uie.SelectAndDrawStringOptionItem(Loc.LS("TB PENETRATION"), position, 20, Loc.LS(MPThunderboltPassthrough.isAllowed ? "ON" : "OFF"), Loc.LS("ALLOWS THUNDERBOLT SHOTS TO PENETRATE SHIPS"), widthScale);
                     break;
                 case 21:
                     uie.SelectAndDrawStringOptionItem(Loc.LS("DAMAGE NUMBERS"), position, 21, MPObserver.GetMMSDamageNumbers(), Loc.LS("SHOWS THE DAMAGE YOU DO TO OTHER SHIPS"), widthScale);
@@ -295,7 +295,7 @@ namespace GameMod
                     uie.SelectAndDrawStringOptionItem(Loc.LS("COLLISION MESH"), position, 22, MPColliderSwap.GetMMSCollisionMesh(), Loc.LS("COLLIDER TO USE FOR PROJECTILE->SHIP COLLISIONS"), widthScale);
                     break;
                 case 23:
-                    uie.SelectAndDrawStringOptionItem(Loc.LS("CLIENT-SIDE PHYSICS"), position, 23, MPServerOptimization.prefEnabled ? "ENABLED" : "DISABLED", Loc.LS("ALLOWS CLIENTS TO PASS PRE-PROCESSED PHYSICS RATHER THAN RESIMULATING INPUTS ON THE SERVER"), widthScale);
+                    uie.SelectAndDrawStringOptionItem(Loc.LS("CLIENT-SIDE PHYSICS"), position, 23, Loc.LS(MPServerOptimization.prefEnabled ? "ENABLED" : "DISABLED"), Loc.LS("ALLOWS CLIENTS TO PASS PRE-PROCESSED PHYSICS RATHER THAN RESIMULATING INPUTS ON THE SERVER"), widthScale);
                     break;
                 case 24:
                     uie.SelectAndDrawStringOptionItem(Loc.LS("ROLL SPEED LIMIT"), position, 24, "+" + (MPServerOptimization.RollSpeedLimit - 3), Loc.LS("MAXIMUM ROLL SPEED MODIFIER TO ALLOW FOR THIS ROUND"), widthScale);
@@ -365,8 +365,8 @@ namespace GameMod
         {
             bool isFree = MenuManager.mms_force_loadout == 0;
             Vector2 position = new Vector2(0f, TAB_CONTENT_TOP);
-            uie.SelectAndDrawItem("ALLOWED LOADOUT WEAPONS", position - Vector2.right * 280f, 23, false, 0.9f, 0.6f);
-            uie.SelectAndDrawItem("ALLOWED MODIFIERS", position + Vector2.right * 280f, 8, false, 0.9f, 0.6f);
+            uie.SelectAndDrawItem(Loc.LS("ALLOWED LOADOUT WEAPONS"), position - Vector2.right * 280f, 23, false, 0.9f, 0.6f);
+            uie.SelectAndDrawItem(Loc.LS("ALLOWED MODIFIERS"), position + Vector2.right * 280f, 8, false, 0.9f, 0.6f);
             position.y += 40f;
             uie.DrawMenuSeparator(position);
             position.y += 40f;

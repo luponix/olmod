@@ -163,7 +163,7 @@ namespace GameMod.Replay
 
             if (!Benchmark.Armed && !Benchmark.Running)
                 GameplayManager.AddHUDMessage(
-                    "Replay: N controls | K pause | G pov | TAB scores | M camera");
+                    Loc.LS("Replay: N controls | K pause | G pov | TAB scores | M camera"));
 
             ControlBar.Reset();
 
@@ -516,7 +516,7 @@ namespace GameMod.Replay
             for (int i = 0; i < SPEED_STEPS.Length; i++)
                 if (Mathf.Approximately(SPEED_STEPS[i], Speed)) { currentStepIndex = i; break; }
             Speed = SPEED_STEPS[Mathf.Clamp(currentStepIndex + steps, 0, SPEED_STEPS.Length - 1)];
-            GameplayManager.AddHUDMessage("Replay speed " + Speed + "x");
+            GameplayManager.AddHUDMessage(string.Format(Loc.LS("Replay speed {0}x"), Speed));
         }
 
         public static void SeekBy(float seconds)

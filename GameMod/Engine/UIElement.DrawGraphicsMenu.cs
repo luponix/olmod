@@ -27,7 +27,7 @@ namespace GameMod.Overrides
                 position.y -= 217f;
             }
             uie.DrawMenuSeparator(position - Vector2.up * 40f);
-            uie.SelectAndDrawStringOptionItem(Loc.LS("V-SYNC"), position, 0, MenuManager.GetVSyncSetting(MenuManager.gfx_vsync), Loc.LS("SYNC GAME DRAWING TO MONITOR REFRESH RATE"));
+            uie.SelectAndDrawStringOptionItem(Loc.LS("V-SYNC"), position, 0, Loc.LS(MenuManager.GetVSyncSetting(MenuManager.gfx_vsync)), Loc.LS("SYNC GAME DRAWING TO MONITOR REFRESH RATE"));
             FramerateLimiter.DrawFrameLimiterSlider(uie, ref position);
             position.y += 62f;
             if (GameplayManager.VRActive)

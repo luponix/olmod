@@ -227,12 +227,12 @@ namespace GameMod.ModsHandler
             // than the hint for a button the player is already pointing at.
             string problem = Library.LastError ?? Relaunch.LastError;
             if (!string.IsNullOrEmpty(problem))
-                ui.DrawLabelSmallRed(new Vector2(0f, UIManager.UI_BOTTOM - 70f), problem, 900f);
+                ui.DrawLabelSmallRed(new Vector2(0f, UIManager.UI_BOTTOM - 70f), Loc.LS(problem), 900f);
             else if (UIElement.ToolTipActive)
                 ui.DrawMenuToolTip(new Vector2(0f, UIManager.UI_BOTTOM - 85f));
             else if (!Catalog.Loaded)
                 ui.DrawLabelSmall(new Vector2(0f, UIManager.UI_BOTTOM - 70f),
-                    Loc.LS("MOD SITE ") + (Catalog.Status ?? Loc.LS("not checked")).ToUpper(), 600f);
+                    string.Format(Loc.LS("MOD SITE {0}"), Loc.LS(Catalog.Status ?? "not checked").ToUpper()), 600f);
 
             ui.SelectAndDrawItem(Loc.LS("BACK"), new Vector2(0f, UIManager.UI_BOTTOM - 30f), SEL_BACK, false,
                 ITEM_SCALE, 0.6f);
@@ -358,7 +358,7 @@ namespace GameMod.ModsHandler
             if (row.Check == FileCheck.Unlisted || row.Check == FileCheck.Mismatched)
                 return CheckText(row.Check);
             string version = row.Listed != null ? row.Listed.Version : null;
-            return string.IsNullOrEmpty(version) ? row.File : Loc.LS("VERSION") + " " + version;
+            return string.IsNullOrEmpty(version) ? row.File : string.Format(Loc.LS("VERSION {0}"), version);
         }
 
         private static string CheckText(FileCheck check)

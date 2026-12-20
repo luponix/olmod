@@ -51,7 +51,7 @@ namespace GameMod
             {
                 if (Array.IndexOf(MenuManager.m_mp_status_id, 20) == -1)
                 {
-                    MenuManager.AddMpStatus("MODIFIER(S) DISALLOWED, CHECK CUSTOMIZE MENU", 1f, 20);
+                    MenuManager.AddMpStatus(Loc.LS("MODIFIER(S) DISALLOWED, CHECK CUSTOMIZE MENU"), 1f, 20);
                 }
             }
             else

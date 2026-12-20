@@ -41,7 +41,7 @@ namespace GameMod
 
         public static string SizeName()
         {
-            return choice == EngineDefault ? "DEFAULT (" + engineSize + ")" : choice.ToString();
+            return choice == EngineDefault ? string.Format(Loc.LS("DEFAULT ({0})"), engineSize) : choice.ToString();
         }
 
         private static void Select(int size)

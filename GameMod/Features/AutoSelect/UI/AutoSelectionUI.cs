@@ -438,7 +438,7 @@ namespace GameMod
                 position.x += 55f;
                 uie.SelectAndDrawItem(!MPAutoSelection.PrimaryNeverSelect[i] ? "+" : "-", position, 2000 + i, false, 0.022f, 1f);
                 position.x += 150f;
-                uie.SelectAndDrawHalfItem(MPAutoSelection.PrimaryPriorityArray[i], position, 1720 + i, false);
+                uie.SelectAndDrawHalfItem(Loc.LS(MPAutoSelection.PrimaryPriorityArray[i]), position, 1720 + i, false);
                 position.y += 50f;
 
                 if (MPAutoSelectionUI.isSecondarySelected[i])
@@ -461,29 +461,29 @@ namespace GameMod
                 position2.x -= 55f;
                 uie.SelectAndDrawItem((!MPAutoSelection.SecondaryNeverSelect[i] ? "+" : "-"), position2, 2010 + i, false, 0.022f, 1f);
                 position2.x -= 150f;
-                uie.SelectAndDrawHalfItem(MPAutoSelection.SecondaryPriorityArray[i], position2, 1728 + i, false);
+                uie.SelectAndDrawHalfItem(Loc.LS(MPAutoSelection.SecondaryPriorityArray[i]), position2, 1728 + i, false);
                 position2.y += 50f;
             }
 
             position = left;
             position.x = 540f;
             position.y -= 400f;
-            uie.SelectAndDrawItem("Status: " + ((MPAutoSelection.primarySwapFlag || MPAutoSelection.secondarySwapFlag) ? "ACTIVE" : "INACTIVE"), position, 2100, false, 0.3f, 0.45f);
+            uie.SelectAndDrawItem(string.Format(Loc.LS("Status: {0}"), Loc.LS((MPAutoSelection.primarySwapFlag || MPAutoSelection.secondarySwapFlag) ? "ACTIVE" : "INACTIVE")), position, 2100, false, 0.3f, 0.45f);
             position.y += 50f;
             position.x += 5f;
-            uie.SelectAndDrawItem("Weapon Logic: " + (MPAutoSelection.primarySwapFlag ? "ON" : "OFF"), position, 2103, false, 0.27f, 0.4f);
+            uie.SelectAndDrawItem(string.Format(Loc.LS("Weapon Logic: {0}"), Loc.LS(MPAutoSelection.primarySwapFlag ? "ON" : "OFF")), position, 2103, false, 0.27f, 0.4f);
             position.y += 50f;
-            uie.SelectAndDrawItem("Missile Logic: " + (MPAutoSelection.secondarySwapFlag ? "ON" : "OFF"), position, 2102, false, 0.27f, 0.4f);
+            uie.SelectAndDrawItem(string.Format(Loc.LS("Missile Logic: {0}"), Loc.LS(MPAutoSelection.secondarySwapFlag ? "ON" : "OFF")), position, 2102, false, 0.27f, 0.4f);
 
             position.x -= 5f;
             position.y += 74f;
-            uie.SelectAndDrawItem("DONT SWAP WHILE FIRING: " + (!MPAutoSelection.swapWhileFiring ? "ON" : "OFF"), position, 2106, false, 0.3f, 0.40f);
+            uie.SelectAndDrawItem(string.Format(Loc.LS("DONT SWAP WHILE FIRING: {0}"), Loc.LS(!MPAutoSelection.swapWhileFiring ? "ON" : "OFF")), position, 2106, false, 0.3f, 0.40f);
             position.y += 50f;
-            uie.SelectAndDrawItem("RETRY SWAP AFTER FIRING: " + (!MPAutoSelection.dontAutoselectAfterFiring ? "ON" : "OFF"), position, 2105, false, 0.3f, 0.40f);
+            uie.SelectAndDrawItem(string.Format(Loc.LS("RETRY SWAP AFTER FIRING: {0}"), Loc.LS(!MPAutoSelection.dontAutoselectAfterFiring ? "ON" : "OFF")), position, 2105, false, 0.3f, 0.40f);
             position.y += 50f;
-            uie.SelectAndDrawItem("ALERT: " + (MPAutoSelection.zorc ? "ON" : "OFF"), position, 2104, false, 0.3f, 0.45f);
+            uie.SelectAndDrawItem(string.Format(Loc.LS("ALERT: {0}"), Loc.LS(MPAutoSelection.zorc ? "ON" : "OFF")), position, 2104, false, 0.3f, 0.45f);
             position.y += 73f;
-            uie.SelectAndDrawItem("RESET TO DEFAULTS", position, 2107, false, 0.3f, 0.45f);
+            uie.SelectAndDrawItem(Loc.LS("RESET TO DEFAULTS"), position, 2107, false, 0.3f, 0.45f);
 
             // Button description 
             position2.x -= 160f;
@@ -493,7 +493,7 @@ namespace GameMod
             string k = selectionToDescription(UIManager.m_menu_selection);
             MPAutoSelection.last_valid_description = k;
             position.x = 0f;
-            uie.DrawLabelSmall(position + Vector2.up * 40f, k, 500f); //position2
+            uie.DrawLabelSmall(position + Vector2.up * 40f, Loc.LS(k), 500f); //position2
             position.y += 12f;
             uie.DrawMenuSeparator(position + Vector2.up * 40f);
 
