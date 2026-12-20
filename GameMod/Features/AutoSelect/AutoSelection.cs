@@ -251,6 +251,7 @@ namespace GameMod
             {
                 GameManager.m_local_player.Networkm_weapon_type = stringToWeaponType(weaponName);
                 GameManager.m_local_player.CallCmdSetCurrentWeapon(GameManager.m_local_player.m_weapon_type);
+                GameManager.m_local_player.UpdateCurrentWeaponName();
 
 
                 if (GameManager.m_game_state != GameManager.GameState.GAMEPLAY)
@@ -526,6 +527,7 @@ namespace GameMod
             {
                 GameManager.m_local_player.Networkm_missile_type = (MissileType)weapon_num;
                 GameManager.m_local_player.CallCmdSetCurrentMissile(GameManager.m_local_player.Networkm_missile_type);
+                GameManager.m_local_player.UpdateCurrentMissileName();
 
                 if (GameManager.m_game_state != GameManager.GameState.GAMEPLAY)
                 {
@@ -545,8 +547,6 @@ namespace GameMod
                 {
                     SFXCueManager.PlayCue2D(SFXCue.hud_warning_selected_dev, 1f, 0f, 0f, false);
                 }
-
-                GameManager.m_local_player.UpdateCurrentMissileName();
             }
         }
 
@@ -590,7 +590,6 @@ namespace GameMod
                             if (!Controls.IsPressed(CCInput.FIRE_WEAPON) | swapWhileFiring)
                             {
                                 swapToWeapon(wt.ToString());
-                                GameManager.m_local_player.UpdateCurrentWeaponName();
                             }
                             else
                             {
@@ -697,7 +696,6 @@ namespace GameMod
                     }
 
                     swapToWeapon(waitingSwapWeaponType);
-                    GameManager.m_local_player.UpdateCurrentWeaponName();
                     waitingSwapWeaponType = "";
                 }
             }
