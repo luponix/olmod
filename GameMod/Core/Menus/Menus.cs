@@ -95,6 +95,8 @@ namespace GameMod {
                     __instance.SelectAndDrawStringOptionItem(Loc.LS("SHOW SCORES ON HUD"), position, 14, MPScoreboards.ShowScores ? "ON" : "OFF", "SHOW SCORES NEXT TO PLAYER NAMES ON HUD IN MULTIPLAYER", 1.5f, false);
                     position.y += 62f;
                     __instance.SelectAndDrawStringOptionItem(Loc.LS("SHOW SERVER LOAD"), position, 15, ServerCpuLoad.ShowModeName, "SHOW THE CPU LOAD OF THE SERVER ON HUD IN MULTIPLAYER", 1.5f, false);
+                    position.y += 62f;
+                    __instance.SelectAndDrawStringOptionItem(Loc.LS("REDUCED HUD"), position, 16, MPAutoSelection.miasmic ? "ON" : "OFF", "HIDE ARMOR, ENERGY, AMMO AND POWERUP TIMERS ON HUD", 1.5f, false);
 
                     break;
                 default:
