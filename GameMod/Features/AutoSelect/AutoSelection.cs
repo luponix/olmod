@@ -663,7 +663,7 @@ namespace GameMod
             {
                 if ( __instance == GameManager.m_local_player)
                 {
-                    if (!__instance.CanFireMissileAmmo(MissileType.NUM))
+                    if (!__instance.CanFireMissileAmmo(MissileType.NUM) && __instance.NumUnlockedMissilesWithAmmo() > 0)
                     {
                         delayedMissileSwitchSeconds = 0.25f;
                         return false;
