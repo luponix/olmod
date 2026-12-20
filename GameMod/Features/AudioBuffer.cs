@@ -13,30 +13,23 @@ namespace GameMod
         private static int choice = EngineDefault;
         private static int engineSize;
 
-        public static int Size;
-
         public static void ApplyStoredSize()
         {
             if (GameplayManager.IsDedicatedServer())
                 return;
             engineSize = AudioSettings.GetConfiguration().dspBufferSize;
             int stored = PlayerPrefs.GetInt(SizeKey, EngineDefault);
-            Select(Array.IndexOf(Choices, stored) < 0 ? EngineDefault : stored);
-            if (choice != EngineDefault && Size != engineSize)
+            choice = Array.IndexOf(Choices, stored) < 0 ? EngineDefault : stored;
+            if (choice != EngineDefault && choice != engineSize)
                 ResetAudioDevice();
         }
 
         public static void CycleSize(int direction)
         {
-            SetSize(Choices[(Array.IndexOf(Choices, choice) + direction + Choices.Length) % Choices.Length]);
-        }
-
-        public static bool SetSize(int size)
-        {
-            Select(size);
+            choice = Choices[(Array.IndexOf(Choices, choice) + direction + Choices.Length) % Choices.Length];
             PlayerPrefs.SetInt(SizeKey, choice);
             PlayerPrefs.Save();
-            return ResetAudioDevice();
+            ResetAudioDevice();
         }
 
         public static string SizeName()
@@ -44,16 +37,10 @@ namespace GameMod
             return choice == EngineDefault ? "DEFAULT (" + engineSize + ")" : choice.ToString();
         }
 
-        private static void Select(int size)
-        {
-            choice = size;
-            Size = size == EngineDefault ? engineSize : size;
-        }
-
         public static bool ResetAudioDevice()
         {
             AudioConfiguration config = AudioSettings.GetConfiguration();
-            config.dspBufferSize = Size;
+            config.dspBufferSize = choice == EngineDefault ? engineSize : choice;
             bool accepted = AudioSettings.Reset(config);
 
             int bufferLength, bufferCount;

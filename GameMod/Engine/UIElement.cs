@@ -116,9 +116,11 @@ namespace GameMod.Hooks
     [HarmonyPatch(typeof(UIElement), "DrawPing")]
     class UIElement_DrawPing
     {
-        static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        static bool Prefix(UIElement __instance, Vector2 pos)
         {
-            return HudNumberTexts.CachePingText(instructions);
+            int ping = GameManager.m_local_player.m_avg_ping_ms;
+            __instance.DrawStringSmall(HudNumberTexts.Ping(ping), pos, 0.4f, StringOffset.LEFT, __instance.GetPingColor(ping), 1f);
+            return false;
         }
     }
 

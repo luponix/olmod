@@ -679,6 +679,12 @@ namespace GameMod
         // checks wether there was a swap that didnt get completed due to the player firing
         internal static void ProcessDelayedSwapPostfix()
         {
+            if (delayedMissileSwitchSeconds > 0f)
+            {
+                delayedMissileSwitchSeconds -= Time.unscaledDeltaTime;
+                if (delayedMissileSwitchSeconds <= 0f)
+                    SwitchToBestMissileAfterDelay();
+            }
             if (GameplayManager.IsMultiplayerActive && NetworkMatch.InGameplay())
             {
                 if (!dontAutoselectAfterFiring && !Controls.IsPressed(CCInput.FIRE_WEAPON) && !waitingSwapWeaponType.Equals(""))
@@ -698,12 +704,6 @@ namespace GameMod
                     swapToWeapon(waitingSwapWeaponType);
                     waitingSwapWeaponType = "";
                 }
-            }
-            if (delayedMissileSwitchSeconds > 0f)
-            {
-                delayedMissileSwitchSeconds -= Time.unscaledDeltaTime;
-                if (delayedMissileSwitchSeconds <= 0f)
-                    SwitchToBestMissileAfterDelay();
             }
             if (sp_next_missileType != MissileType.NUM && delay == 0) // do this properly once you wake up again
             {
@@ -725,16 +725,11 @@ namespace GameMod
             if (player == null)
                 return;
             int weapon_num = findHighestPrioritizedUseableMissile();
-            if (weapon_num < 0 || player.m_missile_level[weapon_num] == WeaponUnlock.LOCKED || player.m_missile_ammo[weapon_num] == 0)
-            {
+            if (weapon_num < 0 || player.m_missile_level[weapon_num] == WeaponUnlock.LOCKED || player.m_missile_type == (MissileType)weapon_num)
                 return;
-            }
-            if (player.m_missile_type != (MissileType)weapon_num && (player.NumUnlockedMissilesWithAmmo() > 1 || (player.NumUnlockedMissilesWithAmmo() == 1 && player.m_missile_ammo[(int)player.m_missile_type] == 0)))
-            {
-                player.Networkm_missile_type = (MissileType)weapon_num;
-                player.CallCmdSetCurrentMissile(player.m_missile_type);
-                player.UpdateCurrentMissileName();
-            }
+            player.Networkm_missile_type = (MissileType)weapon_num;
+            player.CallCmdSetCurrentMissile(player.m_missile_type);
+            player.UpdateCurrentMissileName();
         }
 
         internal static void MenuManagerLoadPreferencesPostfix()

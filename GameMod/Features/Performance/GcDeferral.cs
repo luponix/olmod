@@ -53,8 +53,7 @@ namespace GameMod.Perf
         public static void Collect()
         {
             bool wasHolding = holding;
-            if (wasHolding)
-                Release();
+            Release();
             GC.Collect();
             if (wasHolding)
                 Hold();
