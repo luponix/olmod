@@ -531,7 +531,7 @@ namespace GameMod.VersionHandling
                     }
                     File.Move(Path.Combine(unpacked, path.Replace('/', Path.DirectorySeparatorChar)), installed);
                     if (!OnWindows && path.EndsWith(".sh"))
-                        MakeExecutable(installed);
+                        UnixFile.MakeExecutable(installed);
                 }
                 File.WriteAllText(SwapMarker, "");
                 return true;
@@ -695,19 +695,6 @@ namespace GameMod.VersionHandling
                 backslashes = 0;
             }
             return quoted.Append('\\', backslashes * 2).Append('"').Replace("%", "%%").ToString();
-        }
-
-        // Restores the executable bit, which a freshly written file does not carry. This shells
-        // out rather than P/Invoking chmod because Mono's dllmap points "libc" at libc.so.6,
-        // which does not exist on macOS.
-        internal static void MakeExecutable(string path)
-        {
-            using (Process chmod = Process.Start(new ProcessStartInfo("/bin/chmod", "755 \"" + path + "\"")
-            {
-                UseShellExecute = false,
-                CreateNoWindow = true
-            }))
-                chmod.WaitForExit();
         }
 
         // Settles what the previous launch's swap left behind. The marker is written only after

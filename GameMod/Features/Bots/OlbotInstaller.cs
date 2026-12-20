@@ -158,7 +158,7 @@ namespace GameMod.Bots
                 throw;
             }
             if (Platform == "linux64")
-                VersionHandling.SelfUpdate.MakeExecutable(Olbot.PlayerPath);
+                UnixFile.MakeExecutable(Olbot.PlayerPath);
             TryDelete(retired);
         }
 

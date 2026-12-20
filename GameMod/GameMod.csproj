@@ -130,6 +130,7 @@
     <Compile Include="Core\PresetData.cs" />
     <Compile Include="Core\SignedIndex.cs" />
     <Compile Include="Core\Tweaks.cs" />
+    <Compile Include="Core\UnixFile.cs" />
     <Compile Include="Engine\Automap.cs" />
     <Compile Include="Engine\BroadcastState.cs" />
     <Compile Include="Engine\CameraShakeManager.cs" />

@@ -25,7 +25,7 @@ namespace GameMod.Bots
         public static Process Start(List<string> arguments)
         {
             if (Application.platform != RuntimePlatform.WindowsPlayer)
-                VersionHandling.SelfUpdate.MakeExecutable(PlayerPath);
+                UnixFile.MakeExecutable(PlayerPath);
             var startInfo = new ProcessStartInfo(PlayerPath, string.Join(" ", arguments.ConvertAll(Quote).ToArray()))
             {
                 UseShellExecute = false,
