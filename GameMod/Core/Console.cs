@@ -383,6 +383,7 @@ namespace GameMod {
             uConsole.RegisterCommand("ui_color", "Set UI color #aabbcc", new uConsole.DebugCommand(CmdUIColor));
             uConsole.RegisterCommand("vr_scale", "Set VR scale (0.1 to 10)", new uConsole.DebugCommand(CmdVRScale));
             uConsole.RegisterCommand("xp", "Set XP", new uConsole.DebugCommand(CmdXP));
+            uConsole.RegisterCommand("live_ship_rotation", "1 = draw your own ship with the predicted rotation in multiplayer, 0 = one tick behind (default). No value = show the setting", MPErrorSmoothingFix.CmdLiveShipRotation);
             uConsole.RegisterCommand("loadout_mask", "Manually set the loadout mask", CmdLoadoutMask);
             uConsole.RegisterCommand("qs_set", "sets a raw Unity QualitySettings field by name (qs_set <name> <value>); run qs_show for names/current values", new uConsole.DebugCommand(CmdSetQualitySetting));
             uConsole.RegisterCommand("qs_show", "prints the current value of every Unity QualitySettings field", new uConsole.DebugCommand(CmdShowQualitySettings));
