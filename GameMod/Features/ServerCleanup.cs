@@ -39,6 +39,7 @@ namespace GameMod {
         internal static bool SkipItemVisuals = true;
         internal static bool SkipLocalInput = true;
         internal static bool SkipRenderers = true;
+        internal static bool SkipShipEffects = true;
         internal static bool SerializePerClient = false;
         static readonly List<Light> disabledLights = new List<Light>();
         static readonly List<Renderer> disabledRenderers = new List<Renderer>();
@@ -55,6 +56,7 @@ namespace GameMod {
             uConsole.RegisterCommand("server_items", "Dedicated server: 0 lets items sleep, without spin and light fade (default), 1 updates them like a client", CmdServerItems);
             uConsole.RegisterCommand("server_local_input", "Dedicated server: 0 reads no local input devices and scans no sound slots (default), 1 does it like a client", CmdServerLocalInput);
             uConsole.RegisterCommand("server_renderers", "Dedicated server: 0 disables the renderers of ships, items and projectiles (default), 1 keeps them like a client", CmdServerRenderers);
+            uConsole.RegisterCommand("server_ship_effects", "Dedicated server: 0 updates no camera shake, flash, zoom and thrusters of ships (default), 1 does it like a client. 0 needs server_visuals 0 and server_lights 0", CmdServerShipEffects);
             uConsole.RegisterCommand("server_serialize_per_client", "Server: 0 writes each snapshot, fire and item message once for all clients (default), 1 writes it again for each client", CmdServerSerializePerClient);
         }
 
@@ -175,6 +177,15 @@ namespace GameMod {
 
         internal static void ForgetDestroyedRenderers() {
             disabledRenderers.RemoveAll(renderer => renderer == null);
+        }
+
+        static void CmdServerShipEffects() {
+            SkipShipEffects = uConsole.GetInt() == 0;
+            Debug.LogFormat("[Server] ship_effects={0}", SkipShipEffects ? 0 : 1);
+        }
+
+        internal static bool SimulatesShipEffects() {
+            return !SkipShipEffects || DrawsVisuals() || SimulatesLights();
         }
 
         internal static bool SimulatesLights() {

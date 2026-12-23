@@ -180,6 +180,7 @@
     <Compile Include="Engine\PlayerShip.MaybeFireWeapon.cs" />
     <Compile Include="Engine\PlayerShip.ThunderCharge.cs" />
     <Compile Include="Engine\PlayerShip.Update.cs" />
+    <Compile Include="Engine\PlayerShip.UpdateOnServer.cs" />
     <Compile Include="Engine\PlayerShip.UpdateReadImmediateControls.cs" />
     <Compile Include="Engine\PlayerShip.cs" />
     <Compile Include="Engine\PlayerSnapshotToClientMessage.cs" />

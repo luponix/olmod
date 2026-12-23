@@ -12,4 +12,13 @@ namespace GameMod.Hooks
             return Playback.PlayCameraShakePrefix();
         }
     }
+
+    [HarmonyPatch(typeof(CameraShakeManager), "PlayCameraShake")]
+    class ServerCleanup_PlayCameraShake
+    {
+        static bool Prefix()
+        {
+            return ServerCleanup.SimulatesShipEffects();
+        }
+    }
 }

@@ -605,7 +605,14 @@ namespace GameMod.Hooks
         [HarmonyPriority(Priority.Last)]
         static bool Prefix(PlayerShip __instance)
         {
-            PlayerShipOverride.Update(__instance);
+            if (ServerCleanup.SimulatesShipEffects())
+            {
+                PlayerShipOverride.Update(__instance);
+            }
+            else
+            {
+                PlayerShipOverride.UpdateOnServer(__instance);
+            }
             return false;
         }
     }
