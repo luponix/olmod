@@ -164,6 +164,7 @@
     <Compile Include="Engine\NetworkMatch.cs" />
     <Compile Include="Engine\NetworkMessageManager.cs" />
     <Compile Include="Engine\NetworkScene.cs" />
+    <Compile Include="Engine\NetworkServerSimple.cs" />
     <Compile Include="Engine\NetworkSim.cs" />
     <Compile Include="Engine\NetworkSpawnItem.cs" />
     <Compile Include="Engine\NetworkSpawnPlayer.cs" />
@@ -364,6 +365,7 @@
     <Compile Include="Features\Performance\TobiiStubGaze.cs" />
     <Compile Include="Features\PickupCheck.cs" />
     <Compile Include="Features\PostgameSuper.cs" />
+    <Compile Include="Features\PreTickRead.cs" />
     <Compile Include="Features\PrevWeapon.cs" />
     <Compile Include="Features\Primaries.cs" />
     <Compile Include="Features\Profiler.cs" />

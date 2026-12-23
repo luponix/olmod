@@ -382,6 +382,11 @@ namespace GameMod
             {
 			player.m_send_updated_state = false; // reset this at the start of the method instead of later in the process
 
+			if (!player.c_player_ship.m_initialized)
+			{
+				return false;
+			}
+
 			if (player.m_InputToProcessOnServer.Count >= InputBufferLength)
 			{
 				player.m_server_input_primed = true;

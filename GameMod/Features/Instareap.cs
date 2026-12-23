@@ -272,15 +272,16 @@ namespace GameMod
             }
 
             // Step 2: drop shots arriving faster than the weapon can fire, leaving slack for jitter
+            float shotTime = Time.realtimeSinceStartup;
             float previousShotTime;
             if (lastShotTimeByConnection.TryGetValue(connection_id, out previousShotTime)
-                && Time.time - previousShotTime < CooldownTime * 0.9f)
+                && shotTime - previousShotTime < CooldownTime * 0.9f)
             {
                 Debug.LogFormat("INSTAREAP {0}: shot {1:F2}s after the previous one, cooldown is {2}s",
-                    shooter.m_mp_name, Time.time - previousShotTime, CooldownTime);
+                    shooter.m_mp_name, shotTime - previousShotTime, CooldownTime);
                 return;
             }
-            lastShotTimeByConnection[connection_id] = Time.time;
+            lastShotTimeByConnection[connection_id] = shotTime;
 
             // Step 3: nothing in the packet is trusted - garbage endpoints would be relayed
             // into every other client's Fire, which sizes its allocations from them

@@ -81,6 +81,15 @@ namespace GameMod.Hooks
     }
 
     [HarmonyPatch(typeof(GameManager), "FixedUpdate")]
+    class GameManager_FixedUpdate
+    {
+        static void Prefix()
+        {
+            PreTickRead.Read();
+        }
+    }
+
+    [HarmonyPatch(typeof(GameManager), "FixedUpdate")]
     class MPErrorSmoothingFix_UpdateCycle
     {
         static void Prefix()
