@@ -681,4 +681,22 @@ namespace GameMod.Hooks
             ShipMeshCombine.Respawned(__instance.c_player_ship);
         }
     }
+
+    [HarmonyPatch(typeof(Player), "CacheButtons")]
+    class TickInput_Player_CacheButtons
+    {
+        static void Prefix(ref int[] src)
+        {
+            TickInput.AddRememberedPresses(ref src);
+        }
+    }
+
+    [HarmonyPatch(typeof(Player), "ClearCachedButtons")]
+    class TickInput_Player_ClearCachedButtons
+    {
+        static void Postfix(Player __instance)
+        {
+            TickInput.ForgetPresses(__instance);
+        }
+    }
 }

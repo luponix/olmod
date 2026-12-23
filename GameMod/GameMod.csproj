@@ -270,6 +270,7 @@
     <Compile Include="Features\ConnectionDelays.cs" />
     <Compile Include="Features\Continue.cs" />
     <Compile Include="Features\Controls\Controllers.cs" />
+    <Compile Include="Features\Controls\TickInput.cs" />
     <Compile Include="Features\Controls\UI\JoystickCurveEditor.cs" />
     <Compile Include="Features\CrusherTrails.cs" />
     <Compile Include="Features\CustomDoorAutomap.cs" />

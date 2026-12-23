@@ -348,4 +348,13 @@ namespace GameMod.Hooks
             return Hud.OpenPauseMenuPrefix();
         }
     }
+
+    [HarmonyPatch(typeof(GameManager), "FixedUpdate")]
+    class TickInput_GameManager_FixedUpdate
+    {
+        static void Prefix()
+        {
+            TickInput.ReadBeforeTick();
+        }
+    }
 }
