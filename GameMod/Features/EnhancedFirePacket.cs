@@ -1,4 +1,5 @@
 ﻿using System;
+using GameMod.Core;
 using UnityEngine;
 using UnityEngine.Networking;
 using Overload;
@@ -7,20 +8,33 @@ namespace GameMod
 {
     public static class MPEnhancedFirePacket
     {
+        static readonly SharedMessage sharedFire = new SharedMessage();
+        static readonly SharedMessage sharedOldFire = new SharedMessage();
+
         public static void SendEnhancedProjectileFiredToClients(Player player, ProjPrefab type, Vector3 pos, Quaternion rot, WeaponUnlock upgrade_level, bool no_sound, int id, float strength)
         {
+            sharedFire.Reset();
+            sharedOldFire.Reset();
             foreach (Player player2 in Overload.NetworkManager.m_Players)
             {
                 if ((bool)player2 && !player2.isLocalPlayer)
                 {
                     if (MPTweaks.ClientHasTweak(player2.connectionToClient.connectionId, "efirepacket"))
                     {
-                        player2.connectionToClient.SendByChannel(MessageTypes.MsgEnhancedFirePacket, new EnhancedFireProjectileToClientMessage(player.netId, type, pos, rot, upgrade_level, no_sound, id, strength), 2);
+                        if (sharedFire.NeedsWrite)
+                        {
+                            sharedFire.Write(MessageTypes.MsgEnhancedFirePacket, new EnhancedFireProjectileToClientMessage(player.netId, type, pos, rot, upgrade_level, no_sound, id, strength));
+                        }
+                        sharedFire.Send(player2.connectionToClient, 2);
 						//Debug.Log("CCF sent E-fire packet, strength " + strength);
 					}
                     else // older client, don't send the upgraded packet
                     {
-                        player2.connectionToClient.SendByChannel(70, new FireProjectileToClientMessage(player.netId, type, pos, rot, upgrade_level, no_sound, id), 2);
+                        if (sharedOldFire.NeedsWrite)
+                        {
+                            sharedOldFire.Write(70, new FireProjectileToClientMessage(player.netId, type, pos, rot, upgrade_level, no_sound, id));
+                        }
+                        sharedOldFire.Send(player2.connectionToClient, 2);
                     }
                 }
             }

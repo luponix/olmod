@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection.Emit;
 using HarmonyLib;
 using Overload;
+using GameMod.Core;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -74,6 +75,9 @@ namespace GameMod {
 
         public static Dictionary<NetworkInstanceId, int> playerMissingTicks = new Dictionary<NetworkInstanceId, int>(16); // keeps track of how many ticks in a row have been missed (and therefore extrapolated) for a player
 
+        static readonly SharedMessage sharedSnapshot = new SharedMessage();
+        static readonly SharedMessage sharedOldSnapshot = new SharedMessage();
+
         internal static bool BeforeSendSnapshotsToPlayers()
         {
             m_snapshot_buffer.m_num_snapshots = 0;
@@ -123,6 +127,8 @@ namespace GameMod {
             // send the right version to everyone
             if (m_snapshot_buffer.m_num_snapshots > 0)
             {
+                sharedSnapshot.Reset();
+                sharedOldSnapshot.Reset();
                 foreach (Player send_to_player in Overload.NetworkManager.m_Players)
                 {
                     if (!(send_to_player == null) && !send_to_player.isLocalPlayer)
@@ -132,11 +138,19 @@ namespace GameMod {
                         {
                             if (!MPNoPositionCompression.enabled || !MPTweaks.ClientHasTweak(send_to_player.connectionToClient.connectionId, "nocompress_0_3_6"))
                             {
-                                send_to_player.connectionToClient.SendByChannel(64, m_snapshot_buffer.ToOldSnapshotMessage(), 1);
+                                if (sharedOldSnapshot.NeedsWrite)
+                                {
+                                    sharedOldSnapshot.Write(64, m_snapshot_buffer.ToOldSnapshotMessage());
+                                }
+                                sharedOldSnapshot.Send(send_to_player.connectionToClient, 1);
                             }
                             else
                             {
-                                send_to_player.connectionToClient.SendByChannel(MessageTypes.MsgNewPlayerSnapshotToClient, m_snapshot_buffer, 1);
+                                if (sharedSnapshot.NeedsWrite)
+                                {
+                                    sharedSnapshot.Write(MessageTypes.MsgNewPlayerSnapshotToClient, m_snapshot_buffer);
+                                }
+                                sharedSnapshot.Send(send_to_player.connectionToClient, 1);
                             }
                         }
                     }

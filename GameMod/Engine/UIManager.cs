@@ -16,11 +16,6 @@ namespace GameMod.Hooks
     [HarmonyPatch(typeof(UIManager), "Draw")]
     class ServerCleanup_UIManager_Draw
     {
-        static bool Prepare()
-        {
-            return ServerCleanup.SkipVisuals;
-        }
-
         static bool Prefix()
         {
             return ServerCleanup.DrawsVisuals();

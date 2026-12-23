@@ -605,7 +605,14 @@ namespace GameMod.Hooks
         [HarmonyPriority(Priority.Last)]
         static bool Prefix(PlayerShip __instance)
         {
-            PlayerShipOverride.Update(__instance);
+            if (ServerCleanup.SimulatesShipEffects())
+            {
+                PlayerShipOverride.Update(__instance);
+            }
+            else
+            {
+                PlayerShipOverride.UpdateOnServer(__instance);
+            }
             return false;
         }
     }
@@ -826,14 +833,46 @@ namespace GameMod.Hooks
         }
     }
 
+    [HarmonyPatch(typeof(PlayerShip), "Awake")]
+    class ServerCleanup_PlayerShip_Awake
+    {
+        static void Postfix(PlayerShip __instance)
+        {
+            ServerCleanup.TurnOffShipLights(__instance);
+            ServerCleanup.TurnOffRenderers(__instance.gameObject);
+        }
+    }
+
+    [HarmonyPatch(typeof(PlayerShip), "SetCustomBody")]
+    class ServerCleanup_PlayerShip_SetCustomBody
+    {
+        static void Postfix(PlayerShip __instance)
+        {
+            ServerCleanup.TurnOffRenderers(__instance.gameObject);
+        }
+    }
+
+    [HarmonyPatch(typeof(PlayerShip), "SetCustomWings")]
+    class ServerCleanup_PlayerShip_SetCustomWings
+    {
+        static void Postfix(PlayerShip __instance)
+        {
+            ServerCleanup.TurnOffRenderers(__instance.gameObject);
+        }
+    }
+
+    [HarmonyPatch(typeof(PlayerShip), "DeactivateCloak")]
+    class ServerCleanup_PlayerShip_DeactivateCloak
+    {
+        static void Postfix(PlayerShip __instance)
+        {
+            ServerCleanup.TurnOffRenderers(__instance.gameObject);
+        }
+    }
+
     [HarmonyPatch(typeof(PlayerShip), "DrawEffectMesh")]
     class ServerCleanup_PlayerShip_DrawEffectMesh
     {
-        static bool Prepare()
-        {
-            return ServerCleanup.SkipVisuals;
-        }
-
         static bool Prefix()
         {
             return ServerCleanup.DrawsVisuals();
@@ -843,11 +882,6 @@ namespace GameMod.Hooks
     [HarmonyPatch(typeof(PlayerShip), "UpdateMaterial")]
     class ServerCleanup_PlayerShip_UpdateMaterial
     {
-        static bool Prepare()
-        {
-            return ServerCleanup.SkipVisuals;
-        }
-
         static bool Prefix()
         {
             return ServerCleanup.DrawsVisuals();

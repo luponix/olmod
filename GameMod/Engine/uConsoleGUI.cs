@@ -13,6 +13,15 @@ namespace GameMod.Hooks
     }
 
     [HarmonyPatch(typeof(uConsoleGUI), "Update")]
+    class ServerCleanup_uConsoleGUI_Update
+    {
+        static bool Prefix()
+        {
+            return ServerCleanup.DrawsVisuals();
+        }
+    }
+
+    [HarmonyPatch(typeof(uConsoleGUI), "Update")]
     class uConsoleGUI_Update
     {
         static void Postfix(uConsoleGUI __instance)

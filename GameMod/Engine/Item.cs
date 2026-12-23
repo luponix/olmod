@@ -106,6 +106,51 @@ namespace GameMod.Hooks
     }
 
     [HarmonyPatch(typeof(Item), "Awake")]
+    class ServerCleanup_Item_Awake
+    {
+        static void Postfix(Item __instance, Light ___c_light)
+        {
+            ServerCleanup.TurnOffItemLight(___c_light);
+            ServerCleanup.TurnOffRenderers(__instance.gameObject);
+        }
+    }
+
+    [HarmonyPatch(typeof(Item), "Start")]
+    class ServerCleanup_Item_Start
+    {
+        static void Postfix(Item __instance)
+        {
+            if (!ServerCleanup.SpinsItems())
+            {
+                ItemOverride.SetUpright(__instance);
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(Item), "UpdateDynamic")]
+    class ServerCleanup_Item_UpdateDynamic
+    {
+        static bool Prefix(Item __instance)
+        {
+            if (ServerCleanup.SpinsItems())
+            {
+                return true;
+            }
+            ItemOverride.UpdateDynamicOnServer(__instance);
+            return false;
+        }
+    }
+
+    [HarmonyPatch(typeof(Item), "OnDestroy")]
+    class ServerCleanup_Item_OnDestroy
+    {
+        static void Prefix(Item __instance)
+        {
+            ItemOverride.ForgetItem(__instance);
+        }
+    }
+
+    [HarmonyPatch(typeof(Item), "Awake")]
     class Recorder_Item_Awake
     {
         static void Postfix(Item __instance)

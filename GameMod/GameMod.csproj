@@ -128,6 +128,7 @@
     <Compile Include="Core\OlmodVersion.cs" />
     <Compile Include="Core\Prefs.cs" />
     <Compile Include="Core\PresetData.cs" />
+    <Compile Include="Core\SharedMessage.cs" />
     <Compile Include="Core\SignedIndex.cs" />
     <Compile Include="Core\Tweaks.cs" />
     <Compile Include="Core\UnixFile.cs" />
@@ -143,11 +144,14 @@
     <Compile Include="Engine\GameManager.cs" />
     <Compile Include="Engine\GameplayManager.cs" />
     <Compile Include="Engine\HighlightingBase.cs" />
+    <Compile Include="Engine\InputManager_Base.cs" />
     <Compile Include="Engine\InternetMatch.cs" />
     <Compile Include="Engine\Item.OnTriggerEnter.cs" />
+    <Compile Include="Engine\Item.UpdateDynamic.cs" />
     <Compile Include="Engine\Item.cs" />
     <Compile Include="Engine\LevelData.cs" />
     <Compile Include="Engine\LevelInfo.cs" />
+    <Compile Include="Engine\LightManager.cs" />
     <Compile Include="Engine\Loc.cs" />
     <Compile Include="Engine\LocalLANHost.cs" />
     <Compile Include="Engine\MenuManager.ControlsOptionsUpdate.cs" />
@@ -176,6 +180,7 @@
     <Compile Include="Engine\PlayerShip.MaybeFireWeapon.cs" />
     <Compile Include="Engine\PlayerShip.ThunderCharge.cs" />
     <Compile Include="Engine\PlayerShip.Update.cs" />
+    <Compile Include="Engine\PlayerShip.UpdateOnServer.cs" />
     <Compile Include="Engine\PlayerShip.UpdateReadImmediateControls.cs" />
     <Compile Include="Engine\PlayerShip.cs" />
     <Compile Include="Engine\PlayerSnapshotToClientMessage.cs" />
@@ -195,6 +200,7 @@
     <Compile Include="Engine\RobotMatcen.cs" />
     <Compile Include="Engine\SaveLoad.cs" />
     <Compile Include="Engine\Server.cs" />
+    <Compile Include="Engine\SmoothSync.SendStateToNonOwners.cs" />
     <Compile Include="Engine\SmoothSync.cs" />
     <Compile Include="Engine\State.cs" />
     <Compile Include="Engine\StringParse.cs" />
@@ -216,6 +222,7 @@
     <Compile Include="Engine\UIManager.Draw.cs" />
     <Compile Include="Engine\UIManager.cs" />
     <Compile Include="Engine\UnityAudio.cs" />
+    <Compile Include="Engine\UnityRenderLayer.cs" />
     <Compile Include="Engine\UpdateDynamicManager.cs" />
     <Compile Include="Engine\UserLevelLoader.cs" />
     <Compile Include="Engine\Viewer.cs" />
