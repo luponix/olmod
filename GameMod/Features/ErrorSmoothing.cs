@@ -24,7 +24,7 @@ namespace GameMod
 
         private static bool UsesLiveRotation
         {
-            get { return LiveShipRotation && !GameplayManager.VRActive; }
+            get { return LiveShipRotation && !GameplayManager.VRActive && MPSniperPackets.enabled; }
         }
 
         /* These were for debugging only
