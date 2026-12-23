@@ -143,6 +143,7 @@
     <Compile Include="Engine\GameManager.cs" />
     <Compile Include="Engine\GameplayManager.cs" />
     <Compile Include="Engine\HighlightingBase.cs" />
+    <Compile Include="Engine\InputManager_Base.cs" />
     <Compile Include="Engine\InternetMatch.cs" />
     <Compile Include="Engine\Item.OnTriggerEnter.cs" />
     <Compile Include="Engine\Item.UpdateDynamic.cs" />

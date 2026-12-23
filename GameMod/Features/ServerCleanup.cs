@@ -37,6 +37,7 @@ namespace GameMod {
         internal static bool SkipLights = true;
         internal static bool SkipUIMesh = true;
         internal static bool SkipItemVisuals = true;
+        internal static bool SkipLocalInput = true;
         static readonly List<Light> disabledLights = new List<Light>();
 
         internal static bool DrawsVisuals() {
@@ -49,6 +50,7 @@ namespace GameMod {
             uConsole.RegisterCommand("server_lights", "Dedicated server: 0 turns off all scene lights and light flashes (default), 1 keeps them like a client", CmdServerLights);
             uConsole.RegisterCommand("server_ui_mesh", "Dedicated server: 0 uploads no UI meshes (default), 1 uploads them on each frame like a client", CmdServerUIMesh);
             uConsole.RegisterCommand("server_items", "Dedicated server: 0 lets items sleep, without spin and light fade (default), 1 updates them like a client", CmdServerItems);
+            uConsole.RegisterCommand("server_local_input", "Dedicated server: 0 reads no local input devices and scans no sound slots (default), 1 does it like a client", CmdServerLocalInput);
         }
 
         static void CmdServerVisuals() {
@@ -100,6 +102,24 @@ namespace GameMod {
 
         internal static bool SpinsItems() {
             return !SkipItemVisuals || !GameplayManager.IsDedicatedServer();
+        }
+
+        static void CmdServerLocalInput() {
+            SkipLocalInput = uConsole.GetInt() == 0;
+            Debug.LogFormat("[Server] local_input={0}", SkipLocalInput ? 0 : 1);
+        }
+
+        internal static bool HasLocalUser() {
+            return !SkipLocalInput || !GameplayManager.IsDedicatedServer();
+        }
+
+        internal static void UpdateSoundCooldowns(float[] cooldowns) {
+            float elapsed = RUtility.FRAMETIME_UI;
+            for (int i = 0; i < cooldowns.Length; i++) {
+                if (cooldowns[i] > 0f) {
+                    cooldowns[i] -= elapsed;
+                }
+            }
         }
 
         internal static bool SimulatesLights() {
@@ -182,19 +202,6 @@ namespace GameMod {
             }
             return true;
         }
-
-        // This patch is commented out since it causes network audio to not work (ie: energy center sound)
-
-        //[HarmonyPatch(typeof(UnityAudio), "UpdateAudio")]
-        //class ServerCleanup_NoUpdateAudio {
-        //    static bool Prefix() {
-        //        // don't do UpdateAudio on the Server
-        //        if (GameplayManager.IsDedicatedServer()) {
-        //            return false;
-        //        }
-        //        return true;
-        //    }
-        //}
 
         // Don't show level loading screen on server, which is prone to crashing.
         private static FieldInfo _MenuManager_m_seconds_waiting_for_gi_covergence = typeof(MenuManager).GetField("m_seconds_waiting_for_gi_covergence", BindingFlags.Static | BindingFlags.NonPublic);

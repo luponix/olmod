@@ -119,6 +119,15 @@ namespace GameMod.Hooks
     }
 
     [HarmonyPatch(typeof(Controls), "UpdateDevice")]
+    class ServerCleanup_Controls_UpdateDevice
+    {
+        static bool Prefix()
+        {
+            return ServerCleanup.HasLocalUser();
+        }
+    }
+
+    [HarmonyPatch(typeof(Controls), "UpdateDevice")]
     class Controls_UpdateDevice
     {
         static bool Prepare()

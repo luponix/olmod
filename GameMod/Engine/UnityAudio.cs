@@ -132,6 +132,17 @@ namespace GameMod.Hooks
         }
     }
 
+    [HarmonyPatch(typeof(UnityAudio), "UpdateAudio")]
+    class ServerCleanup_UpdateAudio {
+        static bool Prefix(float[] ___m_sound_effects_cooldown) {
+            if (ServerCleanup.HasLocalUser()) {
+                return true;
+            }
+            ServerCleanup.UpdateSoundCooldowns(___m_sound_effects_cooldown);
+            return false;
+        }
+    }
+
     [HarmonyPatch(typeof(UnityAudio), "PlayMusic")]
     class ServerCleanup_NoPlayMusic {
         static bool Prefix() {
