@@ -868,7 +868,7 @@ namespace GameMod {
             // actually apply the operation to each player
             foreach (Player player in Overload.NetworkManager.m_Players)
             {
-                if (player != null && !player.isLocalPlayer && !player.m_spectator && m_last_messages_ring_count > 3 && !MPClientExtrapolation.shipsWithOverlay.Contains(player.c_player_ship)) // wait until the ring is full before actually doing anything since we need multiple snapshots
+                if (player != null && !player.isLocalPlayer && !player.m_spectator && player.c_player_ship.m_initialized && m_last_messages_ring_count > 3 && !MPClientExtrapolation.shipsWithOverlay.Contains(player.c_player_ship)) // wait until the ring is full before actually doing anything since we need multiple snapshots
                 {
                     // do the actual interpolation or extrapolation, as calculated above
                     if (do_interpolation)
