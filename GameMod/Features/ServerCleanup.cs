@@ -31,11 +31,19 @@ namespace GameMod {
         }
         */
 
-        // -server-skip-visuals: a dedicated server skips UI, effect mesh, ship material and lens flare work.
-        internal static readonly bool SkipVisuals = Core.GameMod.FindArg("-server-skip-visuals");
+        internal static bool SkipVisuals = true;
 
         internal static bool DrawsVisuals() {
-            return !GameplayManager.IsDedicatedServer();
+            return !SkipVisuals || !GameplayManager.IsDedicatedServer();
+        }
+
+        internal static void RegisterCommands() {
+            uConsole.RegisterCommand("server_visuals", "Dedicated server: 0 skips UI, effect mesh, ship material and lens flare work (default), 1 does it like a client", CmdServerVisuals);
+        }
+
+        static void CmdServerVisuals() {
+            SkipVisuals = uConsole.GetInt() == 0;
+            Debug.LogFormat("[Server] visuals={0}", SkipVisuals ? 0 : 1);
         }
 
         internal static bool SuppressAudioSlot(ref int __result) {

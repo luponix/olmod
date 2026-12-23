@@ -850,11 +850,6 @@ namespace GameMod.Hooks
     [HarmonyPatch(typeof(PlayerShip), "DrawEffectMesh")]
     class ServerCleanup_PlayerShip_DrawEffectMesh
     {
-        static bool Prepare()
-        {
-            return ServerCleanup.SkipVisuals;
-        }
-
         static bool Prefix()
         {
             return ServerCleanup.DrawsVisuals();
@@ -864,11 +859,6 @@ namespace GameMod.Hooks
     [HarmonyPatch(typeof(PlayerShip), "UpdateMaterial")]
     class ServerCleanup_PlayerShip_UpdateMaterial
     {
-        static bool Prepare()
-        {
-            return ServerCleanup.SkipVisuals;
-        }
-
         static bool Prefix()
         {
             return ServerCleanup.DrawsVisuals();

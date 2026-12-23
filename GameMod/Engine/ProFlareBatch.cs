@@ -23,11 +23,6 @@ namespace GameMod.Hooks
     [HarmonyPatch(typeof(ProFlareBatch), "LateUpdate")]
     class ServerCleanup_ProFlareBatch_LateUpdate
     {
-        static bool Prepare()
-        {
-            return ServerCleanup.SkipVisuals;
-        }
-
         static bool Prefix()
         {
             return ServerCleanup.DrawsVisuals();
