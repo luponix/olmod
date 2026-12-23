@@ -267,6 +267,7 @@
     <Compile Include="Features\Cloak.cs" />
     <Compile Include="Features\ColliderSwap.cs" />
     <Compile Include="Features\ColoredPlayerNames.cs" />
+    <Compile Include="Features\ConnectionDelays.cs" />
     <Compile Include="Features\Continue.cs" />
     <Compile Include="Features\Controls\Controllers.cs" />
     <Compile Include="Features\Controls\UI\JoystickCurveEditor.cs" />

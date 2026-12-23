@@ -64,4 +64,13 @@ namespace GameMod.Hooks
             return MPDownloadLevel.DelaySceneLoad(name);
         }
     }
+
+    [HarmonyPatch(typeof(Overload.NetworkManager), "GetConnectionConfig")]
+    class ConnectionDelays_GetConnectionConfig
+    {
+        static void Postfix(ConnectionConfig __result)
+        {
+            ConnectionDelays.Shorten(__result);
+        }
+    }
 }
