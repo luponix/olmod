@@ -87,6 +87,7 @@ namespace GameMod.Hooks
         {
             PreTickRead.Read();
             InputReserve.MarkTickStart();
+            TickInput.ReadBeforeTick();
         }
     }
 
@@ -361,15 +362,6 @@ namespace GameMod.Hooks
         static bool Prefix()
         {
             return Hud.OpenPauseMenuPrefix();
-        }
-    }
-
-    [HarmonyPatch(typeof(GameManager), "FixedUpdate")]
-    class TickInput_GameManager_FixedUpdate
-    {
-        static void Prefix()
-        {
-            TickInput.ReadBeforeTick();
         }
     }
 }
