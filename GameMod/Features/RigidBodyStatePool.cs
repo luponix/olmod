@@ -7,11 +7,14 @@ namespace GameMod.Perf
     static class RigidBodyStatePool
     {
         static readonly Stack<RigidBodyState> freeStates = new Stack<RigidBodyState>();
+        static readonly HashSet<Rigidbody> sleepingBodies = new HashSet<Rigidbody>();
 
         public static void Pause(Rigidbody rb)
         {
             if (rb.isKinematic)
                 return;
+            if (rb.IsSleeping())
+                sleepingBodies.Add(rb);
             RigidBodyState state;
             if (freeStates.Count > 0)
             {
@@ -36,8 +39,11 @@ namespace GameMod.Perf
                 rb.isKinematic = false;
                 rb.velocity = state.m_velocity;
                 rb.angularVelocity = state.m_angular_velocity;
+                if (sleepingBodies.Contains(rb))
+                    rb.Sleep();
                 freeStates.Push(state);
             }
+            sleepingBodies.Clear();
             NetworkSim.m_paused_rigid_bodies.Clear();
         }
     }
