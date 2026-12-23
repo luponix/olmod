@@ -33,6 +33,8 @@ namespace GameMod {
 
         internal static bool SkipVisuals = true;
         internal static bool SkipParticles = true;
+        internal static bool SkipLights = true;
+        static readonly List<Light> disabledLights = new List<Light>();
 
         internal static bool DrawsVisuals() {
             return !SkipVisuals || !GameplayManager.IsDedicatedServer();
@@ -41,6 +43,7 @@ namespace GameMod {
         internal static void RegisterCommands() {
             uConsole.RegisterCommand("server_visuals", "Dedicated server: 0 skips UI, effect mesh, ship material and lens flare work (default), 1 does it like a client", CmdServerVisuals);
             uConsole.RegisterCommand("server_particles", "Dedicated server: 0 plays no particle systems (default), 1 plays them like a client", CmdServerParticles);
+            uConsole.RegisterCommand("server_lights", "Dedicated server: 0 turns off all scene lights and light flashes (default), 1 keeps them like a client", CmdServerLights);
         }
 
         static void CmdServerVisuals() {
@@ -51,6 +54,38 @@ namespace GameMod {
         static void CmdServerParticles() {
             SkipParticles = uConsole.GetInt() == 0;
             Debug.LogFormat("[Server] particles={0}", SkipParticles ? 0 : 1);
+        }
+
+        static void CmdServerLights() {
+            SkipLights = uConsole.GetInt() == 0;
+            if (SkipLights) {
+                DisableSceneLights();
+            } else {
+                foreach (Light light in disabledLights) {
+                    if (light != null) {
+                        light.enabled = true;
+                    }
+                }
+                disabledLights.Clear();
+            }
+            Debug.LogFormat("[Server] lights={0}", SkipLights ? 0 : 1);
+        }
+
+        internal static bool SimulatesLights() {
+            return !SkipLights || !GameplayManager.IsDedicatedServer();
+        }
+
+        internal static void DisableSceneLights() {
+            if (SimulatesLights()) {
+                return;
+            }
+            disabledLights.RemoveAll(light => light == null);
+            foreach (Light light in Resources.FindObjectsOfTypeAll<Light>()) {
+                if (light.enabled && light.gameObject.scene.IsValid()) {
+                    light.enabled = false;
+                    disabledLights.Add(light);
+                }
+            }
         }
 
         internal static bool SimulatesParticles() {

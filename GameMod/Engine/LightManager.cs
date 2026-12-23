@@ -10,7 +10,7 @@ namespace GameMod.Hooks
     {
         static bool Prefix(Vector3 pos, float range)
         {
-            return RenderExperiments.AllowLightFlash(pos, range);
+            return RenderExperiments.AllowLightFlash(pos, range) && ServerCleanup.SimulatesLights();
         }
     }
 }

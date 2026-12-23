@@ -75,6 +75,15 @@ namespace GameMod.Hooks
     }
 
     [HarmonyPatch(typeof(GameplayManager), "StartLevel")]
+    class ServerCleanup_GameplayManager_StartLevel
+    {
+        static void Postfix()
+        {
+            ServerCleanup.DisableSceneLights();
+        }
+    }
+
+    [HarmonyPatch(typeof(GameplayManager), "StartLevel")]
     class GpuPerf_GameplayManager_StartLevel
     {
         static void Postfix()
