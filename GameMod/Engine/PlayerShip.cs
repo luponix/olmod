@@ -887,4 +887,31 @@ namespace GameMod.Hooks
             return ServerCleanup.DrawsVisuals();
         }
     }
+
+    [HarmonyPatch(typeof(PlayerShip), "DrawEffectMesh")]
+    class ShipPrediction_PlayerShip_DrawEffectMesh
+    {
+        static void Postfix(PlayerShip __instance)
+        {
+            MPClientExtrapolation.MarkOverlay(__instance);
+        }
+    }
+
+    [HarmonyPatch(typeof(PlayerShip), "DrawSpawnMesh")]
+    class ShipPrediction_PlayerShip_DrawSpawnMesh
+    {
+        static void Postfix(PlayerShip __instance)
+        {
+            MPClientExtrapolation.MarkOverlay(__instance);
+        }
+    }
+
+    [HarmonyPatch(typeof(PlayerShip), "DrawEffectMeshWeapon")]
+    class ShipPrediction_PlayerShip_DrawEffectMeshWeapon
+    {
+        static void Postfix(PlayerShip __instance)
+        {
+            MPClientExtrapolation.MarkOverlay(__instance);
+        }
+    }
 }

@@ -63,6 +63,11 @@ namespace GameMod.Hooks
     [HarmonyPatch(typeof(GameManager), "LateUpdate")]
     class GameManager_LateUpdate
     {
+        static void Prefix()
+        {
+            MPClientExtrapolation.PlaceSnapshotOfThisFrame();
+        }
+
         static void Postfix()
         {
             RearView.FlushImageLayer();
