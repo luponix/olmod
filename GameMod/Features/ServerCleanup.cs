@@ -1,3 +1,4 @@
+using GameMod.Overrides;
 using HarmonyLib;
 using Overload;
 using System.Collections.Generic;
@@ -35,6 +36,7 @@ namespace GameMod {
         internal static bool SkipParticles = true;
         internal static bool SkipLights = true;
         internal static bool SkipUIMesh = true;
+        internal static bool SkipItemVisuals = true;
         static readonly List<Light> disabledLights = new List<Light>();
 
         internal static bool DrawsVisuals() {
@@ -46,6 +48,7 @@ namespace GameMod {
             uConsole.RegisterCommand("server_particles", "Dedicated server: 0 plays no particle systems (default), 1 plays them like a client", CmdServerParticles);
             uConsole.RegisterCommand("server_lights", "Dedicated server: 0 turns off all scene lights and light flashes (default), 1 keeps them like a client", CmdServerLights);
             uConsole.RegisterCommand("server_ui_mesh", "Dedicated server: 0 uploads no UI meshes (default), 1 uploads them on each frame like a client", CmdServerUIMesh);
+            uConsole.RegisterCommand("server_items", "Dedicated server: 0 lets items sleep, without spin and light fade (default), 1 updates them like a client", CmdServerItems);
         }
 
         static void CmdServerVisuals() {
@@ -85,6 +88,18 @@ namespace GameMod {
 
         internal static bool UploadsUIMesh() {
             return !SkipUIMesh || !GameplayManager.IsDedicatedServer();
+        }
+
+        static void CmdServerItems() {
+            SkipItemVisuals = uConsole.GetInt() == 0;
+            if (!SkipItemVisuals) {
+                ItemOverride.ResumeAllSyncs();
+            }
+            Debug.LogFormat("[Server] items={0}", SkipItemVisuals ? 0 : 1);
+        }
+
+        internal static bool SpinsItems() {
+            return !SkipItemVisuals || !GameplayManager.IsDedicatedServer();
         }
 
         internal static bool SimulatesLights() {

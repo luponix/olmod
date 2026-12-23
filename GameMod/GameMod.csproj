@@ -145,6 +145,7 @@
     <Compile Include="Engine\HighlightingBase.cs" />
     <Compile Include="Engine\InternetMatch.cs" />
     <Compile Include="Engine\Item.OnTriggerEnter.cs" />
+    <Compile Include="Engine\Item.UpdateDynamic.cs" />
     <Compile Include="Engine\Item.cs" />
     <Compile Include="Engine\LevelData.cs" />
     <Compile Include="Engine\LevelInfo.cs" />
