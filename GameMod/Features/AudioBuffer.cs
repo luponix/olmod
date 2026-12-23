@@ -13,23 +13,30 @@ namespace GameMod
         private static int choice = EngineDefault;
         private static int engineSize;
 
+        public static int Size;
+
         public static void ApplyStoredSize()
         {
             if (GameplayManager.IsDedicatedServer())
                 return;
             engineSize = AudioSettings.GetConfiguration().dspBufferSize;
             int stored = PlayerPrefs.GetInt(SizeKey, EngineDefault);
-            choice = Array.IndexOf(Choices, stored) < 0 ? EngineDefault : stored;
-            if (choice != EngineDefault && choice != engineSize)
+            Select(Array.IndexOf(Choices, stored) < 0 ? EngineDefault : stored);
+            if (choice != EngineDefault && Size != engineSize)
                 ResetAudioDevice();
         }
 
         public static void CycleSize(int direction)
         {
-            choice = Choices[(Array.IndexOf(Choices, choice) + direction + Choices.Length) % Choices.Length];
+            SetSize(Choices[(Array.IndexOf(Choices, choice) + direction + Choices.Length) % Choices.Length]);
+        }
+
+        public static bool SetSize(int size)
+        {
+            Select(size);
             PlayerPrefs.SetInt(SizeKey, choice);
             PlayerPrefs.Save();
-            ResetAudioDevice();
+            return ResetAudioDevice();
         }
 
         public static string SizeName()
@@ -37,10 +44,16 @@ namespace GameMod
             return choice == EngineDefault ? string.Format(Loc.LS("DEFAULT ({0})"), engineSize) : choice.ToString();
         }
 
+        private static void Select(int size)
+        {
+            choice = size;
+            Size = size == EngineDefault ? engineSize : size;
+        }
+
         public static bool ResetAudioDevice()
         {
             AudioConfiguration config = AudioSettings.GetConfiguration();
-            config.dspBufferSize = choice == EngineDefault ? engineSize : choice;
+            config.dspBufferSize = Size;
             bool accepted = AudioSettings.Reset(config);
 
             int bufferLength, bufferCount;
