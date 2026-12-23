@@ -70,6 +70,11 @@ namespace GameMod {
                 }
                 disabledLights.Clear();
             }
+            foreach (PlayerShip ship in Resources.FindObjectsOfTypeAll<PlayerShip>()) {
+                if (ship.gameObject.scene.IsValid()) {
+                    SetShipLightsActive(ship, !SkipLights);
+                }
+            }
             Debug.LogFormat("[Server] lights={0}", SkipLights ? 0 : 1);
         }
 
@@ -84,6 +89,25 @@ namespace GameMod {
 
         internal static bool SimulatesLights() {
             return !SkipLights || !GameplayManager.IsDedicatedServer();
+        }
+
+        internal static void TurnOffShipLights(PlayerShip ship) {
+            if (!SimulatesLights()) {
+                SetShipLightsActive(ship, false);
+            }
+        }
+
+        static void SetShipLightsActive(PlayerShip ship, bool active) {
+            foreach (Light light in ship.GetComponentsInChildren<Light>(true)) {
+                light.gameObject.SetActive(active);
+            }
+        }
+
+        internal static void TurnOffItemLight(Light light) {
+            if (light != null && light.enabled && !SimulatesLights()) {
+                light.enabled = false;
+                disabledLights.Add(light);
+            }
         }
 
         internal static void DisableSceneLights() {

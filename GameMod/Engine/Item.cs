@@ -106,6 +106,15 @@ namespace GameMod.Hooks
     }
 
     [HarmonyPatch(typeof(Item), "Awake")]
+    class ServerCleanup_Item_Awake
+    {
+        static void Postfix(Light ___c_light)
+        {
+            ServerCleanup.TurnOffItemLight(___c_light);
+        }
+    }
+
+    [HarmonyPatch(typeof(Item), "Awake")]
     class Recorder_Item_Awake
     {
         static void Postfix(Item __instance)

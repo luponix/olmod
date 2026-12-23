@@ -847,6 +847,15 @@ namespace GameMod.Hooks
         }
     }
 
+    [HarmonyPatch(typeof(PlayerShip), "Awake")]
+    class ServerCleanup_PlayerShip_Awake
+    {
+        static void Postfix(PlayerShip __instance)
+        {
+            ServerCleanup.TurnOffShipLights(__instance);
+        }
+    }
+
     [HarmonyPatch(typeof(PlayerShip), "DrawEffectMesh")]
     class ServerCleanup_PlayerShip_DrawEffectMesh
     {
