@@ -1,4 +1,4 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
 using HarmonyLib;
 using Overload;
 using UnityEngine;
@@ -32,14 +32,28 @@ namespace GameMod
 
         internal static void AfterSendSnapshotsToPlayers()
         {
-            var proj_list = ProjectileManager.proj_list[(int)ProjPrefab.missile_creeper].Union(ProjectileManager.proj_list[(int)ProjPrefab.missile_timebomb]).ToList();
-            if (proj_list.Count > msg.m_proj_info.Length)
-                msg.m_proj_info = new ProjInfo[proj_list.Count];
-            var proj_info = msg.m_proj_info;
-            int count = 0;
+            var creepers = ProjectileManager.proj_list[(int)ProjPrefab.missile_creeper];
+            var timebombs = ProjectileManager.proj_list[(int)ProjPrefab.missile_timebomb];
+            if (creepers.Count + timebombs.Count > msg.m_proj_info.Length)
+                msg.m_proj_info = new ProjInfo[creepers.Count + timebombs.Count];
             if (++frame_num == UPDATE_INTERVAL)
                 frame_num = 0;
-            foreach (var proj in proj_list)
+            int count = AddDueProjectiles(creepers, 0);
+            count = AddDueProjectiles(timebombs, count);
+
+            if (count == 0)
+                return;
+
+            msg.m_num_proj_info = count;
+            foreach (var conn in NetworkServer.connections)
+                if (conn != null && MPTweaks.ClientHasNetVersion(conn.connectionId, MPCreeperSync.NET_VERSION_CREEPER_SYNC))
+                    conn.SendByChannel(MessageTypes.MsgCreeperSync, msg, 3); // channel 3 has QosType.StateUpdate
+        }
+
+        static int AddDueProjectiles(List<ProjElement> projectiles, int count)
+        {
+            var proj_info = msg.m_proj_info;
+            foreach (var proj in projectiles)
             {
                 if (proj.m_alive)
                 {
@@ -53,14 +67,7 @@ namespace GameMod
                     count++;
                 }
             }
-
-            if (count == 0)
-                return;
-
-            msg.m_num_proj_info = count;
-            foreach (var conn in NetworkServer.connections)
-                if (conn != null && MPTweaks.ClientHasNetVersion(conn.connectionId, MPCreeperSync.NET_VERSION_CREEPER_SYNC))
-                    conn.SendByChannel(MessageTypes.MsgCreeperSync, msg, 3); // channel 3 has QosType.StateUpdate
+            return count;
         }
 
         static void OnCreeperSyncMsg(NetworkMessage msg)
