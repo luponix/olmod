@@ -704,7 +704,6 @@ namespace GameMod.Replay
 
         private const int SELECTION_RESUME = 0;
         private const int SELECTION_QUIT = 10;
-        private const int SELECTION_CANCEL = 100;
 
         internal static bool DrawPauseMenuPrefix(UIElement __instance)
         {
@@ -715,26 +714,24 @@ namespace GameMod.Replay
             UIManager.DrawQuadUI(new Vector2(0f, -20f), 300f, 240f, Color.black, 0.7f, 11);
 
             Vector2 position = __instance.m_position;
-            if (MenuManager.m_menu_micro_state == 0)
-            {
-                position.y = -80f;
-                __instance.DrawStringSmall(Loc.LS("REPLAY PAUSED"), position - Vector2.up * 46f,
-                    0.75f, StringOffset.CENTER, UIManager.m_col_ui5, 1f);
-                __instance.SelectAndDrawItem(Loc.LS("RESUME"), position, SELECTION_RESUME, false);
-                position.y += 62f;
-                __instance.SelectAndDrawItem(Loc.LS("EXIT REPLAY"), position, SELECTION_QUIT, false);
-            }
-            else
-            {
-                position.y = -62f;
-                __instance.DrawStringSmall(Loc.LS("ARE YOU SURE?"), position - Vector2.up * 40f,
-                    0.5f, StringOffset.CENTER, UIManager.m_col_ui1, 1f);
-                position.y += 62f;
-                __instance.SelectAndDrawItem(Loc.LS("QUIT"), position, SELECTION_RESUME, false);
-                position.y += 62f;
-                __instance.SelectAndDrawItem(Loc.LS("CANCEL"), position, SELECTION_CANCEL, false);
-            }
+            position.y = -80f;
+            __instance.DrawStringSmall(Loc.LS("REPLAY PAUSED"), position - Vector2.up * 46f,
+                0.75f, StringOffset.CENTER, UIManager.m_col_ui5, 1f);
+            __instance.SelectAndDrawItem(Loc.LS("RESUME"), position, SELECTION_RESUME, false);
+            position.y += 62f;
+            __instance.SelectAndDrawItem(Loc.LS("EXIT REPLAY"), position, SELECTION_QUIT, false);
             return false;
+        }
+
+        internal static void PausedUpdatePostfix(ref float menuStateTimer)
+        {
+            bool exitSelected = MenuManager.m_menu_sub_state == MenuSubState.ACTIVE && MenuManager.m_menu_micro_state == 1;
+            if (Session.Mode != SessionMode.Playback || !exitSelected)
+                return;
+            UIManager.DestroyAll();
+            GameplayManager.DoneLevel(GameplayManager.DoneReason.Quit);
+            menuStateTimer = 0f;
+            MenuManager.m_menu_sub_state = MenuSubState.BACK;
         }
 
         internal static bool CreateRestartGamePrefix()

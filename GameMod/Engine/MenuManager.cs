@@ -227,6 +227,15 @@ namespace GameMod.Hooks
         }
     }
 
+    [HarmonyPatch(typeof(MenuManager), "PausedUpdate")]
+    class Playback_PausedUpdate
+    {
+        static void Postfix(ref float ___m_menu_state_timer)
+        {
+            Playback.PausedUpdatePostfix(ref ___m_menu_state_timer);
+        }
+    }
+
     [HarmonyPatch(typeof(MenuManager), "ResumeFromPauseMenu")]
     class Menus_MenuManager_ResumeFromPauseMenu
     {
