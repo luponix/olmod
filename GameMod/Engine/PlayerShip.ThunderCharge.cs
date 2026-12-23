@@ -10,6 +10,9 @@ namespace GameMod.Overrides
         static readonly Func<PlayerShip, float> getThunderSoundTimer = EngineAccess.Getter<PlayerShip, float>("m_thunder_sound_timer");
         static readonly Action<PlayerShip, float> setThunderSoundTimer = EngineAccess.Setter<PlayerShip, float>("m_thunder_sound_timer");
 
+        const float ThunderShakeInterval = 1f / 60f;
+        static float thunderShakeTime;
+
         public static void ThunderCharge(PlayerShip ps)
         {
             if (!(ps.m_refire_time <= 0f))
@@ -53,10 +56,15 @@ namespace GameMod.Overrides
                 ps.c_lights[4].enabled = ps.m_light_tb_enabled;
             }
             ps.c_lights[4].intensity = Mathf.Min(ps.m_thunder_power, 1.25f) * UnityEngine.Random.Range(1.5f, 1.8f);
-            ps.c_player.PlayCameraShake(CameraShakeType.CHARGE_THUNDER, 0.1f + 0.5f * num2 * num * 100f, 0.8f);
-            if (!GameplayManager.IsMultiplayer)
+            thunderShakeTime += num;
+            while (thunderShakeTime >= ThunderShakeInterval)
             {
-                ps.c_rigidbody.AddTorque(UnityEngine.Random.onUnitSphere * (1f * num2 / 0.0166667f));
+                thunderShakeTime -= ThunderShakeInterval;
+                ps.c_player.PlayCameraShake(CameraShakeType.CHARGE_THUNDER, 0.1f + 0.5f * num2 * ThunderShakeInterval * 100f, 0.8f);
+                if (!GameplayManager.IsMultiplayer)
+                {
+                    ps.c_rigidbody.AddTorque(UnityEngine.Random.onUnitSphere * (0.5f * num2), ForceMode.Impulse);
+                }
             }
             setThunderSoundTimer(ps, getThunderSoundTimer(ps) - num);
             if (getThunderSoundTimer(ps) <= 0f)
