@@ -97,6 +97,7 @@ namespace GameMod.Replay
                 GameplayManager.m_game_type = GameType.MISSION;
 
                 GameplayManager.SwitchToMenu(MenuState.PLAY_GAME);
+                Application.runInBackground = true;
             }
             catch (Exception e)
             {
@@ -189,6 +190,7 @@ namespace GameMod.Replay
             SetAudioPaused(silent: false);
             SetSlowSpeedMute(false);
 
+            Application.runInBackground = GameManager.m_run_in_backgroud || GameplayManager.IsMultiplayer;
             GameManager.UnlockCursor();
             if (Session.Mode == SessionMode.Playback)
                 Session.Mode = SessionMode.Off;
