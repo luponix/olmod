@@ -158,7 +158,7 @@ namespace GameMod
             }
             if (LatencyTest.State == LatencyTest.Phase.Failed)
             {
-                uie.DrawStringSmall(Loc.LS(LatencyTest.Detail), new Vector2(right - 200f, y), 0.5f, StringOffset.RIGHT, UIManager.m_col_ui2, 1f);
+                uie.DrawStringSmall(Loc.LS(LatencyTest.Detail), new Vector2(right - 200f, y), 0.5f, StringOffset.RIGHT, UIManager.m_col_ui2, 1f, 900f);
                 uie.DrawStringSmall(Loc.LS("TEST FAILED"), new Vector2(right, y), 0.9f, StringOffset.RIGHT, Failed, 1f);
                 return;
             }

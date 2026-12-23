@@ -13,7 +13,7 @@ namespace GameMod
         {
             if (MPMatchTimeLimits.mms_match_time_limit == 0)
             {
-                __result = Loc.LS("NONE");
+                __result = Localization.LS("NO LIMIT", "NONE");
             }
             else
             {

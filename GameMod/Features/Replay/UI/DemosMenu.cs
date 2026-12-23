@@ -387,7 +387,7 @@ namespace GameMod.Replay
 
                 bool buttonsDisabled = selectedIndex < 0;
                 bool playDisabled = buttonsDisabled || !replays[selectedIndex].IsPlayable;
-                ui.SelectAndDrawItem(Loc.LS("PLAY"), new Vector2(detailX, actionY - 52f),
+                ui.SelectAndDrawItem(Localization.LS("PLAY DEMO", "PLAY"), new Vector2(detailX, actionY - 52f),
                     SEL_PLAY, playDisabled, itemScale, itemTextSize);
                 ui.SelectAndDrawItem(Loc.LS("BENCHMARK"), new Vector2(detailX, actionY),
                     SEL_BENCHMARK, playDisabled, itemScale, itemTextSize);

@@ -135,11 +135,11 @@ namespace GameMod
             position.y += 55f;
             uie.SelectAndDrawStringOptionItem(Loc.LS("TIME LIMIT"), position, 4, MenuManager.GetMMSTimeLimit());
             position.y += 55f;
-            uie.SelectAndDrawStringOptionItem(Loc.LS("SCORE LIMIT"), position, 5, MenuManager.GetMMSScoreLimit());
+            uie.SelectAndDrawStringOptionItem(Loc.LS("SCORE LIMIT"), position, 5, MenuManager.mms_score_limit <= 0 ? Localization.LS("NO LIMIT", "NONE") : MenuManager.GetMMSScoreLimit());
             position.y += 55f;
             if (MenuManager.mms_mode == ExtMatchMode.RACE)
             {
-                string lapLimit = ExtMenuManager.mms_ext_lap_limit == 0 ? Loc.LS("NONE") : ExtMenuManager.mms_ext_lap_limit.ToString();
+                string lapLimit = ExtMenuManager.mms_ext_lap_limit == 0 ? Localization.LS("NO LIMIT", "NONE") : ExtMenuManager.mms_ext_lap_limit.ToString();
                 uie.SelectAndDrawStringOptionItem(Loc.LS("LAP LIMIT"), position, 10, lapLimit);
             }
             position.y += 55f;

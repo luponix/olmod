@@ -285,7 +285,7 @@ namespace GameMod.Replay
 
             ui.DrawSmallItem("- 5s", new Vector2(SKIP_BACK_X, buttonRowY),
                 hovered == BarButton.SkipBack, false, SKIP_HALF_WIDTH / SMALL_ITEM_HALF_WIDTH, BUTTON_TEXT_SIZE);
-            ui.DrawSmallItem(Loc.LS(Playback.Paused ? "PLAY" : "PAUSE"), new Vector2(PLAY_PAUSE_X, buttonRowY),
+            ui.DrawSmallItem(Playback.Paused ? Localization.LS("PLAY DEMO", "PLAY") : Loc.LS("PAUSE"), new Vector2(PLAY_PAUSE_X, buttonRowY),
                 hovered == BarButton.PlayPause, false, PLAY_PAUSE_HALF_WIDTH / SMALL_ITEM_HALF_WIDTH, BUTTON_TEXT_SIZE);
             ui.DrawSmallItem("+ 5s", new Vector2(SKIP_FORWARD_X, buttonRowY),
                 hovered == BarButton.SkipForward, false, SKIP_HALF_WIDTH / SMALL_ITEM_HALF_WIDTH, BUTTON_TEXT_SIZE);

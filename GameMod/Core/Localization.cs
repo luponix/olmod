@@ -8,7 +8,8 @@ using UnityEngine;
 namespace GameMod
 {
     // Loc.LS only knows the game's baked keys and returns any other key unchanged, so olmod
-    // adds its own "ENGLISH KEY<TAB>TRANSLATION" lines to that table. Engine keys win.
+    // adds its own "ENGLISH KEY<TAB>TRANSLATION" lines to that table. They win over the
+    // game's own text, so a language file can also correct it.
     static class Localization
     {
         private static readonly FieldInfo locStringsField = AccessTools.Field(typeof(Loc), "m_strings");
@@ -22,16 +23,18 @@ namespace GameMod
             var olmodStrings = new Dictionary<string, string>();
             ReadEmbeddedFile(code, olmodStrings);
             ReadOverrideFile(code, olmodStrings);
-            int added = 0;
             foreach (var entry in olmodStrings)
-            {
-                if (locStrings.ContainsKey(entry.Key))
-                    continue;
-                locStrings.Add(entry.Key, entry.Value);
-                added++;
-            }
+                locStrings[entry.Key] = entry.Value;
             if (olmodStrings.Count > 0)
-                Debug.LogFormat("[Loc] added {0} of {1} olmod strings for language {2}", added, olmodStrings.Count, code);
+                Debug.LogFormat("[Loc] added {0} olmod strings for language {1}", olmodStrings.Count, code);
+        }
+
+        // For an English word that needs another translation in this place: contextKey is
+        // never displayed, a language without a line for it shows the translation of key.
+        public static string LS(string contextKey, string key)
+        {
+            string text = Loc.LS(contextKey);
+            return text == contextKey ? Loc.LS(key) : text;
         }
 
         private static void ReadEmbeddedFile(string code, Dictionary<string, string> olmodStrings)
