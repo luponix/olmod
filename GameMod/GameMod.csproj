@@ -128,6 +128,7 @@
     <Compile Include="Core\OlmodVersion.cs" />
     <Compile Include="Core\Prefs.cs" />
     <Compile Include="Core\PresetData.cs" />
+    <Compile Include="Core\SharedMessage.cs" />
     <Compile Include="Core\SignedIndex.cs" />
     <Compile Include="Core\Tweaks.cs" />
     <Compile Include="Core\UnixFile.cs" />
@@ -198,6 +199,7 @@
     <Compile Include="Engine\RobotMatcen.cs" />
     <Compile Include="Engine\SaveLoad.cs" />
     <Compile Include="Engine\Server.cs" />
+    <Compile Include="Engine\SmoothSync.SendStateToNonOwners.cs" />
     <Compile Include="Engine\SmoothSync.cs" />
     <Compile Include="Engine\State.cs" />
     <Compile Include="Engine\StringParse.cs" />

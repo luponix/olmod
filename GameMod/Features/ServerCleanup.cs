@@ -38,6 +38,7 @@ namespace GameMod {
         internal static bool SkipUIMesh = true;
         internal static bool SkipItemVisuals = true;
         internal static bool SkipLocalInput = true;
+        internal static bool SerializePerClient = false;
         static readonly List<Light> disabledLights = new List<Light>();
 
         internal static bool DrawsVisuals() {
@@ -51,6 +52,7 @@ namespace GameMod {
             uConsole.RegisterCommand("server_ui_mesh", "Dedicated server: 0 uploads no UI meshes (default), 1 uploads them on each frame like a client", CmdServerUIMesh);
             uConsole.RegisterCommand("server_items", "Dedicated server: 0 lets items sleep, without spin and light fade (default), 1 updates them like a client", CmdServerItems);
             uConsole.RegisterCommand("server_local_input", "Dedicated server: 0 reads no local input devices and scans no sound slots (default), 1 does it like a client", CmdServerLocalInput);
+            uConsole.RegisterCommand("server_serialize_per_client", "Server: 0 writes each snapshot, fire and item message once for all clients (default), 1 writes it again for each client", CmdServerSerializePerClient);
         }
 
         static void CmdServerVisuals() {
@@ -120,6 +122,11 @@ namespace GameMod {
                     cooldowns[i] -= elapsed;
                 }
             }
+        }
+
+        static void CmdServerSerializePerClient() {
+            SerializePerClient = uConsole.GetInt() != 0;
+            Debug.LogFormat("[Server] serialize_per_client={0}", SerializePerClient ? 1 : 0);
         }
 
         internal static bool SimulatesLights() {
