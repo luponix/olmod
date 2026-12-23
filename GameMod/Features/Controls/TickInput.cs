@@ -1,4 +1,5 @@
 using System;
+using GameMod.Core;
 using Overload;
 using UnityEngine;
 
@@ -16,6 +17,10 @@ namespace GameMod
         static readonly int[] tickCounts = new int[ControlsExt.MAX_ARRAY_SIZE];
         static int frameReadBeforeTick = -1;
 
+        static readonly Action<Rewired.InputManager_Base> pollJoysticks =
+            EngineAccess.Method<Action<Rewired.InputManager_Base>>(typeof(Rewired.InputManager_Base), "Update");
+        static Rewired.InputManager_Base joystickManager;
+
         static bool ShipHasControls
         {
             get
@@ -31,6 +36,8 @@ namespace GameMod
                 || MPInstareap.IsActive || MPObserver.Enabled)
                 return;
 
+            if (joystickManager != null)
+                pollJoysticks(joystickManager);
             Controls.UpdateDevice();
             Controls.MouseAimCache();
             frameReadBeforeTick = Time.frameCount;
@@ -39,6 +46,12 @@ namespace GameMod
         internal static bool ShouldReadThisFrame()
         {
             return Time.frameCount != frameReadBeforeTick;
+        }
+
+        internal static bool ShouldPollJoysticks(Rewired.InputManager_Base manager)
+        {
+            joystickManager = manager;
+            return ShouldReadThisFrame();
         }
 
         internal static void RememberPresses()
