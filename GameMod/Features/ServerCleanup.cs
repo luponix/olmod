@@ -34,6 +34,7 @@ namespace GameMod {
         internal static bool SkipVisuals = true;
         internal static bool SkipParticles = true;
         internal static bool SkipLights = true;
+        internal static bool SkipUIMesh = true;
         static readonly List<Light> disabledLights = new List<Light>();
 
         internal static bool DrawsVisuals() {
@@ -44,6 +45,7 @@ namespace GameMod {
             uConsole.RegisterCommand("server_visuals", "Dedicated server: 0 skips UI, effect mesh, ship material and lens flare work (default), 1 does it like a client", CmdServerVisuals);
             uConsole.RegisterCommand("server_particles", "Dedicated server: 0 plays no particle systems (default), 1 plays them like a client", CmdServerParticles);
             uConsole.RegisterCommand("server_lights", "Dedicated server: 0 turns off all scene lights and light flashes (default), 1 keeps them like a client", CmdServerLights);
+            uConsole.RegisterCommand("server_ui_mesh", "Dedicated server: 0 uploads no UI meshes (default), 1 uploads them on each frame like a client", CmdServerUIMesh);
         }
 
         static void CmdServerVisuals() {
@@ -69,6 +71,15 @@ namespace GameMod {
                 disabledLights.Clear();
             }
             Debug.LogFormat("[Server] lights={0}", SkipLights ? 0 : 1);
+        }
+
+        static void CmdServerUIMesh() {
+            SkipUIMesh = uConsole.GetInt() == 0;
+            Debug.LogFormat("[Server] ui_mesh={0}", SkipUIMesh ? 0 : 1);
+        }
+
+        internal static bool UploadsUIMesh() {
+            return !SkipUIMesh || !GameplayManager.IsDedicatedServer();
         }
 
         internal static bool SimulatesLights() {

@@ -217,6 +217,7 @@
     <Compile Include="Engine\UIManager.Draw.cs" />
     <Compile Include="Engine\UIManager.cs" />
     <Compile Include="Engine\UnityAudio.cs" />
+    <Compile Include="Engine\UnityRenderLayer.cs" />
     <Compile Include="Engine\UpdateDynamicManager.cs" />
     <Compile Include="Engine\UserLevelLoader.cs" />
     <Compile Include="Engine\Viewer.cs" />
