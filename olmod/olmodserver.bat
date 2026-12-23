@@ -1,1 +1,1 @@
-"olmod" -nographics -batchmode
+"olmod" -nographics -batchmode -worker-cpus 2

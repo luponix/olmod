@@ -1,1 +1,1 @@
-"olmod" -nographics -batchmode -internet
+"olmod" -nographics -batchmode -internet -worker-cpus 2
