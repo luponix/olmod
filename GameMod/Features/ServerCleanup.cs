@@ -32,6 +32,7 @@ namespace GameMod {
         */
 
         internal static bool SkipVisuals = true;
+        internal static bool SkipParticles = true;
 
         internal static bool DrawsVisuals() {
             return !SkipVisuals || !GameplayManager.IsDedicatedServer();
@@ -39,11 +40,44 @@ namespace GameMod {
 
         internal static void RegisterCommands() {
             uConsole.RegisterCommand("server_visuals", "Dedicated server: 0 skips UI, effect mesh, ship material and lens flare work (default), 1 does it like a client", CmdServerVisuals);
+            uConsole.RegisterCommand("server_particles", "Dedicated server: 0 plays no particle systems (default), 1 plays them like a client", CmdServerParticles);
         }
 
         static void CmdServerVisuals() {
             SkipVisuals = uConsole.GetInt() == 0;
             Debug.LogFormat("[Server] visuals={0}", SkipVisuals ? 0 : 1);
+        }
+
+        static void CmdServerParticles() {
+            SkipParticles = uConsole.GetInt() == 0;
+            Debug.LogFormat("[Server] particles={0}", SkipParticles ? 0 : 1);
+        }
+
+        internal static bool SimulatesParticles() {
+            return !SkipParticles || !GameplayManager.IsDedicatedServer();
+        }
+
+        internal static bool PlayParticleElement(bool exp_ignore, GameObject go, ParticleSystem[] systems, Explosion exp, ExplosionLite exp_lite, Robot robot, ref bool alive) {
+            if (SimulatesParticles()) {
+                return true;
+            }
+            alive = true;
+            go.SetActive(true);
+            foreach (ParticleSystem system in systems) {
+                system.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+            }
+            if (!exp_ignore) {
+                if (exp) {
+                    exp.ParticleBegin(robot);
+                } else if (exp_lite) {
+                    exp_lite.ParticleBegin();
+                }
+            } else if (exp) {
+                exp.CreateFlash();
+            } else if (exp_lite) {
+                exp_lite.CreateFlash();
+            }
+            return false;
         }
 
         internal static bool SuppressAudioSlot(ref int __result) {
