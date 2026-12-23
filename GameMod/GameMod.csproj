@@ -287,6 +287,7 @@
     <Compile Include="Features\Doors.cs" />
     <Compile Include="Features\DownloadLevel\DownloadLevel.cs" />
     <Compile Include="Features\DownloadLevel\DownloadLevelAlgorithm.cs" />
+    <Compile Include="Features\EarlyRespawn.cs" />
     <Compile Include="Features\EnhancedFirePacket.cs" />
     <Compile Include="Features\ErrorSmoothing.cs" />
     <Compile Include="Features\ExitCutscene.cs" />
