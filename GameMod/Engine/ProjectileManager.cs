@@ -17,6 +17,15 @@ namespace GameMod.Hooks
         }
     }
 
+    [HarmonyPatch(typeof(ProjectileManager), "CreateNewProjElement")]
+    class ServerCleanup_ProjectileManager_CreateNewProjElement
+    {
+        static void Postfix(ProjElement __result)
+        {
+            ServerCleanup.TurnOffRenderers(__result.c_go);
+        }
+    }
+
     [HarmonyPatch(typeof(ProjectileManager), "ExplodePlayerDetonators")]
     class MPSniperPacketsExplodePlayerDetonators
     {

@@ -38,8 +38,10 @@ namespace GameMod {
         internal static bool SkipUIMesh = true;
         internal static bool SkipItemVisuals = true;
         internal static bool SkipLocalInput = true;
+        internal static bool SkipRenderers = true;
         internal static bool SerializePerClient = false;
         static readonly List<Light> disabledLights = new List<Light>();
+        static readonly List<Renderer> disabledRenderers = new List<Renderer>();
 
         internal static bool DrawsVisuals() {
             return !SkipVisuals || !GameplayManager.IsDedicatedServer();
@@ -52,6 +54,7 @@ namespace GameMod {
             uConsole.RegisterCommand("server_ui_mesh", "Dedicated server: 0 uploads no UI meshes (default), 1 uploads them on each frame like a client", CmdServerUIMesh);
             uConsole.RegisterCommand("server_items", "Dedicated server: 0 lets items sleep, without spin and light fade (default), 1 updates them like a client", CmdServerItems);
             uConsole.RegisterCommand("server_local_input", "Dedicated server: 0 reads no local input devices and scans no sound slots (default), 1 does it like a client", CmdServerLocalInput);
+            uConsole.RegisterCommand("server_renderers", "Dedicated server: 0 disables the renderers of ships, items and projectiles (default), 1 keeps them like a client", CmdServerRenderers);
             uConsole.RegisterCommand("server_serialize_per_client", "Server: 0 writes each snapshot, fire and item message once for all clients (default), 1 writes it again for each client", CmdServerSerializePerClient);
         }
 
@@ -127,6 +130,51 @@ namespace GameMod {
         static void CmdServerSerializePerClient() {
             SerializePerClient = uConsole.GetInt() != 0;
             Debug.LogFormat("[Server] serialize_per_client={0}", SerializePerClient ? 1 : 0);
+        }
+
+        static void CmdServerRenderers() {
+            SkipRenderers = uConsole.GetInt() == 0;
+            if (SkipRenderers) {
+                foreach (PlayerShip ship in Resources.FindObjectsOfTypeAll<PlayerShip>()) {
+                    TurnOffSceneRenderers(ship.gameObject);
+                }
+                foreach (Item item in Resources.FindObjectsOfTypeAll<Item>()) {
+                    TurnOffSceneRenderers(item.gameObject);
+                }
+                foreach (Projectile projectile in Resources.FindObjectsOfTypeAll<Projectile>()) {
+                    TurnOffSceneRenderers(projectile.gameObject);
+                }
+            } else {
+                foreach (Renderer renderer in disabledRenderers) {
+                    if (renderer != null) {
+                        renderer.enabled = true;
+                    }
+                }
+                disabledRenderers.Clear();
+            }
+            Debug.LogFormat("[Server] renderers={0}", SkipRenderers ? 0 : 1);
+        }
+
+        static void TurnOffSceneRenderers(GameObject go) {
+            if (go.scene.IsValid()) {
+                TurnOffRenderers(go);
+            }
+        }
+
+        internal static void TurnOffRenderers(GameObject go) {
+            if (!SkipRenderers || !GameplayManager.IsDedicatedServer()) {
+                return;
+            }
+            foreach (Renderer renderer in go.GetComponentsInChildren<Renderer>(true)) {
+                if (renderer.enabled) {
+                    renderer.enabled = false;
+                    disabledRenderers.Add(renderer);
+                }
+            }
+        }
+
+        internal static void ForgetDestroyedRenderers() {
+            disabledRenderers.RemoveAll(renderer => renderer == null);
         }
 
         internal static bool SimulatesLights() {

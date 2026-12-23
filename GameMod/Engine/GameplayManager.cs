@@ -80,6 +80,7 @@ namespace GameMod.Hooks
         static void Postfix()
         {
             ServerCleanup.DisableSceneLights();
+            ServerCleanup.ForgetDestroyedRenderers();
         }
     }
 
