@@ -404,6 +404,7 @@ namespace GameMod
 			if (player.m_InputToProcessOnServer.Count > 0 && player.m_server_input_primed && player.m_input_deficit < MissedFramesThreshold)
 			{
 				PlayerEncodedInputWithTick playerEncodedInputWithTick = player.m_InputToProcessOnServer.Dequeue();
+				InputReserve.Used(player, playerEncodedInputWithTick.m_tick);
 				player.m_updated_state.m_tick = playerEncodedInputWithTick.m_tick;
 				player.m_send_updated_state = true;
 				player.ApplyFixedUpdateInputMessage(playerEncodedInputWithTick.m_input);
@@ -415,6 +416,7 @@ namespace GameMod
 			{
 				player.PauseRigidBody();
 				GameMod.Bots.InputStats.Missed(player);
+				InputReserve.Missed(player);
 				player.m_input_deficit = Mathf.Clamp(++player.m_input_deficit, 0, 60); // reusing this to track missing frames so we can skip when needed to let the buffer refill
 
 				/*
@@ -487,6 +489,7 @@ namespace GameMod
 							continue;
 						}
 						PlayerEncodedInputWithTick playerEncodedInputWithTick = player2.m_InputToProcessOnServer.Dequeue();
+						InputReserve.Used(player2, playerEncodedInputWithTick.m_tick);
 
 						player2.m_updated_state.m_tick = playerEncodedInputWithTick.m_tick; // This is in ProcessCachedControlsRemote() -- I don't see a good reason why it shouldn't be here too
 						player2.m_send_updated_state = true; // same here ^^
@@ -500,6 +503,7 @@ namespace GameMod
 
 						player2.m_num_inputs_to_accelerate--;
 						GameMod.Bots.InputStats.CaughtUp(player2);
+						InputReserve.CaughtUp(player2);
 					}
 				}
 				Physics.Simulate(Time.fixedDeltaTime);

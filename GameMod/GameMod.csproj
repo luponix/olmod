@@ -303,6 +303,7 @@
     <Compile Include="Features\Hotkeys.cs" />
     <Compile Include="Features\IPLogging.cs" />
     <Compile Include="Features\ImpactMarks.cs" />
+    <Compile Include="Features\InputReserve.cs" />
     <Compile Include="Features\Instareap.cs" />
     <Compile Include="Features\Internet\Internet.cs" />
     <Compile Include="Features\Internet\LongPassword.cs" />

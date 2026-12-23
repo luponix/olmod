@@ -20,7 +20,7 @@ namespace GameMod.Bots
         static Counts humans = new Counts();
         static float windowEnd;
 
-        static bool IsBot(Player player)
+        public static bool IsBot(Player player)
         {
             return player.connectionToClient != null && Hosting.IsBot(player.connectionToClient.connectionId);
         }

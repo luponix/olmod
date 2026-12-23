@@ -86,6 +86,7 @@ namespace GameMod.Hooks
         static void Prefix()
         {
             PreTickRead.Read();
+            InputReserve.MarkTickStart();
         }
     }
 
