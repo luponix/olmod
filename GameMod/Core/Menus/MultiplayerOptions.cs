@@ -82,7 +82,11 @@ namespace GameMod {
                 case 2:
                     __instance.SelectAndDrawStringOptionItem(Loc.LS("LAG COMPENSATION"), position, 1, MPClientExtrapolation.GetMMSLagCompensation(), Loc.LS("ENABLE LAG COMPENSATION FOR MULTIPLAYER GAMES"), 1.5f, false);
                     position.y += 62f;
-                    __instance.SelectAndDrawStringOptionItem(Loc.LS("USE ADVANCED SETTINGS"), position, 2, MPClientExtrapolation.GetMMSLagCompensationAdvanced(), Loc.LS("SHOW ADVANCED SETTINGS TO FURTHER FINE TUNE YOUR LAG COMPENSATION"), 1.5f, false);
+                    position.x = -260f;
+                    __instance.SelectAndDrawStringOptionItem(Loc.LS("USE ADVANCED SETTINGS"), position, 2, MPClientExtrapolation.GetMMSLagCompensationAdvanced(), Loc.LS("SHOW ADVANCED SETTINGS TO FURTHER FINE TUNE YOUR LAG COMPENSATION"), 0.9f, false);
+                    position.x = 260f;
+                    __instance.SelectAndDrawStringOptionItem(Loc.LS("LIVE SHIP ROTATION"), position, 14, MPErrorSmoothingFix.LiveShipRotation ? Loc.LS("ON") : Loc.LS("OFF"), Loc.LS("SHOWS YOUR OWN TURNS ABOUT 17 MS EARLIER IN MULTIPLAYER. HAS NO EFFECT IN VR.") + Environment.NewLine + Loc.LS("THE VIEW CAN TURN SLIGHTLY TOO FAR WHEN YOU HIT SOMETHING OR STOP A FAST TURN"), 0.9f, false);
+                    position.x = 0f;
                     position.y += 62f;
                     //__instance.DrawTextLineSmall("WARNING: ONCE ON, TURNING OFF ADVANCED SETTINGS", position);
                     //position.y += 28f;
@@ -628,6 +632,10 @@ namespace GameMod {
                                         break;
                                     case 13:
                                         MPClientExtrapolation.mms_lag_compensation_rotation_strength = (MPClientExtrapolation.mms_lag_compensation_rotation_strength + 5 - UIManager.m_select_dir) % 5; // scroll it backwards
+                                        MenuManager.PlayCycleSound(1f, (float)UIManager.m_select_dir);
+                                        break;
+                                    case 14:
+                                        MPErrorSmoothingFix.LiveShipRotation = !MPErrorSmoothingFix.LiveShipRotation;
                                         MenuManager.PlayCycleSound(1f, (float)UIManager.m_select_dir);
                                         break;
                                 }
