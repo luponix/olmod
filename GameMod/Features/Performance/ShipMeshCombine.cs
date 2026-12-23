@@ -201,8 +201,6 @@ namespace GameMod.Perf
                 return;
 
             var mode = sources[0].shadowCastingMode;
-            if (RenderExperiments.ShipShadowsOff)
-                mode = UnityEngine.Rendering.ShadowCastingMode.Off;
 
             foreach (var kv in groups)
             {

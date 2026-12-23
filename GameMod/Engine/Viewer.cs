@@ -3,7 +3,6 @@ using GameMod.Logging;
 using HarmonyLib;
 using Overload;
 using GameMod.Logging;
-using GameMod.Perf;
 
 namespace GameMod.Hooks
 {
@@ -31,15 +30,6 @@ namespace GameMod.Hooks
         static void Postfix(DrunkBlur ___m_drunk_blur)
         {
             MPDamageEffects.ScaleDrunkBlur(___m_drunk_blur);
-        }
-    }
-
-    [HarmonyPatch(typeof(Viewer), "SetCameraGraphicsSettings")]
-    class Viewer_SetCameraGraphicsSettings
-    {
-        static void Postfix(Viewer __instance)
-        {
-            RenderExperiments.KeepBloomOff(__instance);
         }
     }
 }

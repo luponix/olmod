@@ -148,7 +148,6 @@
     <Compile Include="Engine\Item.cs" />
     <Compile Include="Engine\LevelData.cs" />
     <Compile Include="Engine\LevelInfo.cs" />
-    <Compile Include="Engine\LightManager.cs" />
     <Compile Include="Engine\Loc.cs" />
     <Compile Include="Engine\LocalLANHost.cs" />
     <Compile Include="Engine\MenuManager.ControlsOptionsUpdate.cs" />
@@ -348,10 +347,8 @@
     <Compile Include="Features\Performance\NetworkIdLookup.cs" />
     <Compile Include="Features\Performance\ParticleLifetime.cs" />
     <Compile Include="Features\Performance\RemoteThunderboltLight.cs" />
-    <Compile Include="Features\Performance\RenderExperiments.cs" />
     <Compile Include="Features\Performance\ShipEffectMesh.cs" />
     <Compile Include="Features\Performance\ShipGuiLayout.cs" />
-    <Compile Include="Features\Performance\ShipLightCull.cs" />
     <Compile Include="Features\Performance\ShipMeshCombine.cs" />
     <Compile Include="Features\Performance\SmoothStateReuse.cs" />
     <Compile Include="Features\Performance\TobiiStubGaze.cs" />

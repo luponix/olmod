@@ -44,7 +44,6 @@ namespace GameMod.Hooks
 
         static void Postfix(GameManager __instance)
         {
-            RenderExperiments.Tick();
             FramePacer.StartOnce();
             GcDeferral.Tick();
             LoadingScreenGui.Apply(__instance);

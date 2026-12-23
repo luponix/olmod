@@ -775,7 +775,6 @@ namespace GameMod.Hooks
         static void Postfix(PlayerShip __instance)
         {
             ShipGuiLayout.Apply(__instance);
-            ShipLightCull.InstallOnShip(__instance);
             ShipMeshCombine.Attach(__instance);
         }
     }
@@ -798,31 +797,12 @@ namespace GameMod.Hooks
         }
     }
 
-    [HarmonyPatch(typeof(PlayerShip), "RestoreLights")]
-    class PlayerShip_RestoreLights
-    {
-        static void Postfix(PlayerShip __instance)
-        {
-            ShipLightCull.Rearm(__instance);
-        }
-    }
-
-    [HarmonyPatch(typeof(PlayerShip), "SetCockpitVisibility")]
-    class PlayerShip_SetCockpitVisibility
-    {
-        static void Postfix(PlayerShip __instance)
-        {
-            RenderExperiments.KeepShipShadowsOff(__instance);
-        }
-    }
-
     [HarmonyPatch(typeof(PlayerShip), "SetCustomBody")]
     class PlayerShip_SetCustomBody
     {
         static void Postfix(PlayerShip __instance)
         {
             ShipMaterialLatch.Reopen(__instance);
-            RenderExperiments.KeepShipShadowsOff(__instance);
             ShipMeshCombine.Attach(__instance);
         }
     }
@@ -833,7 +813,6 @@ namespace GameMod.Hooks
         static void Postfix(PlayerShip __instance)
         {
             ShipMaterialLatch.Reopen(__instance);
-            RenderExperiments.KeepShipShadowsOff(__instance);
             ShipMeshCombine.Attach(__instance);
         }
     }

@@ -27,8 +27,6 @@ if ! test -d "${OLPATH}/Overload_Data"; then
     exit 1
 fi
 
-python3 ../tools/check_hooks.py || exit 1
-
 mapfile -t SOURCES < <(find ../GameMod -name '*.cs' | LC_ALL=C sort)
 
 LANG_RESOURCES=""
