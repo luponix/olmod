@@ -55,6 +55,9 @@ namespace GameMod {
                     if (pld.m_name.Length > 17) {     // at most 17 characters
                         pld.m_name = pld.m_name.Substring(0,17);
                     }
+                    if (!Bots.Hosting.IsBot(pld.m_id)) {
+                        pld.m_name = Bots.BotSettings.BotTag.Replace(pld.m_name, "");
+                    }
                     for (int i=0; i<pld.m_name.Length; i++) {
                         Char ch = pld.m_name[i];
                         if ((Char.IsWhiteSpace(ch) || Char.IsSeparator(ch)) && ch != ' ')  {

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using Newtonsoft.Json.Linq;
 using Overload;
 
@@ -104,6 +105,7 @@ namespace GameMod.Bots
         public const int MAX_NAME_LENGTH = 17 - 8;
         public const int MAX_PRESET_NAME_LENGTH = 16;
 
+        public static readonly Regex BotTag = new Regex(@"^(\[[0-9?]+\]\s*BOT(?!\p{L})\s*)+");
         public static readonly string[] TIER_FILES = { "trainee", "rookie", "hotshot", "ace", "insane", "brutal", "merciless", "nightmare" };
         public static readonly string[] TIER_NAMES = { "TRAINEE", "ROOKIE", "HOTSHOT", "ACE", "INSANE", "BRUTAL", "MERCILESS", "NIGHTMARE" };
 

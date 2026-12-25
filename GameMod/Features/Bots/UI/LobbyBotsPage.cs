@@ -1,5 +1,4 @@
 using System.Reflection;
-using System.Text.RegularExpressions;
 using Overload;
 using UnityEngine;
 
@@ -18,7 +17,6 @@ namespace GameMod.Bots
         const float BOX_HALF_HEIGHT = 175f;
         const float EDGE_HALF = 1.5f;
         const float FORM_TOP = -95f;
-        static readonly Regex botName = new Regex(@"^\[[0-9?]+\] BOT ");
         static readonly FieldInfo privateMatchDataField = typeof(NetworkMatch).GetField("m_private_data", BindingFlags.NonPublic | BindingFlags.Static);
 
         static BotSlot draft = new BotSlot { Name = string.Empty };
@@ -41,7 +39,7 @@ namespace GameMod.Bots
 
         public static bool IsBot(PlayerLobbyData player)
         {
-            return botName.IsMatch(player.m_name);
+            return BotSettings.BotTag.IsMatch(player.m_name);
         }
 
         public static void DrawOpenButton(UIElement uie)
