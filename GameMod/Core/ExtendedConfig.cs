@@ -233,6 +233,7 @@ namespace GameMod
             if (!copy_prefs && !copy_config)
             {
                 SetDefaultConfig();
+                ApplyConfigData();
                 unknown_sections = new List<string>();
             }
             SaveActivePilot();
