@@ -164,6 +164,7 @@
     <Compile Include="Engine\NetworkMatch.cs" />
     <Compile Include="Engine\NetworkMessageManager.cs" />
     <Compile Include="Engine\NetworkScene.cs" />
+    <Compile Include="Engine\NetworkServerSimple.cs" />
     <Compile Include="Engine\NetworkSim.cs" />
     <Compile Include="Engine\NetworkSpawnItem.cs" />
     <Compile Include="Engine\NetworkSpawnPlayer.cs" />
@@ -267,8 +268,10 @@
     <Compile Include="Features\Cloak.cs" />
     <Compile Include="Features\ColliderSwap.cs" />
     <Compile Include="Features\ColoredPlayerNames.cs" />
+    <Compile Include="Features\ConnectionDelays.cs" />
     <Compile Include="Features\Continue.cs" />
     <Compile Include="Features\Controls\Controllers.cs" />
+    <Compile Include="Features\Controls\TickInput.cs" />
     <Compile Include="Features\Controls\UI\JoystickCurveEditor.cs" />
     <Compile Include="Features\CrusherTrails.cs" />
     <Compile Include="Features\CustomDoorAutomap.cs" />
@@ -286,6 +289,7 @@
     <Compile Include="Features\Doors.cs" />
     <Compile Include="Features\DownloadLevel\DownloadLevel.cs" />
     <Compile Include="Features\DownloadLevel\DownloadLevelAlgorithm.cs" />
+    <Compile Include="Features\EarlyRespawn.cs" />
     <Compile Include="Features\EnhancedFirePacket.cs" />
     <Compile Include="Features\ErrorSmoothing.cs" />
     <Compile Include="Features\ExitCutscene.cs" />
@@ -299,6 +303,7 @@
     <Compile Include="Features\Hotkeys.cs" />
     <Compile Include="Features\IPLogging.cs" />
     <Compile Include="Features\ImpactMarks.cs" />
+    <Compile Include="Features\InputReserve.cs" />
     <Compile Include="Features\Instareap.cs" />
     <Compile Include="Features\Internet\Internet.cs" />
     <Compile Include="Features\Internet\LongPassword.cs" />
@@ -361,6 +366,7 @@
     <Compile Include="Features\Performance\TobiiStubGaze.cs" />
     <Compile Include="Features\PickupCheck.cs" />
     <Compile Include="Features\PostgameSuper.cs" />
+    <Compile Include="Features\PreTickRead.cs" />
     <Compile Include="Features\PrevWeapon.cs" />
     <Compile Include="Features\Primaries.cs" />
     <Compile Include="Features\Profiler.cs" />

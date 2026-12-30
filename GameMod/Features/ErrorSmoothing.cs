@@ -14,6 +14,19 @@ namespace GameMod
         private static bool targetTransformOverridden = false;
         private static Transform targetTransformNode = null;
 
+        private const float MaxPredictionErrorDegrees = 10f;
+
+        public static bool LiveShipRotation = false;
+        private static Quaternion lastPredictedRotation = Quaternion.identity;
+        private static Quaternion predictedRotation = Quaternion.identity;
+        private static Quaternion? drawnRotation = null;
+        private static Quaternion tickRotation = Quaternion.identity;
+
+        private static bool UsesLiveRotation
+        {
+            get { return LiveShipRotation && !GameplayManager.VRActive && MPSniperPackets.enabled; }
+        }
+
         /* These were for debugging only
         private static int hackIsEnabled = 0;
 
@@ -66,6 +79,7 @@ namespace GameMod
                 GameManager.m_local_player.c_player_ship.c_rigidbody.interpolation = RigidbodyInterpolation.None;
                 currPosition = targetTransformNode.position;
                 currRotation = targetTransformNode.rotation;
+                predictedRotation = currRotation;
             }
         }
 
@@ -87,7 +101,9 @@ namespace GameMod
             // interpolate the position
             float fract = (Time.time - Time.fixedTime) / Time.fixedDeltaTime;
             targetTransformNode.position = Vector3.LerpUnclamped(lastPosition, currPosition, fract);
-            targetTransformNode.rotation = Quaternion.SlerpUnclamped(lastRotation, currRotation, fract);
+            targetTransformNode.rotation = UsesLiveRotation
+                ? Quaternion.SlerpUnclamped(lastPredictedRotation, predictedRotation, fract)
+                : Quaternion.SlerpUnclamped(lastRotation, currRotation, fract);
 
             // mark the transformation as overridden
             targetTransformOverridden = true;
@@ -100,6 +116,10 @@ namespace GameMod
             {
                 if (targetTransformNode != null)
                 {
+                    if (UsesLiveRotation)
+                    {
+                        drawnRotation = targetTransformNode.localRotation;
+                    }
                     targetTransformNode.position = currPosition;
                     targetTransformNode.rotation = currRotation;
                 }
@@ -113,8 +133,45 @@ namespace GameMod
             undoTransformOverride();
         }
 
+        private static void PredictNextRotation()
+        {
+            Vector3 turnRate = GameManager.m_local_player.c_player_ship.c_rigidbody.angularVelocity;
+            bool teleported = Quaternion.Angle(predictedRotation, currRotation) > MaxPredictionErrorDegrees;
+            lastPredictedRotation = teleported ? currRotation : predictedRotation;
+            predictedRotation = Quaternion.AngleAxis(turnRate.magnitude * Mathf.Rad2Deg * Time.fixedDeltaTime, turnRate) * currRotation;
+        }
+
+        internal static void AimAtDrawnRotation(PlayerShip ship)
+        {
+            if (drawnRotation.HasValue && ship.isLocalPlayer)
+            {
+                tickRotation = ship.c_transform.localRotation;
+                ship.c_transform.localRotation = drawnRotation.Value;
+                ship.CacheOrientationVectors();
+            }
+        }
+
+        internal static void RestoreTickRotation(PlayerShip ship)
+        {
+            if (drawnRotation.HasValue && ship.isLocalPlayer)
+            {
+                ship.c_transform.localRotation = tickRotation;
+                ship.CacheOrientationVectors();
+            }
+        }
+
+        internal static void CmdLiveShipRotation()
+        {
+            if (uConsole.GetNumParameters() > 0)
+            {
+                LiveShipRotation = uConsole.GetInt() != 0;
+            }
+            uConsole.Log("live_ship_rotation " + (LiveShipRotation ? "1" : "0"));
+        }
+
         internal static void AfterFixedUpdate()
         {
+            drawnRotation = null;
             // only on the Client, in Multiplayer, in an active game, not during death or death roll or pregame:
             if (!Server.IsActive() && GameplayManager.IsMultiplayerActive && NetworkMatch.InGameplay() && !GameManager.m_local_player.c_player_ship.m_dying && !GameManager.m_local_player.c_player_ship.m_dead && !GameManager.m_local_player.m_pregame && !MPObserver.Enabled)
             {
@@ -128,6 +185,7 @@ namespace GameMod
                 {
                     currPosition = targetTransformNode.position;
                     currRotation = targetTransformNode.rotation;
+                    PredictNextRotation();
                 }
             }
             else if (doManualInterpolation)

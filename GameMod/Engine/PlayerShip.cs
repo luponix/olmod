@@ -480,6 +480,24 @@ namespace GameMod.Hooks
         }
     }
 
+    [HarmonyPatch(typeof(PlayerShip), "ProcessFiringControls")]
+    internal class MPErrorSmoothingFix_ProcessFiringControls
+    {
+        private static void Prefix(PlayerShip __instance)
+        {
+            MPErrorSmoothingFix.AimAtDrawnRotation(__instance);
+        }
+    }
+
+    [HarmonyPatch(typeof(PlayerShip), "ProcessFlareAndHeadlightControls")]
+    internal class MPErrorSmoothingFix_ProcessFlareAndHeadlightControls
+    {
+        private static void Postfix(PlayerShip __instance)
+        {
+            MPErrorSmoothingFix.RestoreTickRotation(__instance);
+        }
+    }
+
     [HarmonyPatch(typeof(PlayerShip), "ApplyDamage")]
     internal class LogOnDamage
     {
@@ -885,6 +903,33 @@ namespace GameMod.Hooks
         static bool Prefix()
         {
             return ServerCleanup.DrawsVisuals();
+        }
+    }
+
+    [HarmonyPatch(typeof(PlayerShip), "DrawEffectMesh")]
+    class ShipPrediction_PlayerShip_DrawEffectMesh
+    {
+        static void Postfix(PlayerShip __instance)
+        {
+            MPClientExtrapolation.MarkOverlay(__instance);
+        }
+    }
+
+    [HarmonyPatch(typeof(PlayerShip), "DrawSpawnMesh")]
+    class ShipPrediction_PlayerShip_DrawSpawnMesh
+    {
+        static void Postfix(PlayerShip __instance)
+        {
+            MPClientExtrapolation.MarkOverlay(__instance);
+        }
+    }
+
+    [HarmonyPatch(typeof(PlayerShip), "DrawEffectMeshWeapon")]
+    class ShipPrediction_PlayerShip_DrawEffectMeshWeapon
+    {
+        static void Postfix(PlayerShip __instance)
+        {
+            MPClientExtrapolation.MarkOverlay(__instance);
         }
     }
 }

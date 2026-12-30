@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Linq;
 using Overload;
 using UnityEngine;
@@ -8,25 +7,27 @@ namespace GameMod.Bots
     static class InputStats
     {
         const float WINDOW = 30f;
+        public const int MIN_HUMANS = 4;
 
         class Counts
         {
-            public string Name;
             public int Starved;
             public int Skipped;
             public int CaughtUp;
         }
 
-        static readonly Dictionary<Player, Counts> counts = new Dictionary<Player, Counts>();
+        static Counts bots = new Counts();
+        static Counts humans = new Counts();
         static float windowEnd;
+
+        public static bool IsBot(Player player)
+        {
+            return player.connectionToClient != null && Hosting.IsBot(player.connectionToClient.connectionId);
+        }
 
         static Counts For(Player player)
         {
-            Counts entry;
-            if (!counts.TryGetValue(player, out entry))
-                counts[player] = entry = new Counts();
-            entry.Name = player.m_mp_name;
-            return entry;
+            return IsBot(player) ? bots : humans;
         }
 
         public static void Missed(Player player)
@@ -50,10 +51,18 @@ namespace GameMod.Bots
             if (Time.unscaledTime < windowEnd)
                 return;
             windowEnd = Time.unscaledTime + WINDOW;
-            foreach (Counts entry in counts.Values.Where(c => c.Starved + c.Skipped + c.CaughtUp > 0))
+            Write("all bots", bots);
+            if (Overload.NetworkManager.m_Players.Count(p => p.m_server_tick >= 0 && !IsBot(p)) >= MIN_HUMANS)
+                Write("all humans", humans);
+            bots = new Counts();
+            humans = new Counts();
+        }
+
+        static void Write(string group, Counts sum)
+        {
+            if (sum.Starved + sum.Skipped + sum.CaughtUp > 0)
                 Debug.LogFormat("[Bots] input {0:0} s: {1} starved {2}, skipped {3}, caught up {4}",
-                    WINDOW, entry.Name, entry.Starved, entry.Skipped, entry.CaughtUp);
-            counts.Clear();
+                    WINDOW, group, sum.Starved, sum.Skipped, sum.CaughtUp);
         }
     }
 }

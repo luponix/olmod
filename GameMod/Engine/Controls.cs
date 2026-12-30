@@ -140,4 +140,27 @@ namespace GameMod.Hooks
             MenuDriver.InjectPress();
         }
     }
+
+    [HarmonyPatch(typeof(Controls), "UpdateDevice")]
+    class TickInput_Controls_UpdateDevice
+    {
+        static bool Prefix()
+        {
+            return TickInput.ShouldReadThisFrame();
+        }
+
+        static void Postfix()
+        {
+            TickInput.RememberPresses();
+        }
+    }
+
+    [HarmonyPatch(typeof(Controls), "MouseAimCache")]
+    class TickInput_Controls_MouseAimCache
+    {
+        static bool Prefix()
+        {
+            return TickInput.ShouldReadThisFrame();
+        }
+    }
 }

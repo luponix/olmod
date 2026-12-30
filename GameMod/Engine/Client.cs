@@ -27,6 +27,15 @@ namespace GameMod.Hooks
     }
 
     [HarmonyPatch(typeof(Client), "OnRespawnMsg")]
+    class EarlyRespawn_Client_OnRespawnMsg
+    {
+        static void Prefix(NetworkMessage msg)
+        {
+            EarlyRespawn.CloseDeathMenu(msg);
+        }
+    }
+
+    [HarmonyPatch(typeof(Client), "OnRespawnMsg")]
     internal class MPLoadouts_Client_OnRespawnMsg
     {
         static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> codes)

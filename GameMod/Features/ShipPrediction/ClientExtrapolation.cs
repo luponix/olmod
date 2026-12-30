@@ -257,12 +257,29 @@ namespace GameMod {
         // called per frame
         internal static bool BeforeInterpolateRemotePlayers() {
             // This function is called once per frame from Client.Update()
+            shipsWithOverlay.Clear();
+            PlaceRemoteShips();
+            return false;
+        }
+
+        static void PlaceRemoteShips() {
             if (Overload.NetworkManager.IsServer() || (NetworkMatch.m_match_state != MatchState.PLAYING && NetworkMatch.m_match_state != MatchState.POSTGAME))  {
                 // no need to move ships around
-                return false;
+                return;
             }
             MPClientShipReckoning.updatePlayerPositions();
-            return false;
+        }
+
+        internal static readonly HashSet<PlayerShip> shipsWithOverlay = new HashSet<PlayerShip>();
+
+        internal static void MarkOverlay(PlayerShip ship) {
+            shipsWithOverlay.Add(ship);
+        }
+
+        internal static void PlaceSnapshotOfThisFrame() {
+            if (MPClientShipReckoning.HasNewSnapshot && mms_lag_compensation_prediction_mode != 3 && !MPObserver.Enabled) {
+                PlaceRemoteShips();
+            }
         }
 
         // called per physics update
@@ -303,6 +320,7 @@ namespace GameMod {
         private static float m_last_message_time = -1.0f;           // OUR time when we first saw the latest message
         private static float m_last_message_server_time = -1.0f;    // the SERVER's timestamp of the latest message
         private static int m_unsynced_messages_count = 0;           // number of new messages since the last time ResyncTime() was called
+        internal static bool HasNewSnapshot { get { return m_unsynced_messages_count > 0; } }
         private static object m_last_messages_lock = new object();  // lock used to guard access to buffer contents AND m_last_update_time
         private static readonly NewPlayerSnapshotToClientMessage[] m_received_messages = {
             new NewPlayerSnapshotToClientMessage(), new NewPlayerSnapshotToClientMessage(), new NewPlayerSnapshotToClientMessage(),
@@ -850,7 +868,7 @@ namespace GameMod {
             // actually apply the operation to each player
             foreach (Player player in Overload.NetworkManager.m_Players)
             {
-                if (player != null && !player.isLocalPlayer && !player.m_spectator && m_last_messages_ring_count > 3) // wait until the ring is full before actually doing anything since we need multiple snapshots
+                if (player != null && !player.isLocalPlayer && !player.m_spectator && player.c_player_ship.m_initialized && m_last_messages_ring_count > 3 && !MPClientExtrapolation.shipsWithOverlay.Contains(player.c_player_ship)) // wait until the ring is full before actually doing anything since we need multiple snapshots
                 {
                     // do the actual interpolation or extrapolation, as calculated above
                     if (do_interpolation)

@@ -63,6 +63,11 @@ namespace GameMod.Hooks
     [HarmonyPatch(typeof(GameManager), "LateUpdate")]
     class GameManager_LateUpdate
     {
+        static void Prefix()
+        {
+            MPClientExtrapolation.PlaceSnapshotOfThisFrame();
+        }
+
         static void Postfix()
         {
             RearView.FlushImageLayer();
@@ -72,6 +77,17 @@ namespace GameMod.Hooks
             MapView.Draw();
             ShipParticleCull.Tick();
             MenuDriver.Tick();
+        }
+    }
+
+    [HarmonyPatch(typeof(GameManager), "FixedUpdate")]
+    class GameManager_FixedUpdate
+    {
+        static void Prefix()
+        {
+            PreTickRead.Read();
+            InputReserve.MarkTickStart();
+            TickInput.ReadBeforeTick();
         }
     }
 

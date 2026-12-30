@@ -44,4 +44,13 @@ namespace GameMod.Hooks
             return MPInstareap.NetworkSpawnPlayerStartSpawnInvulPrefix(player);
         }
     }
+
+    [HarmonyPatch(typeof(NetworkSpawnPlayer), "DeadUpdate")]
+    class EarlyRespawn_NetworkSpawnPlayer_DeadUpdate
+    {
+        static void Prefix(PlayerShip player_ship)
+        {
+            EarlyRespawn.SendReadyEarly(player_ship);
+        }
+    }
 }

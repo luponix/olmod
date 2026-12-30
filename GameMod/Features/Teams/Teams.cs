@@ -1322,12 +1322,16 @@ namespace GameMod
         public static void DoChangeTeam(MPTeams.ChangeTeamMessage msg)
         {
             var targetPlayer = Overload.NetworkManager.m_Players.FirstOrDefault(x => x.netId == msg.netId);
+            if (targetPlayer == null)
+                return;
+            var targetLobbyData = NetworkMatch.m_players.FirstOrDefault(x => x.Value.m_name == targetPlayer.m_mp_name).Value;
+            if (targetLobbyData == null)
+                return;
 
             ServerStatLog.AddTeamChange(targetPlayer, msg.newTeam);
             targetPlayer.Networkm_mp_team = msg.newTeam;
 
             // Also need to set the Lobby data as it gets used for things like tracker stats
-            var targetLobbyData = NetworkMatch.m_players.FirstOrDefault(x => x.Value.m_name == targetPlayer.m_mp_name).Value;
             targetLobbyData.m_team = msg.newTeam;
 
             // CTF behavior, need to account for flag carrier switching
