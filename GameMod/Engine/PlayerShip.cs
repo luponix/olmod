@@ -95,14 +95,14 @@ namespace GameMod.Hooks
     class Postgame_PlayerShip_ApplyDamage
     {
         [HarmonyPriority(Priority.First)]
-        static void Prefix(out bool __state)
+        static void Prefix(PlayerShip __instance, out Postgame.DamageWindow __state)
         {
-            __state = Postgame.UnlockDamage();
+            __state = Postgame.OpenDamageWindow(__instance);
         }
 
-        static void Finalizer(bool __state)
+        static void Finalizer(PlayerShip __instance, Postgame.DamageWindow __state)
         {
-            Postgame.LockDamage(__state);
+            Postgame.CloseDamageWindow(__instance, __state);
         }
     }
 
