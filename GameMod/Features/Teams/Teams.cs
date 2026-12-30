@@ -852,7 +852,7 @@ namespace GameMod
 
         internal static bool BeforeDrawMpPostgameOverlay(UIElement __instance)
         {
-            if (!NetworkMatch.IsTeamMode(NetworkMatch.GetMode()) || (MPTeams.NetworkMatchTeamCount == 2 && NetworkMatch.m_players.Count <= 8))
+            if (!NetworkMatch.IsTeamMode(NetworkMatch.GetMode()))
                 return true;
             if (GameManager.m_local_player.m_hitpoints < 0f)
                 MPTeams.DrawPostgame(__instance);

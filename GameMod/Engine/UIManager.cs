@@ -22,6 +22,15 @@ namespace GameMod.Hooks
         }
     }
 
+    [HarmonyPatch(typeof(UIManager), "CreateOverlayElement")]
+    class Postgame_UIManager_CreateOverlayElement
+    {
+        static bool Prefix(int slot, ref UIElementType ut)
+        {
+            return Postgame.KeepMatchOverScreen(slot, ref ut);
+        }
+    }
+
     [HarmonyPatch(typeof(UIManager), "DrawMultiplayerNames")]
     class MPObserver_UIManager_DrawMultiplayerName
     {

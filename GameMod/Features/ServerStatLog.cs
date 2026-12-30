@@ -689,7 +689,7 @@ namespace GameMod {
 
         internal static void RecordDamage(DamageInfo di, PlayerShip __instance)
         {
-            if (!Overload.NetworkManager.IsHeadless() || di.damage == 0f ||
+            if (!Overload.NetworkManager.IsHeadless() || Postgame.IsRunning || di.damage == 0f ||
                 __instance.m_death_stats_recorded || __instance.m_cannot_die || __instance.c_player.m_invulnerable)
                 return;
             var otherPlayer = di.owner?.GetComponent<Player>();

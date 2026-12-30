@@ -102,7 +102,7 @@ namespace GameMod.Overrides
             }
             if (((bool)ps.m_dead || (bool)ps.m_dying) && GameplayManager.IsMultiplayerActive && ps.isLocalPlayer)
             {
-                if (!PlayerShip.m_typing_in_chat)
+                if (!PlayerShip.m_typing_in_chat && !Postgame.IsRunning)
                 {
                     if (Controls.JustPressed(CCInput.FIRE_MISSILE) && NetworkMatch.m_force_loadout == 0 && (float)ps.m_dying_timer < 2.5f)
                     {

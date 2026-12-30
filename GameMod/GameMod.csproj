@@ -365,6 +365,7 @@
     <Compile Include="Features\Performance\SmoothStateReuse.cs" />
     <Compile Include="Features\Performance\TobiiStubGaze.cs" />
     <Compile Include="Features\PickupCheck.cs" />
+    <Compile Include="Features\Postgame.cs" />
     <Compile Include="Features\PostgameSuper.cs" />
     <Compile Include="Features\PreTickRead.cs" />
     <Compile Include="Features\PrevWeapon.cs" />

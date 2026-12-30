@@ -825,7 +825,7 @@ namespace GameMod {
 
         internal static void BeforeOnKilledByPlayer(Player __instance, DamageInfo di)
         {
-            if (!CTF.IsActiveServer)
+            if (!CTF.IsActiveServer || Postgame.IsRunning)
                 return;
 
             if (!CTF.PlayerHasFlag.TryGetValue(__instance.netId, out int flag))

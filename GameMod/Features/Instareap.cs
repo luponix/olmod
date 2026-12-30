@@ -252,7 +252,7 @@ namespace GameMod
         {
             // the handler is registered for every match, but the packet only means
             // anything while an instareap match is being played
-            if (!Enabled || NetworkMatch.GetMatchState() != MatchState.PLAYING)
+            if (!Enabled || !NetworkMatch.InGameplay())
                 return;
 
             MassdriverProjectilePacket shot = rawMsg.ReadMessage<MassdriverProjectilePacket>();
@@ -512,7 +512,7 @@ namespace GameMod
             return ship != null
                 && GameplayManager.m_game_type == GameType.MULTIPLAYER
                 && GameplayManager.m_gameplay_state == GameplayState.PLAYING
-                && NetworkMatch.GetMatchState() == MatchState.PLAYING
+                && NetworkMatch.InGameplay()
                 && !ship.m_dead
                 && !ship.m_dying;
         }

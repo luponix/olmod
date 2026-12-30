@@ -18,6 +18,10 @@ namespace GameMod.Overrides
                 Debug.LogWarning("[Server] function 'System.Void Overload.Player::OnKilledByPlayer(Overload.DamageInfo)' called on client");
                 return;
             }
+            if (Postgame.IsRunning)
+            {
+                return;
+            }
             p.m_deaths++;
             Player player = null;
             if (di.owner != null)

@@ -214,7 +214,7 @@ namespace GameMod {
 
         static void AddDamageEvent(PlayerShip playerShip, DamageInfo di, float damage_scaled)
         {
-            if (!Overload.NetworkManager.IsHeadless() || di.damage == 0f ||
+            if (!Overload.NetworkManager.IsHeadless() || Postgame.IsRunning || di.damage == 0f ||
                 playerShip.m_death_stats_recorded || playerShip.m_cannot_die || playerShip.c_player.m_invulnerable)
                 return;
 

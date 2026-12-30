@@ -91,6 +91,21 @@ namespace GameMod.Hooks
         }
     }
 
+    [HarmonyPatch(typeof(PlayerShip), "ApplyDamage")]
+    class Postgame_PlayerShip_ApplyDamage
+    {
+        [HarmonyPriority(Priority.First)]
+        static void Prefix(out bool __state)
+        {
+            __state = Postgame.UnlockDamage();
+        }
+
+        static void Finalizer(bool __state)
+        {
+            Postgame.LockDamage(__state);
+        }
+    }
+
     [HarmonyPatch(typeof(PlayerShip), "UpdateReadChatControls")]
     class MPDeathReview_PlayerShip_UpdateReadChatControls
     {
