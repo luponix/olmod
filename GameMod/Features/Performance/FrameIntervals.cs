@@ -25,7 +25,8 @@ namespace GameMod.Perf
         static readonly long[] heapBytes = new long[Capacity];
         static int recorded;
         static long lastReleaseTimestamp;
-        static int lastCollectionCount;
+        static long lastHeapBytes;
+        static long lastRunNs;
 
         static long updateTimestamp;
         static long renderTimestamp;
@@ -48,24 +49,30 @@ namespace GameMod.Perf
 
         public static void Record(long endOfFrameTimestamp, long releaseTimestamp)
         {
-            int collectionCount = GC.CollectionCount(0);
+            long heap = GC.GetTotalMemory(false);
+            long runNs, queuedNs;
+            ReadMainThreadSchedstat(out runNs, out queuedNs);
             if (lastReleaseTimestamp != 0)
             {
                 int slot = recorded % Capacity;
                 startIntervalsMs[slot] = Time.unscaledDeltaTime * 1000f;
                 presentIntervalsMs[slot] = (float)((releaseTimestamp - lastReleaseTimestamp) * 1000.0 / Stopwatch.Frequency);
-                collectedGarbage[slot] = collectionCount != lastCollectionCount;
+                collectedGarbage[slot] = heap < lastHeapBytes;
                 fixedSteps[slot] = (byte)Mathf.Clamp(frameFixedSteps, 0, 255);
                 updateTimestamps[slot] = updateTimestamp;
                 renderTimestamps[slot] = renderTimestamp;
                 endOfFrameTimestamps[slot] = endOfFrameTimestamp;
                 releaseTimestamps[slot] = releaseTimestamp;
-                ReadMainThreadSchedstat(out mainThreadRunNs[slot], out mainThreadQueuedNs[slot]);
-                heapBytes[slot] = GC.GetTotalMemory(false);
+                mainThreadRunNs[slot] = runNs;
+                mainThreadQueuedNs[slot] = queuedNs;
+                heapBytes[slot] = heap;
                 recorded++;
+                float workMs = (float)((endOfFrameTimestamp - lastReleaseTimestamp) * 1000.0 / Stopwatch.Frequency);
+                MatchFrameReport.Add(presentIntervalsMs[slot], workMs, frameFixedSteps, heap, heap - lastHeapBytes, (runNs - lastRunNs) / 1e6f);
             }
             lastReleaseTimestamp = releaseTimestamp;
-            lastCollectionCount = collectionCount;
+            lastHeapBytes = heap;
+            lastRunNs = runNs;
         }
 
         public static void Reset()

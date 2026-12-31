@@ -129,14 +129,24 @@ namespace GameMod.Perf
             MenuManager.PlayCycleSound(1f, UIManager.m_select_dir);
         }
 
-        static string Status()
+        public static bool WaitIsInWork
+        {
+            get { return QualitySettings.vSyncCount > 0 || Application.targetFrameRate > 0; }
+        }
+
+        public static string LimitText()
         {
             string limiter = Precise ? "precise" : "engine";
             string target = QualitySettings.vSyncCount > 0 ? "vsync " + QualitySettings.vSyncCount :
                 Precise ? (deadlineFramerate > 0 ? deadlineFramerate + " fps" : "uncapped") :
                 Application.targetFrameRate > 0 ? Application.targetFrameRate + " fps" : "uncapped";
-            return string.Format(CultureInfo.InvariantCulture, "limiter {0}, {1}, spin margin {2:F2} ms, {3} frames recorded",
-                limiter, target, SpinMarginMs, FrameIntervals.Count);
+            return "limiter " + limiter + ", " + target;
+        }
+
+        static string Status()
+        {
+            return string.Format(CultureInfo.InvariantCulture, "{0}, spin margin {1:F2} ms, {2} frames recorded",
+                LimitText(), SpinMarginMs, FrameIntervals.Count);
         }
     }
 }

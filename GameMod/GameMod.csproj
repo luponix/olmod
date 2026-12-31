@@ -356,6 +356,7 @@
     <Compile Include="Features\Performance\ItemSmoothRest.cs" />
     <Compile Include="Features\Performance\LoadingScreenGui.cs" />
     <Compile Include="Features\Performance\MainMenuPilotLabel.cs" />
+    <Compile Include="Features\Performance\MatchFrameReport.cs" />
     <Compile Include="Features\Performance\NetworkIdLookup.cs" />
     <Compile Include="Features\Performance\ParticleLifetime.cs" />
     <Compile Include="Features\Performance\RemoteThunderboltLight.cs" />
