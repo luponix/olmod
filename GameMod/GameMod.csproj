@@ -362,7 +362,6 @@
     <Compile Include="Features\Performance\ParticleLifetime.cs" />
     <Compile Include="Features\Performance\RemoteThunderboltLight.cs" />
     <Compile Include="Features\Performance\ShipEffectMesh.cs" />
-    <Compile Include="Features\Performance\ShipGuiLayout.cs" />
     <Compile Include="Features\Performance\ShipMeshCombine.cs" />
     <Compile Include="Features\Performance\SmoothStateReuse.cs" />
     <Compile Include="Features\Performance\TobiiStubGaze.cs" />
@@ -409,7 +408,6 @@
     <Compile Include="Features\ServerStatLog.cs" />
     <Compile Include="Features\Shaders.cs" />
     <Compile Include="Features\ShipMaterialLatch.cs" />
-    <Compile Include="Features\ShipParticleCull.cs" />
     <Compile Include="Features\ShipPrediction\Adaptive.cs" />
     <Compile Include="Features\ShipPrediction\ClientExtrapolation.cs" />
     <Compile Include="Features\Ships.cs" />

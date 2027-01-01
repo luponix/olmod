@@ -28,7 +28,7 @@ namespace GameMod.Hooks
     {
         static bool Prefix()
         {
-            return ServerCleanup.SimulatesParticles();
+            return !GameplayManager.IsDedicatedServer();
         }
     }
 
@@ -37,7 +37,7 @@ namespace GameMod.Hooks
     {
         static bool Prefix()
         {
-            return ServerCleanup.SimulatesParticles();
+            return !GameplayManager.IsDedicatedServer();
         }
     }
 }

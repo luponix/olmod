@@ -394,7 +394,6 @@ namespace GameMod {
             VersionHandling.SelfUpdateCommands.RegisterCommands();
             Perf.Commands.Register();
             MenuDriver.RegisterCommands();
-            ServerCleanup.RegisterCommands();
         }
 
         internal static void CreateConsole(GameManager __instance)

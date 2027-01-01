@@ -109,18 +109,6 @@ namespace GameMod.Overrides
             restingItems.Remove(item);
         }
 
-        public static void ResumeAllSyncs()
-        {
-            foreach (SmoothSync sync in restingItems.Values)
-            {
-                if (sync != null)
-                {
-                    sync.enabled = true;
-                }
-            }
-            restingItems.Clear();
-        }
-
         public static void ForgetItem(Item item)
         {
             restingItems.Remove(item);

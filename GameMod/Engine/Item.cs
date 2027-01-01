@@ -129,7 +129,7 @@ namespace GameMod.Hooks
     {
         static void Postfix(Item __instance)
         {
-            if (!ServerCleanup.SpinsItems())
+            if (GameplayManager.IsDedicatedServer())
             {
                 ItemOverride.SetUpright(__instance);
             }
@@ -141,7 +141,7 @@ namespace GameMod.Hooks
     {
         static bool Prefix(Item __instance)
         {
-            if (ServerCleanup.SpinsItems())
+            if (!GameplayManager.IsDedicatedServer())
             {
                 return true;
             }

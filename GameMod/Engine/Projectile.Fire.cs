@@ -76,7 +76,7 @@ namespace GameMod.Overrides
             setUpgrade(proj, upgrade_lvl);
             if ((bool)proj.c_light)
             {
-                proj.c_light.enabled = ServerCleanup.SimulatesLights() && (MenuManager.gfx_fx_lighting == 1 || proj.m_type == ProjPrefab.proj_flare || proj.m_type == ProjPrefab.proj_flare_sticky);
+                proj.c_light.enabled = !GameplayManager.IsDedicatedServer() && (MenuManager.gfx_fx_lighting == 1 || proj.m_type == ProjPrefab.proj_flare || proj.m_type == ProjPrefab.proj_flare_sticky);
             }
             proj.c_transform.localPosition = pos;
             proj.c_transform.localRotation = rot;

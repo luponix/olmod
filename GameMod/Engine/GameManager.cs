@@ -75,7 +75,6 @@ namespace GameMod.Hooks
             MapBake.Tick();
             Hosting.Tick();
             MapView.Draw();
-            ShipParticleCull.Tick();
             MenuDriver.Tick();
         }
     }

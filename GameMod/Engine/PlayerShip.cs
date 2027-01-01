@@ -638,7 +638,7 @@ namespace GameMod.Hooks
         [HarmonyPriority(Priority.Last)]
         static bool Prefix(PlayerShip __instance)
         {
-            if (ServerCleanup.SimulatesShipEffects())
+            if (!GameplayManager.IsDedicatedServer())
             {
                 PlayerShipOverride.Update(__instance);
             }
@@ -814,7 +814,7 @@ namespace GameMod.Hooks
     {
         static void Postfix(PlayerShip __instance)
         {
-            ShipGuiLayout.Apply(__instance);
+            __instance.useGUILayout = false; // skips the IMGUI layout pass of the debug OnGUI
             ShipMeshCombine.Attach(__instance);
         }
     }
@@ -884,7 +884,7 @@ namespace GameMod.Hooks
     {
         static bool Prefix()
         {
-            return ServerCleanup.DrawsVisuals();
+            return !GameplayManager.IsDedicatedServer();
         }
     }
 
@@ -893,7 +893,7 @@ namespace GameMod.Hooks
     {
         static bool Prefix()
         {
-            return ServerCleanup.DrawsVisuals();
+            return !GameplayManager.IsDedicatedServer();
         }
     }
 

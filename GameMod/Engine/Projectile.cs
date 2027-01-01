@@ -23,7 +23,7 @@ namespace GameMod.Hooks
     {
         static void Prefix(Projectile __instance, Collision collision)
         {
-            if (ServerCleanup.DrawsVisuals() && collision != null && collision.gameObject != null && collision.contacts != null && collision.contacts.Length > 0)
+            if (!GameplayManager.IsDedicatedServer() && collision != null && collision.gameObject != null && collision.contacts != null && collision.contacts.Length > 0)
                 ImpactMarks.OnProjectileHit(__instance, collision.gameObject, collision.contacts[0].point, collision.contacts[0].normal);
         }
     }

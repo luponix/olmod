@@ -10,9 +10,6 @@ namespace GameMod.Perf
 {
     static class ShipEffectMesh
     {
-        public static bool CacheMountFilters = true;
-        public static bool SkipEffectMeshOutsideView = true;
-
         const float EFFECT_MESH_RADIUS = 10f;
         const float EFFECT_MESH_ANGULAR_MARGIN = 0.15f;
         static readonly Plane[] viewPlanes = new Plane[6];
@@ -28,16 +25,9 @@ namespace GameMod.Perf
         const int MAX_CACHED_MOUNTS = 1024;
         static readonly Dictionary<GameObject, MeshFilter[]> filtersByMount = new Dictionary<GameObject, MeshFilter[]>(new ReferenceComparer());
 
-        public static void CmdEffectMeshViewSkip()
-        {
-            if (uConsole.GetNumParameters() > 0)
-                SkipEffectMeshOutsideView = uConsole.GetInt() != 0;
-            uConsole.Log("perf_effect_mesh_view_skip = " + (SkipEffectMeshOutsideView ? "1" : "0"));
-        }
-
         public static bool EffectMeshOutsideView(PlayerShip ship)
         {
-            if (!SkipEffectMeshOutsideView || ship.c_player.m_spectator)
+            if (ship.c_player.m_spectator)
                 return false;
             Player local = GameManager.m_local_player;
             if (local == null || local.c_player_ship == null)
@@ -71,20 +61,8 @@ namespace GameMod.Perf
                 block.SetFloat(Robot.matid_opacity, MPCloak.adjustedReducedShaderCloakOpacity);
         }
 
-        public static void CmdMountFilterCache()
-        {
-            if (uConsole.GetNumParameters() > 0)
-            {
-                CacheMountFilters = uConsole.GetInt() != 0;
-                filtersByMount.Clear();
-            }
-            uConsole.Log("perf_mount_filter_cache = " + (CacheMountFilters ? "1" : "0"));
-        }
-
         public static MeshFilter[] MountFilters(GameObject mount)
         {
-            if (!CacheMountFilters)
-                return mount.GetComponentsInChildren<MeshFilter>();
             MeshFilter[] filters;
             if (!filtersByMount.TryGetValue(mount, out filters) || AnyDestroyed(filters))
             {

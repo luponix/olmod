@@ -9,56 +9,6 @@ using UnityEngine.Networking;
 
 namespace GameMod
 {
-	/*
-	//TEMPORARY
-	[HarmonyPatch(typeof(GameManager), "Start")]
-	public static class GraphManager_GameManager_Start
-	{
-		public static void Postfix()
-		{
-			uConsole.RegisterCommand("rollfix", "Enables or disables fixed rolling while mouse is moving", new uConsole.DebugCommand(CmdRollFix));
-			uConsole.RegisterCommand("odturning", "Enables or disables overdrive-boosted turn speed", new uConsole.DebugCommand(CmdODTurning));
-			uConsole.RegisterCommand("buffer", "Sets the server input buffer length to the given int (between 1 and 30)", new uConsole.DebugCommand(CmdBUFFERLENGTH));
-		}
-
-		public static void CmdRollFix()
-        {
-			MPServerOptimization.RollFix = uConsole.GetBool();
-			Debug.Log("-------------------------------");
-			Debug.Log("CCF fixed roll speed is enabled: " + MPServerOptimization.RollFix);
-			Debug.Log("-------------------------------");
-		}
-
-		public static void CmdODTurning()
-        {
-			MPServerOptimization.ODTurning = uConsole.GetBool();
-			Debug.Log("-------------------------------");
-			Debug.Log("CCF ODTurning boost is enabled: " + MPServerOptimization.ODTurning);
-			Debug.Log("-------------------------------");
-		}
-
-		public static void CmdBUFFERLENGTH()
-        {
-			if (Client.IsConnected())
-			{
-				MPServerOptimization.InputBufferLength = Mathf.Clamp(uConsole.GetInt(), 1, 30);
-				var msg = new UnityEngine.Networking.NetworkSystem.IntegerMessage(MPServerOptimization.InputBufferLength);
-				Client.GetClient().Send(MessageTypes.MsgINPUTBUFFER, msg);
-				Debug.Log("-------------------------------");
-				Debug.Log("CCF Sending message to set server buffer length set to: " + MPServerOptimization.InputBufferLength);
-				Debug.Log("-------------------------------");
-			}
-			else
-            {
-				Debug.Log("-------------------------------");
-				Debug.Log("CCF Client is not currently connected, no server to send to.");
-				Debug.Log("-------------------------------");
-			}
-		}
-	}
-	// END TEMPORARY
-	*/
-
 	public static class MPServerOptimization
 	{
 		public static bool prefEnabled = true; // the toggle used by the menus - sent to the server on match creation and saved in player settings, but otherwise not used
@@ -306,19 +256,7 @@ namespace GameMod
 		public static void RegisterPhysicsHandler()
 		{
 			NetworkServer.RegisterHandler(MessageTypes.MsgPlayerPhysics, OnPlayerPhysicsToServer);
-			//NetworkServer.RegisterHandler(MessageTypes.MsgINPUTBUFFER, OnINPUTBUFFER);
 		}
-
-		/*
-		public static void OnINPUTBUFFER(NetworkMessage msg)
-		{
-			var message = msg.ReadMessage<UnityEngine.Networking.NetworkSystem.IntegerMessage>();
-			InputBufferLength = message.value;
-			Debug.Log("-------------------------------");
-			Debug.Log("CCF Message received to set server buffer length to: " + InputBufferLength);
-			Debug.Log("-------------------------------");
-		}
-		*/
 
 		public static void OnPlayerPhysicsToServer(NetworkMessage msg)
 		{

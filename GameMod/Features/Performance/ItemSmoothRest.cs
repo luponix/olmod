@@ -10,14 +10,12 @@ namespace GameMod.Perf
         const float REST_DISTANCE = 0.005f;
         const float WAKE_DISTANCE = 0.02f;
 
-        public static bool Enabled = true;
-
         static readonly List<SmoothSync> resting = new List<SmoothSync>();
         static readonly Predicate<SmoothSync> isDestroyed = sync => sync == null;
 
         public static void RestWhenSettled(SmoothSync sync)
         {
-            if (!Enabled || sync.hasAuthority || sync.stateCount == 0 || sync.rb == null || sync.GetComponent<Item>() == null)
+            if (sync.hasAuthority || sync.stateCount == 0 || sync.rb == null || sync.GetComponent<Item>() == null)
                 return;
             if (DistanceSquared(sync, sync.stateBuffer[0]) > REST_DISTANCE * REST_DISTANCE)
                 return;
@@ -39,25 +37,6 @@ namespace GameMod.Perf
         static float DistanceSquared(SmoothSync sync, State state)
         {
             return (sync.realObjectToSync.transform.position - state.position).sqrMagnitude;
-        }
-
-        static void WakeAll()
-        {
-            foreach (SmoothSync sync in resting)
-                if (sync != null)
-                    sync.enabled = true;
-            resting.Clear();
-        }
-
-        public static void CmdItemRest()
-        {
-            if (uConsole.GetNumParameters() > 0)
-            {
-                Enabled = uConsole.GetInt() != 0;
-                if (!Enabled)
-                    WakeAll();
-            }
-            uConsole.Log("perf_item_rest " + (Enabled ? "1" : "0"));
         }
     }
 }

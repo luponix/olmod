@@ -1,4 +1,5 @@
 using HarmonyLib;
+using Overload;
 using GameMod.Perf;
 
 namespace GameMod.Hooks
@@ -17,7 +18,7 @@ namespace GameMod.Hooks
     {
         static bool Prefix()
         {
-            return ServerCleanup.DrawsVisuals();
+            return !GameplayManager.IsDedicatedServer();
         }
     }
 

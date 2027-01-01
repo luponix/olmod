@@ -10,13 +10,11 @@ namespace GameMod.Perf
         const float SimulationSpeedReserve = 1.25f;
         const float ExpireReserve = 0.05f;
 
-        public static bool Enabled = true;
-
         static readonly Dictionary<ParticleElement, float> contentLifetimeByElement = new Dictionary<ParticleElement, float>();
 
         public static void TrimTimer(ParticleElement element, ParticleSystem[] systems, GameObject root, ref float timer)
         {
-            if (!Enabled || timer <= 0f)
+            if (timer <= 0f)
                 return;
             float lifetime = ContentLifetime(element, systems, root);
             if (lifetime == NoTrim)
@@ -111,13 +109,6 @@ namespace GameMod.Perf
                 default:
                     return NoTrim;
             }
-        }
-
-        public static void CmdTrim()
-        {
-            if (uConsole.GetNumParameters() > 0)
-                Enabled = uConsole.GetInt() != 0;
-            uConsole.Log("perf_particle_trim " + (Enabled ? "1" : "0"));
         }
     }
 }

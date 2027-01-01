@@ -80,7 +80,6 @@ namespace GameMod.Hooks
         static void Postfix()
         {
             ServerCleanup.DisableSceneLights();
-            ServerCleanup.ForgetDestroyedRenderers();
         }
     }
 
@@ -121,7 +120,6 @@ namespace GameMod.Hooks
             ImpactMarks.Clear();
             LevelCapture.OnLevelStart();
             ParticleLifetime.Forget();
-            RemoteThunderboltLight.Forget();
             GcDeferral.Collect();
         }
     }

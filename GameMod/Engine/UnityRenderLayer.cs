@@ -1,4 +1,5 @@
 using HarmonyLib;
+using Overload;
 
 namespace GameMod.Hooks
 {
@@ -7,7 +8,7 @@ namespace GameMod.Hooks
     {
         static bool Prefix()
         {
-            return ServerCleanup.UploadsUIMesh();
+            return !GameplayManager.IsDedicatedServer();
         }
     }
 }

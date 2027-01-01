@@ -8,7 +8,7 @@ namespace GameMod.Hooks
     {
         static bool Prefix()
         {
-            return ServerCleanup.SimulatesLights();
+            return !GameplayManager.IsDedicatedServer();
         }
     }
 }

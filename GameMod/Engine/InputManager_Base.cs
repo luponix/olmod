@@ -1,4 +1,5 @@
 using HarmonyLib;
+using Overload;
 using Rewired;
 
 namespace GameMod.Hooks
@@ -8,7 +9,7 @@ namespace GameMod.Hooks
     {
         static bool Prefix()
         {
-            return ServerCleanup.HasLocalUser();
+            return !GameplayManager.IsDedicatedServer();
         }
     }
 

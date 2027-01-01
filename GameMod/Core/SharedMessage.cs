@@ -9,7 +9,7 @@ namespace GameMod.Core
 
         public bool NeedsWrite
         {
-            get { return !isWritten || ServerCleanup.SerializePerClient; }
+            get { return !isWritten; }
         }
 
         public void Reset()

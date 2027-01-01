@@ -18,7 +18,7 @@ namespace GameMod.Hooks
     {
         static bool Prefix()
         {
-            return ServerCleanup.SimulatesShipEffects();
+            return !GameplayManager.IsDedicatedServer();
         }
     }
 }
