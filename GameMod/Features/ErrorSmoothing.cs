@@ -16,15 +16,15 @@ namespace GameMod
 
         private const float MaxPredictionErrorDegrees = 10f;
 
-        public static bool LiveShipRotation = false;
+        public static bool PredictOwnRotation = false;
         private static Quaternion lastPredictedRotation = Quaternion.identity;
         private static Quaternion predictedRotation = Quaternion.identity;
         private static Quaternion? drawnRotation = null;
         private static Quaternion tickRotation = Quaternion.identity;
 
-        private static bool UsesLiveRotation
+        private static bool UsesPredictedRotation
         {
-            get { return LiveShipRotation && !GameplayManager.VRActive && MPSniperPackets.enabled; }
+            get { return PredictOwnRotation && !GameplayManager.VRActive && MPSniperPackets.enabled; }
         }
 
         /* These were for debugging only
@@ -101,7 +101,7 @@ namespace GameMod
             // interpolate the position
             float fract = (Time.time - Time.fixedTime) / Time.fixedDeltaTime;
             targetTransformNode.position = Vector3.LerpUnclamped(lastPosition, currPosition, fract);
-            targetTransformNode.rotation = UsesLiveRotation
+            targetTransformNode.rotation = UsesPredictedRotation
                 ? Quaternion.SlerpUnclamped(lastPredictedRotation, predictedRotation, fract)
                 : Quaternion.SlerpUnclamped(lastRotation, currRotation, fract);
 
@@ -116,7 +116,7 @@ namespace GameMod
             {
                 if (targetTransformNode != null)
                 {
-                    if (UsesLiveRotation)
+                    if (UsesPredictedRotation)
                     {
                         drawnRotation = targetTransformNode.localRotation;
                     }
@@ -160,13 +160,13 @@ namespace GameMod
             }
         }
 
-        internal static void CmdLiveShipRotation()
+        internal static void CmdPredictOwnRotation()
         {
             if (uConsole.GetNumParameters() > 0)
             {
-                LiveShipRotation = uConsole.GetInt() != 0;
+                PredictOwnRotation = uConsole.GetInt() != 0;
             }
-            uConsole.Log("live_ship_rotation " + (LiveShipRotation ? "1" : "0"));
+            uConsole.Log("predict_own_rotation " + (PredictOwnRotation ? "1" : "0"));
         }
 
         internal static void AfterFixedUpdate()

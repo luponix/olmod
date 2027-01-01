@@ -87,7 +87,7 @@ namespace GameMod {
             ResetMenuSettings();
             Console.KeyEnabled = false;
             Console.CustomUIColor = 0;
-            MPErrorSmoothingFix.LiveShipRotation = false;
+            MPErrorSmoothingFix.PredictOwnRotation = false;
         }
 
         internal static void LoadPrefs(string filename)
@@ -202,7 +202,7 @@ namespace GameMod {
 
                 Replay.Session.RecordReplays = ModPrefs.GetBool("MP_RECORD_REPLAYS", false);
 
-                MPErrorSmoothingFix.LiveShipRotation = ModPrefs.GetBool("MP_LIVE_SHIP_ROTATION", false);
+                MPErrorSmoothingFix.PredictOwnRotation = ModPrefs.GetBool("MP_PREDICT_OWN_ROTATION", false);
             }
             else // for compatibility with old olmod, no need to add new settings
             {
@@ -252,7 +252,7 @@ namespace GameMod {
             ModPrefs.SetInt("MP_PM_SHIP_LAG_COMPENSATION_COLLISION_LIMIT", MPClientExtrapolation.mms_lag_compensation_collision_limit);
             ModPrefs.SetInt("MP_LAG_COMPENSATION_PREDICTION_MODE", MPClientExtrapolation.mms_lag_compensation_prediction_mode);
             ModPrefs.SetInt("MP_LAG_COMPENSATION_ROTATION_STRENGTH", MPClientExtrapolation.mms_lag_compensation_rotation_strength);
-            ModPrefs.SetBool("MP_LIVE_SHIP_ROTATION", MPErrorSmoothingFix.LiveShipRotation);
+            ModPrefs.SetBool("MP_PREDICT_OWN_ROTATION", MPErrorSmoothingFix.PredictOwnRotation);
             ModPrefs.SetBool("MP_PM_STICKY_DEATH_SUMMARY", MPDeathReview.mms_sticky_death_summary);
             ModPrefs.SetBool("MP_PM_REDUCED_SHIP_EXPLOSIONS", MPDeathExplosion.mms_reduced_ship_explosions);
             ModPrefs.SetBool("MP_PM_SUPER_COUNTDOWN", MPSuperAlert.mms_super_countdown);
