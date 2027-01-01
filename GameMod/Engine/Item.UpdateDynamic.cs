@@ -10,7 +10,6 @@ namespace GameMod.Overrides
     static partial class ItemOverride
     {
         const float LIFETIME_SECONDS = 120f;
-        const float FADE_SECONDS = 1f / 3f;
 
         static readonly Func<Item, float> getUpdateRadiusTimer = EngineAccess.Getter<Item, float>("m_update_radius_timer");
         static readonly Action<Item, float> setUpdateRadiusTimer = EngineAccess.Setter<Item, float>("m_update_radius_timer");
@@ -60,10 +59,10 @@ namespace GameMod.Overrides
             {
                 if (!wasFading)
                 {
-                    SFXCueManager.PlayCuePos(SFXCue.hud_notify_despawn, item.c_go.transform.position, 0.7f);
+                    ItemDespawn.NotifyClients(item);
                 }
-                item.c_transform.localScale = Mathfx.Sinerp(0f, 1f, (LIFETIME_SECONDS * lifetimeScale + FADE_SECONDS - getLifetime(item)) * 3f) * getStartScale(item);
-                if (getLifetime(item) >= LIFETIME_SECONDS * lifetimeScale + FADE_SECONDS)
+                item.c_transform.localScale = Mathfx.Sinerp(0f, 1f, (LIFETIME_SECONDS * lifetimeScale + ItemDespawn.FADE_SECONDS - getLifetime(item)) * 3f) * getStartScale(item);
+                if (getLifetime(item) >= LIFETIME_SECONDS * lifetimeScale + ItemDespawn.FADE_SECONDS)
                 {
                     RobotManager.RemoveItemFromList(item);
                     UnityEngine.Object.Destroy(item.c_go);

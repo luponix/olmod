@@ -63,6 +63,9 @@ namespace GameMod
 
         public const short MsgServerCpuLoad = 176;
 
+        // 177 to 182 are in use on the coop branch.
+        public const short MsgItemDespawn = 183;
+
         // Do not use 400, it is in use by Mod-Projdata.dll.
     }
 }

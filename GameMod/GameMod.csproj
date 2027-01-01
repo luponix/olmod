@@ -307,6 +307,7 @@
     <Compile Include="Features\Instareap.cs" />
     <Compile Include="Features\Internet\Internet.cs" />
     <Compile Include="Features\Internet\LongPassword.cs" />
+    <Compile Include="Features\ItemDespawn.cs" />
     <Compile Include="Features\ItemSpawns.cs" />
     <Compile Include="Features\JoinInProgress.cs" />
     <Compile Include="Features\JoystickRotation.cs" />

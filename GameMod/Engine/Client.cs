@@ -406,6 +406,15 @@ namespace GameMod.Hooks
     }
 
     [HarmonyPatch(typeof(Client), "RegisterHandlers")]
+    class ItemDespawn_Client_RegisterHandlers
+    {
+        static void Postfix()
+        {
+            ItemDespawn.RegisterClientHandler();
+        }
+    }
+
+    [HarmonyPatch(typeof(Client), "RegisterHandlers")]
     class ServerCpuLoad_Client_RegisterHandlers
     {
         static void Postfix()
