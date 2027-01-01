@@ -728,7 +728,7 @@ namespace GameMod.Replay
             bool exitSelected = MenuManager.m_menu_sub_state == MenuSubState.ACTIVE && MenuManager.m_menu_micro_state == 1;
             if (Session.Mode != SessionMode.Playback || !exitSelected)
                 return;
-            UIManager.DestroyAll();
+            UIManager.DestroyAll(true);
             GameplayManager.DoneLevel(GameplayManager.DoneReason.Quit);
             menuStateTimer = 0f;
             MenuManager.m_menu_sub_state = MenuSubState.BACK;
