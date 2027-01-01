@@ -844,6 +844,7 @@ namespace GameMod.Hooks
         {
             ShipMaterialLatch.Reopen(__instance);
             ShipMeshCombine.Attach(__instance);
+            ServerCleanup.TurnOffRenderers(__instance.gameObject);
         }
     }
 
@@ -854,6 +855,7 @@ namespace GameMod.Hooks
         {
             ShipMaterialLatch.Reopen(__instance);
             ShipMeshCombine.Attach(__instance);
+            ServerCleanup.TurnOffRenderers(__instance.gameObject);
         }
     }
 
@@ -863,6 +865,7 @@ namespace GameMod.Hooks
         static void Postfix(PlayerShip __instance)
         {
             ShipMeshCombine.Reassert(__instance);
+            ServerCleanup.TurnOffRenderers(__instance.gameObject);
         }
     }
 
@@ -872,33 +875,6 @@ namespace GameMod.Hooks
         static void Postfix(PlayerShip __instance)
         {
             ServerCleanup.TurnOffShipLights(__instance);
-            ServerCleanup.TurnOffRenderers(__instance.gameObject);
-        }
-    }
-
-    [HarmonyPatch(typeof(PlayerShip), "SetCustomBody")]
-    class ServerCleanup_PlayerShip_SetCustomBody
-    {
-        static void Postfix(PlayerShip __instance)
-        {
-            ServerCleanup.TurnOffRenderers(__instance.gameObject);
-        }
-    }
-
-    [HarmonyPatch(typeof(PlayerShip), "SetCustomWings")]
-    class ServerCleanup_PlayerShip_SetCustomWings
-    {
-        static void Postfix(PlayerShip __instance)
-        {
-            ServerCleanup.TurnOffRenderers(__instance.gameObject);
-        }
-    }
-
-    [HarmonyPatch(typeof(PlayerShip), "DeactivateCloak")]
-    class ServerCleanup_PlayerShip_DeactivateCloak
-    {
-        static void Postfix(PlayerShip __instance)
-        {
             ServerCleanup.TurnOffRenderers(__instance.gameObject);
         }
     }

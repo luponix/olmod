@@ -464,9 +464,9 @@ namespace GameMod.Hooks
             return MPServerOptimization.DecodeButtonsOnly(__instance, input);
         }
 
-        public static void Postfix(Player __instance, PlayerEncodedInput input)
+        public static void Postfix(PlayerEncodedInput input)
         {
-            MPServerOptimization.RecordCurrentPhysics(__instance, input);
+            MPServerOptimization.RecordCurrentPhysics(input);
         }
     }
 

@@ -113,7 +113,7 @@ namespace GameMod
 				__instance.c_rigidbody.angularVelocity *= TurnLimitRigidBody / TurnMagnitude;
 			}
 
-			if (enabled && (NetworkSim.m_resimulating || (GameplayManager.IsDedicatedServer() && MPTweaks.ClientHasTweak(__instance.connectionToClient.connectionId, "cphysics")))) // supports client-side physics, also simplify resim
+			if (UsesClientPhysics(current)) // supports client-side physics, also simplify resim
 			{
 				// BEGIN MOVEMENT
 
@@ -338,9 +338,23 @@ namespace GameMod
 
 		//private static Dictionary<Player, int> states = new Dictionary<Player, int>();
 
+		// The packet type decides, not the capabilities of the client: a client can send both, and they need not match.
+		static bool UsesClientPhysics(PlayerEncodedInput input)
+		{
+			return enabled && (NetworkSim.m_resimulating || (GameplayManager.IsDedicatedServer() && input is PlayerEncodedPhysics));
+		}
+
+		// An exception in Player.DecodePlayerInput stops the physics step for all players.
+		static bool HasAllAxisValues(PlayerEncodedInput input)
+		{
+			uint filter = input.m_encoded_bits >> 16;
+			int neededValues = ((filter & 1) != 0 ? 2 : 0) + ((filter & 2) != 0 ? 3 : 0) + ((filter & 4) != 0 ? 3 : 0); // mouse, turn, move
+			return neededValues == 0 || (input.m_encoded_input != null && input.m_encoded_input.Length >= neededValues);
+		}
+
 		public static bool DecodeButtonsOnly(Player __instance, PlayerEncodedInput input)
 		{
-			if (enabled && (NetworkSim.m_resimulating || (GameplayManager.IsDedicatedServer() && MPTweaks.ClientHasTweak(__instance.connectionToClient.connectionId, "cphysics"))))
+			if (UsesClientPhysics(input) || !HasAllAxisValues(input))
 			{
 				__instance.ClearCachedInput();
 				__instance.DecodePlayerButtonPresses(input.m_encoded_bits & 0xFFFFu);
@@ -349,11 +363,11 @@ namespace GameMod
 			return true;
 		}
 
-		public static void RecordCurrentPhysics(Player __instance, PlayerEncodedInput input)
+		public static void RecordCurrentPhysics(PlayerEncodedInput input)
 		{
-			if (enabled && (NetworkSim.m_resimulating || (GameplayManager.IsDedicatedServer() && MPTweaks.ClientHasTweak(__instance.connectionToClient.connectionId, "cphysics"))))
+			if (enabled && (NetworkSim.m_resimulating || GameplayManager.IsDedicatedServer()))
 			{
-				current = (PlayerEncodedPhysics)input; // always keep a record of the current physics state regardless of where in the physics step it came from
+				current = input as PlayerEncodedPhysics; // always keep a record of the current physics state regardless of where in the physics step it came from
 			}
 		}
 

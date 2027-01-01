@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Overload;
 using UnityEngine;
 using UnityEngine.Networking;
+using UnityEngine.Networking.NetworkSystem;
 
 namespace GameMod
 {
@@ -79,7 +80,7 @@ namespace GameMod
 
         static void SendToSupportingClients()
         {
-            var message = new ServerCpuLoadMessage { percent = Percent };
+            var message = new IntegerMessage(Percent);
             foreach (NetworkConnection connection in NetworkServer.connections) {
                 if (connection != null && MPTweaks.ClientHasTweak(connection.connectionId, CLIENT_TWEAK)) {
                     connection.Send(MessageTypes.MsgServerCpuLoad, message);
@@ -94,23 +95,8 @@ namespace GameMod
 
         static void OnServerCpuLoad(NetworkMessage rawMessage)
         {
-            Percent = rawMessage.ReadMessage<ServerCpuLoadMessage>().percent;
+            Percent = rawMessage.ReadMessage<IntegerMessage>().value;
             receivedTime = Time.unscaledTime;
-        }
-    }
-
-    class ServerCpuLoadMessage : MessageBase
-    {
-        public int percent;
-
-        public override void Serialize(NetworkWriter writer)
-        {
-            writer.WritePackedUInt32((uint)percent);
-        }
-
-        public override void Deserialize(NetworkReader reader)
-        {
-            percent = (int)reader.ReadPackedUInt32();
         }
     }
 

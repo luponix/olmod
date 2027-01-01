@@ -40,25 +40,6 @@ namespace GameMod.Overrides
             if ((bool)ps.m_dying)
             {
                 dyingUpdate(ps);
-                return;
-            }
-            setRandomTimer(ps, getRandomTimer(ps) - RUtility.FRAMETIME_GAME);
-            if (getRandomTimer(ps) < 0f)
-            {
-                int num2 = (int)(UnityEngine.Random.value * 1024f);
-                if ((num2 & 1) != 0)
-                {
-                    ps.m_dying.RandomizeCryptoKey();
-                }
-                if ((num2 & 2) != 0)
-                {
-                    ps.m_dying_timer.RandomizeCryptoKey();
-                }
-                if ((num2 & 4) != 0)
-                {
-                    ps.m_dead.RandomizeCryptoKey();
-                }
-                setRandomTimer(ps, UnityEngine.Random.Range(0.2f, 0.9f));
             }
         }
     }
