@@ -87,6 +87,15 @@ namespace GameMod.Hooks
         }
     }
 
+    [HarmonyPatch(typeof(Item), "TryFakePickup")]
+    class MPPickupCheck_Item_TryFakePickup
+    {
+        static void Postfix(Item __instance)
+        {
+            MPPickupCheck.ShowAgainIfRefused(__instance);
+        }
+    }
+
     [HarmonyPatch(typeof(Item), "PlayItemPickupFX")]
     class TelemetryMod_Item_PlayItemPickupFX
     {

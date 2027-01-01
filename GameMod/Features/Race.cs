@@ -748,6 +748,7 @@ namespace GameMod
             {
                 _Item_HideItem_Method.Invoke(item, new object[] { true });
                 _Item_PlayItemPickupFX.Invoke(item, new object[] { player });
+                MPPickupCheck.ShowAgainIfRefused(item);
             }
         }
 
